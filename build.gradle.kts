@@ -36,7 +36,8 @@ dependencies {
 
     compileOnly("com.discordsrv:discordsrv:1.28.0")
     compileOnly("net.luckperms:api:5.4")
-    compileOnly("me.clip:placeholderapi:2.12.2")
+
+    compileOnly(fileTree(mapOf("dir" to "libs", "include" to listOf("*.jar"))))
 }
 
 java {

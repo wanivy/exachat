@@ -1,6 +1,6 @@
 main: pl.mqsla.mqaio.MainPaper
 depend: ["LuckPerms", "PlaceholderAPI"]
-softdepend: ["DiscordSRV"]
+softdepend: ["DiscordSRV", "mq-aio-nicks"]
 version: 1.0
 name: mq-aio
 authors: [ mqsaya ]

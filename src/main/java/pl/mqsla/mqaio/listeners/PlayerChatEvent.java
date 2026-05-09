@@ -1,7 +1,6 @@
 package pl.mqsla.mqaio.listeners;
 
 import io.papermc.paper.event.player.AsyncChatEvent;
-import me.clip.placeholderapi.PlaceholderAPI;
 import net.kyori.adventure.text.Component;
 import net.kyori.adventure.text.event.ClickEvent;
 import net.kyori.adventure.text.event.HoverEvent;
@@ -21,6 +20,8 @@ import pl.mqsla.mqaio.managers.DiscordManager;
 import pl.mqsla.mqaio.managers.FilterManager;
 import pl.mqsla.mqaio.managers.IgnoreManager;
 import pl.mqsla.mqaio.managers.LuckPermsManager;
+import pl.mqsla.mqaio.nick.api.NickAPI;
+import pl.mqsla.mqaio.nick.api.NickAPIProvider;
 
 public class PlayerChatEvent implements Listener {
 
@@ -188,7 +189,8 @@ public class PlayerChatEvent implements Listener {
     }
 
     private Component buildChatComponent(Player player, String prefix, String suffix, String message, String format) {
-        String rawNick = PlaceholderAPI.setPlaceholders(player, "%mqnick_nick%");
+        NickAPI nickAPI = NickAPIProvider.get();
+        String rawNick = nickAPI != null ? nickAPI.getNickOrName(player) : player.getName();
         if (rawNick.equals("%mqnick_nick%") || rawNick.isEmpty()) {
             rawNick = player.getName();
         }
