@@ -1,0 +1,4 @@
+enabled: true
+global_channel: global
+local-channel: local
+whisper-channel: ''

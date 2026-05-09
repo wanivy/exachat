@@ -1,0 +1,63 @@
+plugins {
+
+    id("java-library") 
+    id("maven-publish")
+    //id "org.graalvm.buildtools.native" version "0.11.1"
+}
+
+repositories {
+    mavenCentral()
+    maven {
+        url = uri("https://hub.spigotmc.org/nexus/content/repositories/snapshots/")
+    }
+
+    maven {
+        name = "papermc"
+        url = uri("https://repo.papermc.io/repository/maven-public/")
+    }
+
+    maven {
+        url = uri("https://nexus.scarsz.me/content/groups/public/")
+    }
+
+    maven {
+        url = uri("https://jitpack.io")
+    }
+    maven {
+        url = uri("https://repo.extendedclip.com/releases/")
+    }
+}
+
+dependencies {
+    api("net.kyori:adventure-api:4.25.0")
+    api("net.kyori:adventure-text-minimessage:4.25.0")
+
+    compileOnly("io.papermc.paper:paper-api:1.21.11-R0.1-SNAPSHOT")
+
+    compileOnly("com.discordsrv:discordsrv:1.28.0")
+    compileOnly("net.luckperms:api:5.4")
+    compileOnly("me.clip:placeholderapi:2.12.2")
+}
+
+java {
+    toolchain.languageVersion.set(JavaLanguageVersion.of(21))
+}
+
+group = "pl.mqsla.mqaio"
+version = "1.0"
+description = "mqaio"
+
+
+publishing {
+    publications.create<MavenPublication>("maven") {
+        from(components["java"])
+    }
+}
+
+tasks.withType<JavaCompile> {
+    options.encoding = "UTF-8"
+}
+
+tasks.withType<Javadoc> {
+    options.encoding = "UTF-8"
+}

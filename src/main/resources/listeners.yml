@@ -1,0 +1,43 @@
+title:
+  hasPlayedBefore:
+    toggle: false
+    title: <#FFFFFF>С возвращением на <#FF9B00>Magma VI
+    subtitle: <gray>Приятной игры!
+  firstTime:
+    toggle: false
+    title: <#FFFFFF>Добро пожаловать на <#FF9B00>Magma VI
+    subtitle: <gray>Приятной игры!
+  fadeIn: 1
+  stay: 5
+  fadeOut: 1
+
+newsline:
+  delayTicks: 40
+  newsLine:
+    - <#B0CAE8>➤ Представляете, у нас теперь есть новый сайт!
+    - Посетите <gold>https://magmamc.org/<#B0CAE8> для получения дополнительной информации.
+
+  newsLine_toggle: false
+
+tutorial:
+  toggle: false
+  format:
+    - <#B0CAE8>➤ Приветствуем тебя на нашем сервере, <gold><player><#B0CAE8>!
+
+sound:
+  hasPlayedBefore:
+    toggle: false
+    playSound: entity.villager.yes
+  firstTime:
+    toggle: false
+    playSound: entity.player.levelup
+
+  volume: 1.0
+  pitch: 1.0
+
+autoSpawn:
+  toggle: false
+
+join:
+  hasPlayedBefore: '[<#55FF55>+<reset>] <#B0CAE8><player>'
+  firstTime: '[<#FFFF55>!<reset>] <#B0CAE8><player> присоединился(-ась) впервые!'

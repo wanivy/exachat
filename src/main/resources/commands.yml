@@ -1,0 +1,174 @@
+msg:
+  toggle: true
+  target: '<#8B0000><player> <gray>→ <#CD5C5C><target><gray>: <#5454fc><reset><message>'
+  player: '<#8B0000><player> <gray>→ <#CD5C5C><target><gray>: <#5454fc><reset><message>'
+
+  sound:
+    sent:
+      toggle: false
+      play: entity.experience_orb.pickup
+    receive:
+      toggle: true
+      play: entity.experience_orb.pickup
+    volume: 1.0
+    pitch: 1.0
+
+  info: '<#339DD7> ℹ <#FFFDD0>Использование: /msg <игрок> <сообщение>'
+  targetOffline: '<red> ⚠ <#FFFDD0>Игрок (<player>), которому вы хотели написать,
+    не найден или не в сети.'
+  consoleError: '<red> ⚠ <#FFFDD0>Эта команда доступна только игрокам!'
+
+ignore:
+  toggle: true
+  consoleError: '<red> ⚠ <#FFFDD0>Эта команда доступна только игрокам!'
+  self: '<red> ⚠ <#FFFDD0>Вы не можете добавить себя в игнор-лист!'
+  notFound: '<red> ⚠ <#FFFDD0>Игрок <gold><player> <#FFFDD0>не найден или не в сети.'
+  added: '<#339DD7> ℹ <#FFFDD0>Игрок <gold><player> <#FFFDD0>добавлен в игнор-лист.'
+  removed: '<#339DD7> ℹ <#FFFDD0>Игрок <gold><player> <#FFFDD0>удалён из игнор-листа.'
+  listEmpty: '<#339DD7> ℹ <#FFFDD0>Ваш список игнорирования пуст.'
+  listHeader: '<#339DD7> ℹ <#FFFDD0>Вы игнорируете:'
+  listEntry: '<gray> • <gold><player>'
+  blockedSender: '<red> ⚠ <#FFFDD0>Игрок <gold><player> <#FFFDD0>не принимает от вас сообщения.'
+  blockedTarget: '<red> ⚠ <#FFFDD0>Вы игнорируете <gold><player><#FFFDD0>. Снимите игнор командой /ignore <player>.'
+  ignoredMessageHint: "<dark_gray>[<gray>Сообщение от игнорируемого игрока <gold><player><gray>] <dark_gray>(наведите для просмотра)"
+
+reply:
+  consoleError: '<red> ⚠ <#FFFDD0>Эта команда доступна только игрокам!'
+  info: '<#339DD7> ℹ <#FFFDD0>Использование: /reply <сообщение>'
+  noTarget: '<red> ⚠ <#FFFDD0>Вам некому отвечать. Сначала получите сообщение или
+    напишите кому-нибудь.'
+
+do:
+  toggle: true
+  consoleError: '<red> ⚠ <#FFFDD0>Эта команда доступна только игрокам!'
+  info: '<#339DD7> ℹ <#FFFDD0>Использование: /do <сообщение>'
+  format: '<gold><player> <gray>→ <aqua><action>'
+  radius: 50
+
+try:
+  toggle: true
+  consoleError: '<red> ⚠ <#FFFDD0>Эта команда доступна только игрокам!'
+  info: '<#339DD7> ℹ <#FFFDD0>Использование: /try <команда>'
+  format: '<gold><player> <gray>→ <aqua><action>: <yellow><r>'
+  results:
+    - '<#fb5454>Неудача:76%'
+    - '<#54fb54>Удача:20%'
+    - '<#fba700>Великолепно:4%'
+  radius: 32
+
+dice:
+  toggle: true
+  consoleError: '<red> ⚠ <#FFFDD0>Эта команда доступна только игрокам!'
+  info: '<#339DD7> ℹ <#FFFDD0>Использование: /dice [кол-во]'
+  info_max: '<#339DD7> ℹ <#FFFDD0>Максимальное количество кубиков за один бросок:
+      <gold><max>'
+  maxRolls: 10
+  results:
+    - ⚀
+    - ⚁
+    - ⚂
+    - ⚃
+    - ⚄
+    - ⚅
+  format: '<#545454><player> <#54fbfb>бросил кубики: <result>'
+  radius: 32
+
+utils:
+  worldtp:
+    toggle: true
+    consoleError: '<red> ⚠ <#FFFDD0>Эта команда доступна только игрокам!'
+    noPermission: '<red> ⚠ <#FFFDD0>У вас нет прав на выполнение этой команды!'
+    info: '<#339DD7> ℹ <#FFFDD0>Использование: /world <мир>'
+    tpSuccess: '<#339DD7> ℹ <#FFFDD0>Вы были телепортированы в мир <gold><world><#FFFDD0>.'
+    worldNotFound: '<red> ⚠ <#FFFDD0>Мир (<world>) не найден.'
+
+  setspawn:
+    toggle: true
+    consoleError: '<red> ⚠ <#FFFDD0>Эта команда доступна только игрокам!'
+    noPermission: '<red> ⚠ <#FFFDD0>У вас нет прав на выполнение этой команды!'
+    info: '<#339DD7> ℹ <#FFFDD0>Использование: /setspawn'
+    success: '<#339DD7> ℹ <#FFFDD0>Точка спавна была успешно установлена на ваше
+      текущее местоположение.'
+  spawn:
+    toggle: true
+    consoleError: '<red> ⚠ <#FFFDD0>Эта команда доступна только игрокам!'
+    noPermission: '<red> ⚠ <#FFFDD0>У вас нет прав на выполнение этой команды!'
+    info: '<#339DD7> ℹ <#FFFDD0>Использование: /spawn'
+    tpSuccess: '<#339DD7> ℹ <#FFFDD0>Вы были телепортированы к точке спавна.'
+    location: world:-195.5,96.0,-445.5,0.0,0.0
+
+sponsor:
+  hat:
+    toggle: true
+    consoleError: '<red> ⚠ <#FFFDD0>Эта команда доступна только игрокам!'
+    noPermission: '<red> ⚠ <#FFFDD0>У вас нет прав на выполнение этой команды!'
+    emptyHand: '<red> ⚠ <#FFFDD0>У вас должна быть пустая рука, чтобы надеть шляпу!'
+    success: '<#339DD7> ℹ <#FFFDD0>Вы надели шляпу!'
+    curseBinding: '<red> ⚠ <#FFFDD0>Вы не можете снять шлем с проклятием несъёмности!'
+
+tp:
+  toggle: true
+  consoleError: '<red> ⚠ <#FFFDD0>Эта команда доступна только игрокам!'
+  noPermission: '<red> ⚠ <#FFFDD0>У вас нет прав на выполнение этой команды!'
+  playerNotFound: '<red> ⚠ <#FFFDD0>Игрок <gold><player> <#FFFDD0>не найден или не в сети.'
+  toggleDenied: '<red> ⚠ <#FFFDD0>Игрок <gold><player> <#FFFDD0>отключил телепортацию к себе.'
+  toPlayer: '<#339DD7> ℹ <#FFFDD0>Вы телепортировались к <gold><player><#FFFDD0>.'
+  playerToPlayer: '<#339DD7> ℹ <#FFFDD0>Вы телепортировали <gold><from> <#FFFDD0>к <gold><to><#FFFDD0>.'
+  toCoords: '<#339DD7> ℹ <#FFFDD0>Вы телепортировались на координаты <gold><x> <y> <z><#FFFDD0>.'
+  invalidCoords: '<red> ⚠ <#FFFDD0>Некорректные координаты!'
+  playerToCoords: '<#339DD7> ℹ <#FFFDD0>Вы телепортировали <gold><player> <#FFFDD0>на координаты <gold><x> <y> <z><#FFFDD0>.'
+  info: '<#339DD7> ℹ <#FFFDD0>Использование: /tp <игрок> или /tp <от> <к> или /tp <x> <y> <z> или /tp <игрок> <x> <y> <z>'
+  log:
+    toPlayer: '<dark_gray>[TP] <gold><executor> <dark_gray>→ <gold><player>'
+    playerToPlayer: '<dark_gray>[TP] <gold><executor> <dark_gray>телепортировал <gold><from> <dark_gray>→ <gold><to>'
+    toCoords: '<dark_gray>[TP] <gold><executor> <dark_gray>→ <gold><x> <y> <z>'
+    playerToCoords: '<dark_gray>[TP] <gold><executor> <dark_gray>телепортировал <gold><player> <dark_gray>→ <gold><x> <y> <z>'
+    hereSuccess: '<dark_gray>[TP] <gold><executor> <dark_gray>притянул <gold><player>'
+    offline: '<dark_gray>[TPO] <gold><executor> <dark_gray>→ <gold><player> <dark_gray>(последний выход)'
+
+tphere:
+  consoleError: '<red> ⚠ <#FFFDD0>Эта команда доступна только игрокам!'
+  noPermission: '<red> ⚠ <#FFFDD0>У вас нет прав на выполнение этой команды!'
+  playerNotFound: '<red> ⚠ <#FFFDD0>Игрок <gold><player> <#FFFDD0>не найден или не в сети.'
+  selfTeleport: '<red> ⚠ <#FFFDD0>Нельзя телепортировать себя к себе.'
+  success: '<#339DD7> ℹ <#FFFDD0>Игрок <gold><player> <#FFFDD0>телепортирован к вам.'
+  successTarget: '<#339DD7> ℹ <#FFFDD0>Вы были телепортированы к <gold><player><#FFFDD0>.'
+  info: '<#339DD7> ℹ <#FFFDD0>Использование: /tphere <игрок>'
+
+tpo:
+  consoleError: '<red> ⚠ <#FFFDD0>Эта команда доступна только игрокам!'
+  noPermission: '<red> ⚠ <#FFFDD0>У вас нет прав на выполнение этой команды!'
+  playerNotFound: '<red> ⚠ <#FFFDD0>Игрок <gold><player> <#FFFDD0>не найден.'
+  logoutLocationNotFound: '<red> ⚠ <#FFFDD0>Последняя точка выхода игрока <gold><player> <#FFFDD0>не найдена.'
+  success: '<#339DD7> ℹ <#FFFDD0>Телепортация к последней точке выхода игрока <gold><player><#FFFDD0>.'
+  onlineSuccess: '<#339DD7> ℹ <#FFFDD0>Игрок <gold><player> <#FFFDD0>онлайн — телепортация к нему.'
+  info: '<#339DD7> ℹ <#FFFDD0>Использование: /tpo <игрок>'
+
+tptoggle:
+  consoleError: '<red> ⚠ <#FFFDD0>Эта команда доступна только игрокам!'
+  disabled: '<#339DD7> ℹ <#FFFDD0>Телепортация к вам <red>отключена<#FFFDD0>.'
+  enabled: '<#339DD7> ℹ <#FFFDD0>Телепортация к вам <green>включена<#FFFDD0>.'
+
+reload:
+  success: '<#339DD7> ℹ <#FFFDD0>Конфигурация плагина была успешно перезагружена.'
+  noPermission: '<red> ⚠ <#FFFDD0>У вас нет прав на выполнение этой команды!'
+
+gamemode:
+  toggle: true
+  consoleError: '<red> ⚠ <#FFFDD0>Эта команда доступна только игрокам!'
+  noPermission: '<red> ⚠ <#FFFDD0>У вас нет прав на режим <gold><mode><#FFFDD0>.'
+  noPermissionOther: '<red> ⚠ <#FFFDD0>У вас нет прав на смену режима другим игрокам.'
+  playerNotFound: '<red> ⚠ <#FFFDD0>Игрок <gold><player> <#FFFDD0>не найден или не в сети.'
+  invalidMode: '<red> ⚠ <#FFFDD0>Неверный режим игры. Допустимые: 0/survival, 1/creative, 2/adventure, 3/spectator.'
+  successSelf: '<#339DD7> ℹ <#FFFDD0>Режим игры изменён на <gold><mode><#FFFDD0>.'
+  successOther: '<#339DD7> ℹ <#FFFDD0>Режим игры игрока <gold><player> <#FFFDD0>изменён на <gold><mode><#FFFDD0>.'
+  successTarget: '<#339DD7> ℹ <#FFFDD0>Ваш режим игры изменён на <gold><mode> <#FFFDD0>игроком <gold><executor><#FFFDD0>.'
+  info: '<#339DD7> ℹ <#FFFDD0>Использование: /gamemode <режим> [игрок]'
+  log:
+    self: '<dark_gray>[GM] <gold><executor> <dark_gray>→ <gold><mode>'
+    other: '<dark_gray>[GM] <gold><executor><dark_gray>: <gold><player> <dark_gray>→ <gold><mode>'
+  modes:
+    survival: 'Выживание'
+    creative: 'Творческий'
+    adventure: 'Приключение'
+    spectator: 'Наблюдатель'

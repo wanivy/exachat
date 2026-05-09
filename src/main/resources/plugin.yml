@@ -1,0 +1,136 @@
+main: pl.mqsla.mqaio.MainPaper
+depend: ["LuckPerms", "PlaceholderAPI"]
+softdepend: ["DiscordSRV"]
+version: 1.0
+name: mq-aio
+authors: [ mqsaya ]
+api-version: 1.21.8
+commands:
+  msg:
+    description: "msg"
+    usage: "/msg"
+    aliases: [w, tell]
+  reply:
+    description: "reply"
+    usage: "/reply"
+    aliases: [r]
+  do:
+    description: "do"
+    usage: "/do"
+    aliases: [me]
+  try:
+    description: "try"
+    usage: "/try"
+  dice:
+    description: "dice"
+    usage: "/dice"
+    aliases: [roll]
+  hat:
+    description: "hat"
+    usage: "/hat"
+  spawn:
+    description: "spawn"
+    usage: "/spawn"
+  setspawn:
+    description: "setspawn"
+    usage: "/setspawn"
+  world:
+    description: "world"
+    usage: "/world"
+  ignore:
+    description: "ignore"
+    usage: "/ignore [player]"
+    aliases: [bl, blacklist]
+  chats:
+    description: "/chats"
+    usage: "/chats"
+  mqaio:
+    description: "/mqaio"
+    usage: "/mqaio <reload>"
+  tp:
+    description: "/tp"
+    usage: "/tp <игрок> | /tp <от> <к> | /tp <x> <y> <z> | /tp <игрок> <x> <y> <z>"
+  tphere:
+    description: "/tphere"
+    usage: "/tphere <игрок>"
+    aliases: [s]
+  tptoggle:
+    description: "/tptoggle"
+    usage: "/tptoggle"
+  tpo:
+    description: "/tpo"
+    usage: "/tpo <игрок>"
+  gamemode:
+    description: "/gamemode"
+    usage: "/gamemode <режим> [игрок]"
+    aliases: [gm]
+permissions:
+  mqaio.reload:
+    description: "/mqaio reload"
+    default: op
+  mqaio.sponsor.hat:
+    description: "/hat"
+    default: false
+  mqaio.worldtp:
+    description: "/world"
+    default: false
+  mqaio.utils.spawn:
+    description: "/spawn"
+    default: false
+  mqaio.utils.spawn.other:
+    description: "/spawn <player>"
+    default: op
+  mqaio.utils.setspawn:
+    description: "/setspawn"
+    default: op
+  mqaio.utils.ignore:
+    description: "/ignore"
+    default: true
+  mqaio.filter.bypass:
+    description: "Bypass forbidden symbol filter (chat, anvil, signs)"
+    default: op
+  mqaio.chat.global.bypass:
+    description: "Сообщения в глобале видят все, даже с выключенным глобалом"
+    default: op
+  mqaio.chat.local.bypass:
+    description: "Сообщения в локале видят все, даже с выключенным локалом"
+    default: op
+  mqaio.vanish.see:
+    description: "Видеть ванишнутых игроков в /msg и /r"
+    default: op
+  mqaio.tp:
+    description: "/tp"
+    default: op
+  mqaio.tphere:
+    description: "/tphere | /s"
+    default: op
+  mqaio.tptoggle:
+    description: "/tptoggle"
+    default: true
+  mqaio.tptoggle.bypass:
+    description: "Телепортироваться к игрокам с выключенным tptoggle"
+    default: op
+  mqaio.tp.log:
+    description: "Видеть логи всех tp-команд в чате"
+    default: op
+  mqaio.tpo:
+    description: "/tpo"
+    default: op
+  mqaio.gamemode.survival:
+    description: "/gamemode survival|0 (себе)"
+    default: op
+  mqaio.gamemode.creative:
+    description: "/gamemode creative|1 (себе)"
+    default: op
+  mqaio.gamemode.adventure:
+    description: "/gamemode adventure|2 (себе)"
+    default: op
+  mqaio.gamemode.spectator:
+    description: "/gamemode spectator|3 (себе)"
+    default: op
+  mqaio.gamemode.other:
+    description: "Менять режим другим игрокам"
+    default: op
+  mqaio.gamemode.log:
+    description: "Видеть логи /gamemode в чате"
+    default: op
