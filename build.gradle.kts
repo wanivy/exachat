@@ -3,6 +3,7 @@ plugins {
     id("java-library") 
     id("maven-publish")
     //id "org.graalvm.buildtools.native" version "0.11.1"
+    kotlin("jvm")
 }
 
 repositories {
@@ -38,15 +39,15 @@ dependencies {
     compileOnly("net.luckperms:api:5.4")
 
     compileOnly(fileTree(mapOf("dir" to "libs", "include" to listOf("*.jar"))))
+    implementation(kotlin("stdlib-jdk8"))
 }
 
 java {
     toolchain.languageVersion.set(JavaLanguageVersion.of(21))
 }
 
-group = "pl.mqsla.mqaio"
+group = "pl.mqsla.mqaio.chat"
 version = "1.0"
-description = "mqaio"
 
 
 publishing {

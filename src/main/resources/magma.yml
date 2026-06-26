@@ -4,14 +4,5 @@ AdvancementListenerMessage:
 DeathListenerMessage:
   toggle: false
 
-PlayerRightClick:
-  toggle: true
-  message: '<green>Имя данного игрока: <gold><player>'
-
-PetRightClickTransfer:
-  toggle: true
-  target: '<gold> <player> <green> передал вам <gold>%pet%'
-  player: '<gold> <player> <green> стал новым владельцем <gold>%pet%'
-
 PlayerKick:
   toggle: true
