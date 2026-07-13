@@ -19,17 +19,17 @@ import pl.mqsla.mqaio.chat.managers.ChatPreferencesManager;
 import pl.mqsla.mqaio.chat.managers.DiscordManager;
 import pl.mqsla.mqaio.chat.managers.IgnoreManager;
 import pl.mqsla.mqaio.chat.managers.LuckPermsManager;
-import pl.mqsla.mqaio.nick.api.NickAPI;
-import pl.mqsla.mqaio.nick.api.NickAPIProvider;
 
 public class PlayerChatEvent implements Listener {
 
     private static final MiniMessage MM = MiniMessage.miniMessage();
 
     private final MainPaper plugin;
+    private final NickAPIOptional nickAPIOptional;
 
     public PlayerChatEvent(MainPaper plugin) {
         this.plugin = plugin;
+        this.nickAPIOptional = new NickAPIOptional();
     }
 
     @EventHandler(priority = EventPriority.LOWEST)
@@ -170,8 +170,7 @@ public class PlayerChatEvent implements Listener {
     }
 
     private Component buildChatComponent(Player player, String prefix, String suffix, String message, String format) {
-        NickAPI nickAPI = NickAPIProvider.INSTANCE.get();
-        String rawNick = nickAPI != null ? nickAPI.getNickOrName(player) : player.getName();
+        String rawNick = nickAPIOptional.getNickOrName(player);
         if (rawNick.isEmpty()) {
             rawNick = player.getName();
         }
@@ -186,5 +185,43 @@ public class PlayerChatEvent implements Listener {
                 Placeholder.parsed("suffix", suffix),
                 Placeholder.unparsed("message", message)
         );
+    }
+
+    private static class NickAPIOptional {
+        private final boolean isAvailable;
+
+        NickAPIOptional() {
+            this.isAvailable = checkNickAPIAvailable();
+        }
+
+        private boolean checkNickAPIAvailable() {
+            try {
+                Class.forName("pl.mqsla.mqaio.nick.api.NickAPIProvider");
+                return true;
+            } catch (ClassNotFoundException e) {
+                return false;
+            }
+        }
+
+        String getNickOrName(Player player) {
+            if (!isAvailable) {
+                return player.getName();
+            }
+
+            try {
+                Class<?> nickAPIProviderClass = Class.forName("pl.mqsla.mqaio.nick.api.NickAPIProvider");
+                Object instance = nickAPIProviderClass.getField("INSTANCE").get(null);
+                Object nickAPI = instance.getClass().getMethod("get").invoke(instance);
+
+                if (nickAPI == null) {
+                    return player.getName();
+                }
+
+                Object result = nickAPI.getClass().getMethod("getNickOrName", org.bukkit.entity.Player.class).invoke(nickAPI, player);
+                return result != null ? result.toString() : player.getName();
+            } catch (Exception e) {
+                return player.getName();
+            }
+        }
     }
 }

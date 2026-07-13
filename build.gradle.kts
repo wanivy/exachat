@@ -38,7 +38,14 @@ dependencies {
     compileOnly("com.discordsrv:discordsrv:1.28.0")
     compileOnly("net.luckperms:api:5.4")
 
-    compileOnly(fileTree(mapOf("dir" to "libs", "include" to listOf("*.jar"))))
+    // Локальные JAR-файлы - добавляем файлы если они существуют
+    val libsDir = file("libs")
+    if (libsDir.exists() && libsDir.isDirectory) {
+        libsDir.listFiles { file -> file.extension == "jar" }?.forEach { jarFile ->
+            implementation(files(jarFile))
+        }
+    }
+    
     implementation(kotlin("stdlib-jdk8"))
 }
 
