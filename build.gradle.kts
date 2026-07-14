@@ -1,26 +1,19 @@
 plugins {
-
-    id("java-library") 
+    id("java-library")
     id("maven-publish")
-    //id "org.graalvm.buildtools.native" version "0.11.1"
     kotlin("jvm")
+    id("xyz.jpenilla.run-paper") version "2.3.1"
 }
 
 repositories {
     mavenCentral()
     maven {
-        url = uri("https://hub.spigotmc.org/nexus/content/repositories/snapshots/")
-    }
-
-    maven {
         name = "papermc"
         url = uri("https://repo.papermc.io/repository/maven-public/")
     }
-
     maven {
         url = uri("https://nexus.scarsz.me/content/groups/public/")
     }
-
     maven {
         url = uri("https://jitpack.io")
     }
@@ -30,11 +23,7 @@ repositories {
 }
 
 dependencies {
-    api("net.kyori:adventure-api:4.25.0")
-    api("net.kyori:adventure-text-minimessage:4.25.0")
-
     compileOnly("io.papermc.paper:paper-api:1.21.11-R0.1-SNAPSHOT")
-
     compileOnly("com.discordsrv:discordsrv:1.28.0")
     compileOnly("net.luckperms:api:5.4")
 
@@ -44,7 +33,7 @@ dependencies {
             implementation(files(jarFile))
         }
     }
-    
+
     implementation(kotlin("stdlib-jdk8"))
 }
 
@@ -54,7 +43,6 @@ java {
 
 group = "pl.examess.chat"
 version = "1.0"
-
 
 publishing {
     publications.create<MavenPublication>("maven") {
@@ -68,4 +56,8 @@ tasks.withType<JavaCompile> {
 
 tasks.withType<Javadoc> {
     options.encoding = "UTF-8"
+}
+
+tasks.runServer {
+    minecraftVersion("1.21.1")
 }

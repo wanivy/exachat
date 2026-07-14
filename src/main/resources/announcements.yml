@@ -1,10 +1,10 @@
 announcements:
   - name: "Sponsor"
-    enabled: true
+    enabled: false
     message: "<gold>Купите крутую спонсорку на нашем сайте!"
     cron: "*/5 * * * *"
 
   - name: "Discord"
-    enabled: true
+    enabled: false
     message: "<aqua>Заходи в наш Discord! discord.gg/example"
     cron: "*/10 * * * *"

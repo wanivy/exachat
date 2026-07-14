@@ -1,0 +1,46 @@
+name: exa-chat
+version: "1.0"
+main: gg.examess.chat.MainPaper
+api-version: "1.21"
+authors:
+  - ex-amess
+dependencies:
+  server:
+    LuckPerms:
+      load: BEFORE
+      required: true
+    PlaceholderAPI:
+      load: BEFORE
+      required: true
+    DiscordSRV:
+      load: BEFORE
+      required: false
+    mq-aio-nicks:
+      load: BEFORE
+      required: false
+
+permissions:
+  examess.chat.reload:
+    description: "/exachat reload"
+    default: op
+  examess.chat.global.bypass:
+    description: "Сообщения в глобале видят все, даже с выключенным глобалом"
+    default: op
+  examess.chat.local.bypass:
+    description: "Сообщения в локале видят все, даже с выключенным локалом"
+    default: op
+  examess.chat.vanish.see:
+    description: "Видеть ванишнутых игроков в /msg и /r"
+    default: op
+  examess.chat.bypass.kick:
+    description: "Обход кика за спам в чате"
+    default: op
+  examess.chat.utils.setspawn:
+    description: "/setspawn"
+    default: op
+  examess.chat.utils.spawn:
+    description: "/spawn"
+    default: op
+  examess.chat.utils.spawn.other:
+    description: "/spawn <player>"
+    default: op

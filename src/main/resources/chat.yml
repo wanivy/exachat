@@ -1,12 +1,12 @@
 global:
   toggle: true
-  format: '<reset>ꀔ <suffix><prefix> <#FBA700><player> → <reset><message>'
+  format: '<suffix><prefix> <#FBA700><player> → <reset><message>'
 local:
   toggle: true
-  format: '<reset>ꀊ <suffix><prefix> <#54FC54><player> → <gray><message>'
+  format: '<suffix><prefix> <#54FC54><player> → <gray><message>'
 whisper:
   toggle: true
-  format: '<reset>:round_pushpin: <#B0CAE8><player> <#12FC11><message>'
+  format: '<#B0CAE8><player> <#12FC11><message>'
 
 join:
   hasPlayedBefore: '[<#55FF55>+<reset>] <#B0CAE8><player>'
