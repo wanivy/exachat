@@ -23,7 +23,7 @@ public class SetSpawnCommand implements BasicCommand {
             return;
         }
 
-        if (!player.hasPermission("mqaio.utils.setspawn")) {
+        if (!player.hasPermission("examess.chat.utils.setspawn")) {
             sender.sendMessage(MM.deserialize(cfg.setSpawnNoPermission()));
             return;
         }

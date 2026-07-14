@@ -17,9 +17,6 @@ repositories {
     maven {
         url = uri("https://jitpack.io")
     }
-    maven {
-        url = uri("https://repo.extendedclip.com/releases/")
-    }
 }
 
 dependencies {
@@ -41,7 +38,7 @@ java {
     toolchain.languageVersion.set(JavaLanguageVersion.of(21))
 }
 
-group = "pl.examess.chat"
+group = "gg.examess.chat"
 version = "1.0"
 
 publishing {

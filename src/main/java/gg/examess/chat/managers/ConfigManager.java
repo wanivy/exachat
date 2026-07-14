@@ -21,11 +21,10 @@ public class ConfigManager {
 
     private static final String[] CONFIG_FILES = {
             "chat.yml",
-            "filter.yml",
             "discord.yml",
             "listeners.yml",
             "commands.yml",
-            "magma.yml",
+            "wfm.yml",
             "announcements.yml"
     };
 

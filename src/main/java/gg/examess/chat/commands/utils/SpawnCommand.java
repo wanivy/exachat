@@ -3,6 +3,7 @@ package gg.examess.chat.commands.utils;
 import io.papermc.paper.command.brigadier.BasicCommand;
 import io.papermc.paper.command.brigadier.CommandSourceStack;
 import net.kyori.adventure.text.minimessage.MiniMessage;
+import net.kyori.adventure.text.minimessage.tag.resolver.Placeholder;
 import org.bukkit.Bukkit;
 import org.bukkit.Location;
 import org.bukkit.World;
@@ -25,25 +26,27 @@ public class SpawnCommand implements BasicCommand {
         MainConfig cfg = MainConfig.getInstance();
 
         if (args.length == 1) {
-            if (!(sender instanceof Player) && !sender.hasPermission("mqaio.utils.spawn.other")) {
-                sender.sendMessage(MM.deserialize("<red> ⚠ <#FFFDD0>У вас нет прав для отправки игроков на спавн."));
-                return;
-            }
-            if (sender instanceof Player sp && !sp.hasPermission("mqaio.utils.spawn.other")) {
-                sp.sendMessage(MM.deserialize("<red> ⚠ <#FFFDD0>У вас нет прав для отправки игроков на спавн."));
+            if (!sender.hasPermission("examess.chat.utils.spawn.other")) {
+                sender.sendMessage(MM.deserialize(cfg.spawnOtherNoPermission()));
                 return;
             }
 
             Player target = Bukkit.getPlayerExact(args[0]);
             if (target == null) {
-                sender.sendMessage(MM.deserialize("<red> ⚠ <#FFFDD0>Игрок <gold>" + args[0] + "<#FFFDD0> не найден."));
+                sender.sendMessage(MM.deserialize(
+                        cfg.spawnOtherNotFound(),
+                        Placeholder.unparsed("player", args[0])
+                ));
                 return;
             }
 
             teleportToSpawn(target, cfg);
             target.sendMessage(MM.deserialize(cfg.spawnSuccess()));
             if (!sender.equals(target)) {
-                sender.sendMessage(MM.deserialize("<#339DD7> ℹ <#FFFDD0>Игрок <gold>" + target.getName() + "<#FFFDD0> отправлен на спавн."));
+                sender.sendMessage(MM.deserialize(
+                        cfg.spawnOtherSuccess(),
+                        Placeholder.unparsed("player", target.getName())
+                ));
             }
             return;
         }
@@ -53,7 +56,7 @@ public class SpawnCommand implements BasicCommand {
             return;
         }
 
-        if (!player.hasPermission("mqaio.utils.spawn")) {
+        if (!player.hasPermission("examess.chat.utils.spawn")) {
             player.sendMessage(MM.deserialize(cfg.spawnNoPermission()));
             return;
         }
@@ -70,7 +73,7 @@ public class SpawnCommand implements BasicCommand {
     public static boolean teleportToSpawn(Player player, MainConfig cfg) {
         String raw = cfg.getSpawnLocationRaw();
         if (raw == null || raw.isBlank()) {
-            player.sendMessage(MM.deserialize("<red> ⚠ <#FFFDD0>Точка спавна не установлена. Используйте /setspawn."));
+            player.sendMessage(MM.deserialize(cfg.spawnLocationNotSet()));
             return false;
         }
 
@@ -86,7 +89,7 @@ public class SpawnCommand implements BasicCommand {
 
             World world = Bukkit.getWorld(worldName);
             if (world == null) {
-                player.sendMessage(MM.deserialize("<red> ⚠ <#FFFDD0>Мир спавна не найден."));
+                player.sendMessage(MM.deserialize(cfg.spawnLocationNotSet()));
                 return false;
             }
 
@@ -97,7 +100,7 @@ public class SpawnCommand implements BasicCommand {
             player.teleport(spawnLoc);
             return true;
         } catch (Exception e) {
-            player.sendMessage(MM.deserialize("<red> ⚠ <#FFFDD0>Ошибка при чтении точки спавна из конфига."));
+            player.sendMessage(MM.deserialize(cfg.spawnLocationReadError()));
             return false;
         }
     }
@@ -105,7 +108,7 @@ public class SpawnCommand implements BasicCommand {
     @Override
     public @NonNull Collection<String> suggest(@NonNull CommandSourceStack commandSourceStack, String @NonNull [] args) {
         CommandSender sender = commandSourceStack.getSender();
-        if (args.length == 1 && sender.hasPermission("mqaio.utils.spawn.other")) {
+        if (args.length == 1 && sender.hasPermission("examess.chat.utils.spawn.other")) {
             return Bukkit.getOnlinePlayers().stream()
                     .map(Player::getName)
                     .filter(name -> name.toLowerCase().startsWith(args[0].toLowerCase()))

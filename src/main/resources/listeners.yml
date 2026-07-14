@@ -1,11 +1,11 @@
 title:
   hasPlayedBefore:
     toggle: false
-    title: <#FFFFFF>С возвращением на <#FF9B00>Magma VI
+    title: <#FFFFFF>С возвращением на <#FF9B00>Сервер
     subtitle: <gray>Приятной игры!
   firstTime:
     toggle: false
-    title: <#FFFFFF>Добро пожаловать на <#FF9B00>Magma VI
+    title: <#FFFFFF>Добро пожаловать на <#FF9B00>Сервер
     subtitle: <gray>Приятной игры!
   fadeIn: 1
   stay: 5
@@ -15,7 +15,7 @@ newsline:
   delayTicks: 40
   newsLine:
     - <#B0CAE8>➤ Представляете, у нас теперь есть новый сайт!
-    - Посетите <gold>https://magmamc.org/<#B0CAE8> для получения дополнительной информации.
+    - Посетите <gold>https://wanivy.com/<#B0CAE8> для получения дополнительной информации.
 
   newsLine_toggle: false
 
