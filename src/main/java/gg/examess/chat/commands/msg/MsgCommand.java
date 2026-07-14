@@ -1,7 +1,12 @@
 package gg.examess.chat.commands.msg;
 
+import com.mojang.brigadier.Command;
+import com.mojang.brigadier.arguments.StringArgumentType;
+import com.mojang.brigadier.suggestion.SuggestionProvider;
+import com.mojang.brigadier.tree.LiteralCommandNode;
 import io.papermc.paper.command.brigadier.BasicCommand;
 import io.papermc.paper.command.brigadier.CommandSourceStack;
+import io.papermc.paper.command.brigadier.Commands;
 import net.kyori.adventure.text.Component;
 import net.kyori.adventure.text.event.ClickEvent;
 import net.kyori.adventure.text.minimessage.MiniMessage;
@@ -18,32 +23,66 @@ import java.util.Map;
 import java.util.UUID;
 import java.util.concurrent.ConcurrentHashMap;
 
-public class MsgCommand implements BasicCommand {
+public class MsgCommand {
 
     private static final MiniMessage MM = MiniMessage.miniMessage();
 
     public static final Map<UUID, UUID> lastTarget = new ConcurrentHashMap<>();
 
-    @Override
-    public void execute(@NonNull CommandSourceStack commandSourceStack, String @NonNull [] args) {
-        CommandSender sender = commandSourceStack.getSender();
+    private static final SuggestionProvider<CommandSourceStack> TARGET_SUGGESTIONS = (ctx, builder) -> {
+        CommandSender sender = ctx.getSource().getSender();
+        String remaining = builder.getRemainingLowerCase();
+        for (Player p : Bukkit.getOnlinePlayers()) {
+            if (!p.getName().toLowerCase().startsWith(remaining)) continue;
+            if (VanishManager.getInstance().isVanished(p)) {
+                boolean canSee = sender.hasPermission("examess.chat.vanish.see");
+                boolean activeDialog = sender instanceof Player sp
+                        && p.getUniqueId().equals(lastTarget.get(sp.getUniqueId()));
+                if (!canSee && !activeDialog) continue;
+            }
+            builder.suggest(p.getName());
+        }
+        return builder.buildFuture();
+    };
+
+    public LiteralCommandNode<CommandSourceStack> build() {
+        return Commands.literal("msg")
+                .executes(ctx -> info(ctx.getSource()))
+                .then(Commands.argument("target", StringArgumentType.word())
+                        .suggests(TARGET_SUGGESTIONS)
+                        .executes(ctx -> info(ctx.getSource()))
+                        .then(Commands.argument("message", StringArgumentType.greedyString())
+                                .executes(ctx -> send(ctx.getSource(),
+                                        StringArgumentType.getString(ctx, "target"),
+                                        StringArgumentType.getString(ctx, "message")))))
+                .build();
+    }
+
+    private int info(CommandSourceStack source) {
+        CommandSender sender = source.getSender();
+        MainConfig cfg = MainConfig.getInstance();
+        if (!(sender instanceof Player)) {
+            sender.sendMessage(MM.deserialize(cfg.msgConsoleError()));
+        } else {
+            sender.sendMessage(MM.deserialize(cfg.msgInfo()));
+        }
+        return Command.SINGLE_SUCCESS;
+    }
+
+    private int send(CommandSourceStack source, String targetName, String message) {
+        CommandSender sender = source.getSender();
         MainConfig cfg = MainConfig.getInstance();
 
         if (!(sender instanceof Player player)) {
             sender.sendMessage(MM.deserialize(cfg.msgConsoleError()));
-            return;
+            return Command.SINGLE_SUCCESS;
         }
 
-        if (args.length < 2) {
-            sender.sendMessage(MM.deserialize(cfg.msgInfo()));
-            return;
-        }
-
-        Player target = player.getServer().getPlayerExact(args[0]);
+        Player target = Bukkit.getPlayerExact(targetName);
         if (target == null || !target.isOnline()) {
             player.sendMessage(MM.deserialize(cfg.msgTargetOffline(),
-                    Placeholder.parsed("player", args[0])));
-            return;
+                    Placeholder.parsed("player", targetName)));
+            return Command.SINGLE_SUCCESS;
         }
 
         boolean vanished = VanishManager.getInstance().isVanished(target);
@@ -52,28 +91,29 @@ public class MsgCommand implements BasicCommand {
             boolean hasActiveDialog = target.getUniqueId().equals(lastTarget.get(player.getUniqueId()));
             if (!canSeeVanished && !hasActiveDialog) {
                 player.sendMessage(MM.deserialize(cfg.msgTargetOffline(),
-                        Placeholder.parsed("player", args[0])));
-                return;
+                        Placeholder.parsed("player", targetName)));
+                return Command.SINGLE_SUCCESS;
             }
+        }
+
+        if (target.getUniqueId() == player.getUniqueId()) {
+            player.sendMessage(MM.deserialize(cfg.msgTargetIsYou(),
+                    Placeholder.parsed("player", target.getName())));
+            return Command.SINGLE_SUCCESS;
         }
 
         if (IgnoreManager.getInstance().isIgnored(target.getUniqueId(), player.getUniqueId())) {
             player.sendMessage(MM.deserialize(cfg.ignoreBlockedSender(),
                     Placeholder.parsed("player", target.getName())));
-            return;
+            return Command.SINGLE_SUCCESS;
         }
 
         if (IgnoreManager.getInstance().isIgnored(player.getUniqueId(), target.getUniqueId())) {
             player.sendMessage(MM.deserialize(cfg.ignoreBlockedTarget(),
                     Placeholder.parsed("player", target.getName())));
-            return;
+            return Command.SINGLE_SUCCESS;
         }
 
-        StringBuilder sb = new StringBuilder();
-        for (int i = 1; i < args.length; i++) {
-            sb.append(args[i]).append(" ");
-        }
-        String message = sb.toString().trim();
 
         Component toTarget = MM.deserialize(cfg.msgFormatTarget() + " ",
                 Placeholder.component("player",
@@ -99,6 +139,8 @@ public class MsgCommand implements BasicCommand {
 
         lastTarget.put(player.getUniqueId(), target.getUniqueId());
         lastTarget.put(target.getUniqueId(), player.getUniqueId());
+
+        return Command.SINGLE_SUCCESS;
     }
 
     private void playSound(Player player, boolean enabled, String sound, float volume, float pitch) {

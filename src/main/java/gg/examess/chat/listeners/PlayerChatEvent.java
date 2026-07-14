@@ -19,6 +19,7 @@ import gg.examess.chat.managers.ChatPreferencesManager;
 import gg.examess.chat.managers.DiscordManager;
 import gg.examess.chat.managers.IgnoreManager;
 import gg.examess.chat.managers.LuckPermsManager;
+import me.clip.placeholderapi.PlaceholderAPI;
 
 public class PlayerChatEvent implements Listener {
 
@@ -179,7 +180,12 @@ public class PlayerChatEvent implements Listener {
                 .hoverEvent(HoverEvent.showText(Component.text("Написать в ЛС")))
                 .clickEvent(ClickEvent.suggestCommand("/msg " + player.getName() + " "));
 
-        return MM.deserialize(format,
+        String parcedFormat = format;
+        if (plugin.isPlaceholderApiEnabled()){
+            parcedFormat = PlaceholderAPI.setPlaceholders(player, parcedFormat);
+        }
+
+        return MM.deserialize(parcedFormat,
                 Placeholder.component("player", nickComponent),
                 Placeholder.parsed("prefix", prefix),
                 Placeholder.parsed("suffix", suffix),

@@ -16,6 +16,7 @@ msg:
   info: '<#339DD7> ℹ <#FFFDD0>Использование: /msg <игрок> <сообщение>'
   targetOffline: '<red> ⚠ <#FFFDD0>Игрок (<player>), которому вы хотели написать,
     не найден или не в сети.'
+  targetIsYou: '<red> ⚠ <#FFFDD0>Игрок (<player>), которому вы хотели написать это вы.'
   consoleError: '<red> ⚠ <#FFFDD0>Эта команда доступна только игрокам!'
 
 ignore:
@@ -93,3 +94,7 @@ utils:
     SpawnLocationNotSet: '<red> ⚠ <#FFFDD0>Точка спавна не установлена. Используйте /setspawn.'
     SpawnLocationReadError: '<red> ⚠ <#FFFDD0>Ошибка при чтении точки спавна из конфига.'
     location: world:-195.5,96.0,-445.5,0.0,0.0
+
+reload:
+  success: '<green>[Хуйначат] Плагин успешно перезагружен'
+  noPermission: '<red> ⚠ <#FFFDD0>У вас нет прав на выполнение этой команды!'

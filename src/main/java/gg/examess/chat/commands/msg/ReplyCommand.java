@@ -1,7 +1,11 @@
 package gg.examess.chat.commands.msg;
 
+import com.mojang.brigadier.Command;
+import com.mojang.brigadier.arguments.StringArgumentType;
+import com.mojang.brigadier.tree.LiteralCommandNode;
 import io.papermc.paper.command.brigadier.BasicCommand;
 import io.papermc.paper.command.brigadier.CommandSourceStack;
+import io.papermc.paper.command.brigadier.Commands;
 import net.kyori.adventure.text.Component;
 import net.kyori.adventure.text.event.ClickEvent;
 import net.kyori.adventure.text.minimessage.MiniMessage;
@@ -15,29 +19,40 @@ import gg.examess.chat.managers.VanishManager;
 
 import java.util.UUID;
 
-public class ReplyCommand implements BasicCommand {
+public class ReplyCommand {
 
     private static final MiniMessage MM = MiniMessage.miniMessage();
 
-    @Override
-    public void execute(@NonNull CommandSourceStack commandSourceStack, String @NonNull [] args) {
-        CommandSender sender = commandSourceStack.getSender();
+    public LiteralCommandNode<CommandSourceStack> build() {
+        return Commands.literal("reply")
+                .executes(ctx -> {
+                    CommandSender sender = ctx.getSource().getSender();
+                    MainConfig cfg = MainConfig.getInstance();
+                    if (!(sender instanceof Player)) {
+                        sender.sendMessage(MM.deserialize(cfg.replyConsoleError()));
+                    } else {
+                        sender.sendMessage(MM.deserialize(cfg.replyInfo()));
+                    }
+                    return Command.SINGLE_SUCCESS;
+                })
+                .then(Commands.argument("message", StringArgumentType.greedyString())
+                        .executes(ctx -> reply(ctx.getSource(), StringArgumentType.getString(ctx, "message"))))
+                .build();
+    }
+
+    private int reply(CommandSourceStack source, String message) {
+        CommandSender sender = source.getSender();
         MainConfig cfg = MainConfig.getInstance();
 
         if (!(sender instanceof Player player)) {
             sender.sendMessage(MM.deserialize(cfg.replyConsoleError()));
-            return;
-        }
-
-        if (args.length < 1) {
-            sender.sendMessage(MM.deserialize(cfg.replyInfo()));
-            return;
+            return Command.SINGLE_SUCCESS;
         }
 
         UUID targetUUID = MsgCommand.lastTarget.get(player.getUniqueId());
         if (targetUUID == null) {
             player.sendMessage(MM.deserialize(cfg.replyNoTarget()));
-            return;
+            return Command.SINGLE_SUCCESS;
         }
 
         Player target = Bukkit.getPlayer(targetUUID);
@@ -45,7 +60,7 @@ public class ReplyCommand implements BasicCommand {
             String name = Bukkit.getOfflinePlayer(targetUUID).getName();
             player.sendMessage(MM.deserialize(cfg.msgTargetOffline(),
                     Placeholder.parsed("player", name != null ? name : targetUUID.toString())));
-            return;
+            return Command.SINGLE_SUCCESS;
         }
 
         boolean vanished = VanishManager.getInstance().isVanished(target);
@@ -55,13 +70,9 @@ public class ReplyCommand implements BasicCommand {
             if (!canSeeVanished && !hasActiveDialog) {
                 player.sendMessage(MM.deserialize(cfg.msgTargetOffline(),
                         Placeholder.parsed("player", target.getName())));
-                return;
+                return Command.SINGLE_SUCCESS;
             }
         }
-
-        StringBuilder sb = new StringBuilder();
-        for (String arg : args) sb.append(arg).append(" ");
-        String message = sb.toString().trim();
 
         Component toTarget = MM.deserialize(cfg.msgFormatTarget() + " ",
                 Placeholder.component("player",
@@ -83,5 +94,6 @@ public class ReplyCommand implements BasicCommand {
 
         MsgCommand.lastTarget.put(player.getUniqueId(), target.getUniqueId());
         MsgCommand.lastTarget.put(target.getUniqueId(), player.getUniqueId());
+        return Command.SINGLE_SUCCESS;
     }
 }

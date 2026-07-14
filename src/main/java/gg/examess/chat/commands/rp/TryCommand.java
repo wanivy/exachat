@@ -1,7 +1,11 @@
 package gg.examess.chat.commands.rp;
 
+import com.mojang.brigadier.Command;
+import com.mojang.brigadier.arguments.StringArgumentType;
+import com.mojang.brigadier.tree.LiteralCommandNode;
 import io.papermc.paper.command.brigadier.BasicCommand;
 import io.papermc.paper.command.brigadier.CommandSourceStack;
+import io.papermc.paper.command.brigadier.Commands;
 import net.kyori.adventure.text.Component;
 import net.kyori.adventure.text.event.ClickEvent;
 import net.kyori.adventure.text.minimessage.MiniMessage;
@@ -15,26 +19,35 @@ import gg.examess.chat.MainConfig;
 import java.util.List;
 import java.util.concurrent.ThreadLocalRandom;
 
-public class TryCommand implements BasicCommand {
+public class TryCommand {
 
     private static final MiniMessage MM = MiniMessage.miniMessage();
 
-    @Override
-    public void execute(@NonNull CommandSourceStack commandSourceStack, String @NonNull [] args) {
-        CommandSender sender = commandSourceStack.getSender();
+    public LiteralCommandNode<CommandSourceStack> build() {
+        return Commands.literal("try")
+                .executes(ctx -> {
+                    CommandSender sender = ctx.getSource().getSender();
+                    MainConfig cfg = MainConfig.getInstance();
+                    if (!(sender instanceof Player)) {
+                        sender.sendMessage(MM.deserialize(cfg.tryConsoleError()));
+                    } else {
+                        sender.sendMessage(MM.deserialize(cfg.tryInfo()));
+                    }
+                    return Command.SINGLE_SUCCESS;
+                })
+                .then(Commands.argument("action", StringArgumentType.greedyString())
+                        .executes(ctx -> run(ctx.getSource(), StringArgumentType.getString(ctx, "action"))))
+                .build();
+    }
+
+    private int run(CommandSourceStack source, String action) {
+        CommandSender sender = source.getSender();
         MainConfig cfg = MainConfig.getInstance();
 
         if (!(sender instanceof Player player)) {
             sender.sendMessage(MM.deserialize(cfg.tryConsoleError()));
-            return;
+            return Command.SINGLE_SUCCESS;
         }
-
-        if (args.length < 1) {
-            sender.sendMessage(MM.deserialize(cfg.tryInfo()));
-            return;
-        }
-
-        String action = String.join(" ", args);
 
         List<String> results = cfg.tryResults();
         String result = results.get(ThreadLocalRandom.current().nextInt(results.size()));
@@ -57,5 +70,6 @@ public class TryCommand implements BasicCommand {
                 p.sendMessage(finalMessage);
             }
         }
+        return Command.SINGLE_SUCCESS;
     }
 }

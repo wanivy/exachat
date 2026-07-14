@@ -1,7 +1,12 @@
 package gg.examess.chat.commands.rp;
 
+import com.mojang.brigadier.Command;
+import com.mojang.brigadier.arguments.IntegerArgumentType;
+import com.mojang.brigadier.suggestion.SuggestionProvider;
+import com.mojang.brigadier.tree.LiteralCommandNode;
 import io.papermc.paper.command.brigadier.BasicCommand;
 import io.papermc.paper.command.brigadier.CommandSourceStack;
+import io.papermc.paper.command.brigadier.Commands;
 import net.kyori.adventure.text.Component;
 import net.kyori.adventure.text.event.ClickEvent;
 import net.kyori.adventure.text.minimessage.MiniMessage;
@@ -17,41 +22,49 @@ import java.util.Collection;
 import java.util.List;
 import java.util.concurrent.ThreadLocalRandom;
 
-public class DiceCommand implements BasicCommand {
+public class DiceCommand {
 
     private static final MiniMessage MM = MiniMessage.miniMessage();
 
-    @Override
-    public void execute(@NonNull CommandSourceStack commandSourceStack, String @NonNull [] args) {
-        CommandSender sender = commandSourceStack.getSender();
+    private static final SuggestionProvider<CommandSourceStack> COUNT_SUGGESTIONS = (ctx, builder) -> {
+        int max = MainConfig.getInstance().diceMaxRolls();
+        String remaining = builder.getRemaining();
+        for (int i = 1; i <= max; i++) {
+            if (String.valueOf(i).startsWith(remaining)) builder.suggest(i);
+        }
+        return builder.buildFuture();
+    };
+
+    public LiteralCommandNode<CommandSourceStack> build() {
+        return Commands.literal("dice")
+                .executes(ctx -> roll(ctx.getSource(), 1))
+                .then(Commands.argument("count", IntegerArgumentType.integer(1))
+                        .suggests(COUNT_SUGGESTIONS)
+                        .executes(ctx -> roll(ctx.getSource(), IntegerArgumentType.getInteger(ctx, "count"))))
+                .build();
+    }
+
+    private int roll(CommandSourceStack source, int count) {
+        CommandSender sender = source.getSender();
         MainConfig cfg = MainConfig.getInstance();
 
         if (!(sender instanceof Player player)) {
             sender.sendMessage(MM.deserialize(cfg.diceConsoleError()));
-            return;
+            return Command.SINGLE_SUCCESS;
         }
 
         int maxCount = cfg.diceMaxRolls();
-        int count = 1;
 
-        if (args.length > 0) {
-            try {
-                count = Integer.parseInt(args[0]);
-                if (count < 1 || count > maxCount) {
-                    sender.sendMessage(MM.deserialize(cfg.diceInfoMax(),
-                            Placeholder.unparsed("max", String.valueOf(maxCount))));
-                    return;
-                }
-            } catch (NumberFormatException e) {
-                sender.sendMessage(MM.deserialize(cfg.diceInfo()));
-                return;
-            }
+        if (count < 1 || count > maxCount) {
+            sender.sendMessage(MM.deserialize(cfg.diceInfoMax(),
+                    Placeholder.unparsed("max", String.valueOf(maxCount))));
+            return Command.SINGLE_SUCCESS;
         }
 
         List<String> resultsPool = cfg.diceResults();
         if (resultsPool.isEmpty()) {
             player.sendMessage(Component.text("Ошибка: список результатов в конфиге пуст!"));
-            return;
+            return Command.SINGLE_SUCCESS;
         }
 
         List<String> rolled = new ArrayList<>();
@@ -76,19 +89,6 @@ public class DiceCommand implements BasicCommand {
                 p.sendMessage(finalMessage);
             }
         }
-    }
-
-    @Override
-    public @NonNull Collection<String> suggest(@NonNull CommandSourceStack commandSourceStack, String @NonNull [] args) {
-        if (args.length == 1) {
-            int max = MainConfig.getInstance().diceMaxRolls();
-            List<String> suggestions = new ArrayList<>();
-            for (int i = 1; i <= max; i++) {
-                String val = String.valueOf(i);
-                if (val.startsWith(args[0])) suggestions.add(val);
-            }
-            return suggestions;
-        }
-        return List.of();
+        return Command.SINGLE_SUCCESS;
     }
 }
