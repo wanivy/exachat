@@ -9,4 +9,4 @@ pluginManagement {
  * This project uses @Incubating APIs which are subject to change.
  */
 
-rootProject.name = "mqaio-chat"
+rootProject.name = "exa-chat"

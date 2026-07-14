@@ -38,7 +38,6 @@ dependencies {
     compileOnly("com.discordsrv:discordsrv:1.28.0")
     compileOnly("net.luckperms:api:5.4")
 
-    // Локальные JAR-файлы - добавляем файлы если они существуют
     val libsDir = file("libs")
     if (libsDir.exists() && libsDir.isDirectory) {
         libsDir.listFiles { file -> file.extension == "jar" }?.forEach { jarFile ->
@@ -53,7 +52,7 @@ java {
     toolchain.languageVersion.set(JavaLanguageVersion.of(21))
 }
 
-group = "pl.mqsla.mqaio.chat"
+group = "pl.examess.chat"
 version = "1.0"
 
 

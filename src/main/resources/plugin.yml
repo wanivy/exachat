@@ -1,4 +1,4 @@
-main: pl.mqsla.mqaio.chat.MainPaper
+main: pl.examess.chat.MainPaper
 depend: ["LuckPerms", "PlaceholderAPI"]
 softdepend: ["DiscordSRV", "mq-aio-nicks"]
 version: 1.0
