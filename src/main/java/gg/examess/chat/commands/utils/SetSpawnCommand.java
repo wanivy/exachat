@@ -1,7 +1,10 @@
 package gg.examess.chat.commands.utils;
 
+import com.mojang.brigadier.Command;
+import com.mojang.brigadier.tree.LiteralCommandNode;
 import io.papermc.paper.command.brigadier.BasicCommand;
 import io.papermc.paper.command.brigadier.CommandSourceStack;
+import io.papermc.paper.command.brigadier.Commands;
 import net.kyori.adventure.text.minimessage.MiniMessage;
 import org.bukkit.Location;
 import org.bukkit.command.CommandSender;
@@ -9,28 +12,29 @@ import org.bukkit.entity.Player;
 import org.jspecify.annotations.NonNull;
 import gg.examess.chat.MainConfig;
 
-public class SetSpawnCommand implements BasicCommand {
+public class SetSpawnCommand {
 
     private static final MiniMessage MM = MiniMessage.miniMessage();
 
-    @Override
-    public void execute(@NonNull CommandSourceStack commandSourceStack, String @NonNull [] args) {
-        CommandSender sender = commandSourceStack.getSender();
+    public LiteralCommandNode<CommandSourceStack> build() {
+        return Commands.literal("setspawn")
+                .executes(ctx -> run(ctx.getSource()))
+                .requires(sender -> sender.getSender().hasPermission("examess.chat.utils.setspawn"))
+                .build();
+    }
+
+    private int run(CommandSourceStack source) {
+        CommandSender sender = source.getSender();
         MainConfig cfg = MainConfig.getInstance();
 
         if (!(sender instanceof Player player)) {
             sender.sendMessage(MM.deserialize(cfg.setSpawnConsoleError()));
-            return;
+            return Command.SINGLE_SUCCESS;
         }
 
         if (!player.hasPermission("examess.chat.utils.setspawn")) {
             sender.sendMessage(MM.deserialize(cfg.setSpawnNoPermission()));
-            return;
-        }
-
-        if (args.length > 0) {
-            player.sendMessage(MM.deserialize(cfg.setSpawnInfo()));
-            return;
+            return Command.SINGLE_SUCCESS;
         }
 
         Location loc = player.getLocation();
@@ -45,5 +49,6 @@ public class SetSpawnCommand implements BasicCommand {
         player.getWorld().setSpawnLocation(loc.getBlockX(), loc.getBlockY(), loc.getBlockZ());
 
         player.sendMessage(MM.deserialize(cfg.setSpawnSuccess()));
+        return Command.SINGLE_SUCCESS;
     }
 }

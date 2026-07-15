@@ -1,7 +1,15 @@
 package gg.examess.chat.commands.utils;
 
+import com.mojang.brigadier.Command;
+import com.mojang.brigadier.arguments.ArgumentType;
+import com.mojang.brigadier.context.CommandContext;
+import com.mojang.brigadier.exceptions.CommandSyntaxException;
+import com.mojang.brigadier.tree.LiteralCommandNode;
 import io.papermc.paper.command.brigadier.BasicCommand;
 import io.papermc.paper.command.brigadier.CommandSourceStack;
+import io.papermc.paper.command.brigadier.Commands;
+import io.papermc.paper.command.brigadier.argument.ArgumentTypes;
+import io.papermc.paper.command.brigadier.argument.resolvers.selector.PlayerSelectorArgumentResolver;
 import net.kyori.adventure.text.minimessage.MiniMessage;
 import net.kyori.adventure.text.minimessage.tag.resolver.Placeholder;
 import org.bukkit.Bukkit;
@@ -16,58 +24,58 @@ import java.util.Collection;
 import java.util.List;
 import java.util.stream.Collectors;
 
-public class SpawnCommand implements BasicCommand {
+public class SpawnCommand {
 
     private static final MiniMessage MM = MiniMessage.miniMessage();
 
-    @Override
-    public void execute(@NonNull CommandSourceStack commandSourceStack, String @NonNull [] args) {
-        CommandSender sender = commandSourceStack.getSender();
+    public LiteralCommandNode<CommandSourceStack> build() {
+        return Commands.literal("spawn")
+                .executes(ctx -> self(ctx.getSource()))
+                .requires(sender -> sender.getSender().hasPermission("examess.chat.utils.spawn"))
+                .then(Commands.argument("target", ArgumentTypes.player())
+                        .requires(src -> src.getSender().hasPermission("examess.chat.utils.spawn.other"))
+                        .executes(ctx -> other(ctx)))
+                .build();
+    }
+
+    private int self(CommandSourceStack source) {
+        CommandSender sender = source.getSender();
         MainConfig cfg = MainConfig.getInstance();
-
-        if (args.length == 1) {
-            if (!sender.hasPermission("examess.chat.utils.spawn.other")) {
-                sender.sendMessage(MM.deserialize(cfg.spawnOtherNoPermission()));
-                return;
-            }
-
-            Player target = Bukkit.getPlayerExact(args[0]);
-            if (target == null) {
-                sender.sendMessage(MM.deserialize(
-                        cfg.spawnOtherNotFound(),
-                        Placeholder.unparsed("player", args[0])
-                ));
-                return;
-            }
-
-            teleportToSpawn(target, cfg);
-            target.sendMessage(MM.deserialize(cfg.spawnSuccess()));
-            if (!sender.equals(target)) {
-                sender.sendMessage(MM.deserialize(
-                        cfg.spawnOtherSuccess(),
-                        Placeholder.unparsed("player", target.getName())
-                ));
-            }
-            return;
-        }
 
         if (!(sender instanceof Player player)) {
             sender.sendMessage(MM.deserialize(cfg.spawnConsoleError()));
-            return;
+            return Command.SINGLE_SUCCESS;
         }
 
         if (!player.hasPermission("examess.chat.utils.spawn")) {
             player.sendMessage(MM.deserialize(cfg.spawnNoPermission()));
-            return;
+            return Command.SINGLE_SUCCESS;
         }
 
-        if (args.length > 1) {
-            player.sendMessage(MM.deserialize(cfg.spawnInfo()));
-            return;
-        }
-
-        if (!teleportToSpawn(player, cfg)) return;
+        if (!teleportToSpawn(player, cfg)) return Command.SINGLE_SUCCESS;
         player.sendMessage(MM.deserialize(cfg.spawnSuccess()));
+        return Command.SINGLE_SUCCESS;
+    }
+
+    private int other(CommandContext<CommandSourceStack> ctx) throws CommandSyntaxException {
+        CommandSourceStack source = ctx.getSource();
+        MainConfig cfg = MainConfig.getInstance();
+
+        List<Player> resolved = ctx.getArgument("target", PlayerSelectorArgumentResolver.class)
+                .resolve(source);
+
+        if (resolved.isEmpty()) return Command.SINGLE_SUCCESS;
+        Player target = resolved.get(0);
+
+        teleportToSpawn(target, cfg);
+        target.sendMessage(MM.deserialize(cfg.spawnSuccess()));
+
+        if (!source.getSender().equals(target)) {
+            source.getSender().sendMessage(MM.deserialize(
+                    "<#339DD7> ℹ <#FFFDD0>Игрок <gold>" + target.getName()
+                            + "<#FFFDD0> отправлен на спавн."));
+        }
+        return Command.SINGLE_SUCCESS;
     }
 
     public static boolean teleportToSpawn(Player player, MainConfig cfg) {
@@ -105,15 +113,4 @@ public class SpawnCommand implements BasicCommand {
         }
     }
 
-    @Override
-    public @NonNull Collection<String> suggest(@NonNull CommandSourceStack commandSourceStack, String @NonNull [] args) {
-        CommandSender sender = commandSourceStack.getSender();
-        if (args.length == 1 && sender.hasPermission("examess.chat.utils.spawn.other")) {
-            return Bukkit.getOnlinePlayers().stream()
-                    .map(Player::getName)
-                    .filter(name -> name.toLowerCase().startsWith(args[0].toLowerCase()))
-                    .collect(Collectors.toList());
-        }
-        return List.of();
-    }
 }

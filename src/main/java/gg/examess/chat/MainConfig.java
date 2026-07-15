@@ -81,8 +81,8 @@ public class MainConfig {
     }
 
     public boolean discordEnabled() { return discord().getBoolean("enabled", false); }
-    public String discordGlobalChannel() { return discord().getString("global_channel", "global"); }
-    public String discordLocalChannel() { return discord().getString("local_channel", "local"); }
+    public String discordGlobalChannel() { return discord().getString("global-channel", "global"); }
+    public String discordLocalChannel() { return discord().getString("local-channel", "local"); }
     public String discordWhisperChannel() { return discord().getString("whisper_channel", "whisper"); }
 
     public String titleReturningMain() { return listeners().getString("title.hasPlayedBefore.title", ""); }
@@ -125,6 +125,7 @@ public class MainConfig {
             "<#8B0000><player> <gray>→ <#CD5C5C><target><gray>: <#5454fc><reset><message>"); }
     public String msgTargetOffline() { return commands().getString("msg.targetOffline",
             "<#8B0000><player> <gray>→ <#CD5C5C><target><gray>: <#5454fc><reset><message>"); }
+    public String msgTargetIsYou() { return commands().getString("msg.targetIsYou", ""); }
     public String msgConsoleError() { return commands().getString("msg.consoleError",
             "<#8B0000><player> <gray>→ <#CD5C5C><target><gray>: <#5454fc><reset><message>"); }
     public String replyInfo() { return commands().getString("reply.info",

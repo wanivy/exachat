@@ -1,7 +1,11 @@
 package gg.examess.chat.commands.rp;
 
+import com.mojang.brigadier.Command;
+import com.mojang.brigadier.arguments.StringArgumentType;
+import com.mojang.brigadier.tree.LiteralCommandNode;
 import io.papermc.paper.command.brigadier.BasicCommand;
 import io.papermc.paper.command.brigadier.CommandSourceStack;
+import io.papermc.paper.command.brigadier.Commands;
 import net.kyori.adventure.text.Component;
 import net.kyori.adventure.text.event.ClickEvent;
 import net.kyori.adventure.text.minimessage.MiniMessage;
@@ -12,26 +16,35 @@ import org.bukkit.entity.Player;
 import org.jspecify.annotations.NonNull;
 import gg.examess.chat.MainConfig;
 
-public class DoCommand implements BasicCommand {
+public class DoCommand {
 
     private static final MiniMessage MM = MiniMessage.miniMessage();
 
-    @Override
-    public void execute(@NonNull CommandSourceStack commandSourceStack, String @NonNull [] args) {
-        CommandSender sender = commandSourceStack.getSender();
+    public LiteralCommandNode<CommandSourceStack> build() {
+        return Commands.literal("do")
+                .executes(ctx -> {
+                    CommandSender sender = ctx.getSource().getSender();
+                    MainConfig cfg = MainConfig.getInstance();
+                    if (!(sender instanceof Player)) {
+                        sender.sendMessage(MM.deserialize(cfg.doConsoleError()));
+                    } else {
+                        sender.sendMessage(MM.deserialize(cfg.doInfo()));
+                    }
+                    return Command.SINGLE_SUCCESS;
+                })
+                .then(Commands.argument("action", StringArgumentType.greedyString())
+                        .executes(ctx -> run(ctx.getSource(), StringArgumentType.getString(ctx, "action"))))
+                .build();
+    }
+
+    private int run(CommandSourceStack source, String text) {
+        CommandSender sender = source.getSender();
         MainConfig cfg = MainConfig.getInstance();
 
         if (!(sender instanceof Player player)) {
             sender.sendMessage(MM.deserialize(cfg.doConsoleError()));
-            return;
+            return Command.SINGLE_SUCCESS;
         }
-
-        if (args.length < 1) {
-            sender.sendMessage(MM.deserialize(cfg.doInfo()));
-            return;
-        }
-
-        String text = String.join(" ", args);
 
         Component doMessage = MM.deserialize(cfg.doFormat(),
                 Placeholder.component("player",
@@ -50,5 +63,6 @@ public class DoCommand implements BasicCommand {
                 p.sendMessage(doMessage);
             }
         }
+        return Command.SINGLE_SUCCESS;
     }
 }

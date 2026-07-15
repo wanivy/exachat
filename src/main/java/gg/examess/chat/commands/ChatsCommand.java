@@ -1,7 +1,10 @@
 package gg.examess.chat.commands;
 
+import com.mojang.brigadier.Command;
+import com.mojang.brigadier.tree.LiteralCommandNode;
 import io.papermc.paper.command.brigadier.BasicCommand;
 import io.papermc.paper.command.brigadier.CommandSourceStack;
+import io.papermc.paper.command.brigadier.Commands;
 import net.kyori.adventure.text.minimessage.MiniMessage;
 import org.bukkit.Bukkit;
 import org.bukkit.Material;
@@ -19,15 +22,19 @@ import gg.examess.chat.managers.ChatPreferencesManager;
 import java.util.List;
 import java.util.UUID;
 
-public class ChatsCommand implements BasicCommand, Listener {
+public class ChatsCommand implements Listener {
 
     private static final MiniMessage MM = MiniMessage.miniMessage();
 
-    @Override
-    public void execute(@NonNull CommandSourceStack commandSourceStack, String @NonNull [] args) {
-        CommandSender sender = commandSourceStack.getSender();
-        if (!(sender instanceof Player player)) return;
-        openGui(player);
+    public LiteralCommandNode<CommandSourceStack> build() {
+        return Commands.literal("chats")
+                .executes(ctx -> {
+                    if (ctx.getSource().getSender() instanceof Player player) {
+                        openGui(player);
+                    }
+                    return Command.SINGLE_SUCCESS;
+                })
+                .build();
     }
 
     private void openGui(Player player) {
@@ -76,7 +83,7 @@ public class ChatsCommand implements BasicCommand, Listener {
             if (slot == 11) {
                 prefs.toggleGlobal(uuid);
                 openGui(player);
-            } else if (slot == 13) {
+            } else if (slot == 15) {
                 prefs.toggleLocal(uuid);
                 openGui(player);
             }

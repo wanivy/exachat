@@ -4,6 +4,8 @@ main: gg.examess.chat.MainPaper
 api-version: "1.21"
 authors:
   - ex-amess
+folia-supported: true
+
 dependencies:
   server:
     LuckPerms:
@@ -18,6 +20,10 @@ dependencies:
     mq-aio-nicks:
       load: BEFORE
       required: false
+    BetterChatBubbles:
+      load: BEFORE
+      required: false
+      join-classpath: true
 
 permissions:
   examess.chat.reload:
@@ -43,4 +49,10 @@ permissions:
     default: op
   examess.chat.utils.spawn.other:
     description: "/spawn <player>"
+    default: op
+  examess.chat.utils.plugins:
+    description: "/plugins"
+    default: op
+  examess.chat.utils.plugins.bypass:
+    description: "/plugins"
     default: op
