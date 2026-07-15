@@ -1,3 +1,6 @@
+console:
+  error: '<red> ⚠ <#FFFDD0>Эта команда доступна только игрокам!'
+
 msg:
   toggle: true
   target: '<#8B0000><player> <gray>→ <#CD5C5C><target><gray>: <#5454fc><reset><message>'
@@ -17,11 +20,9 @@ msg:
   targetOffline: '<red> ⚠ <#FFFDD0>Игрок (<player>), которому вы хотели написать,
     не найден или не в сети.'
   targetIsYou: '<red> ⚠ <#FFFDD0>Игрок (<player>), которому вы хотели написать это вы.'
-  consoleError: '<red> ⚠ <#FFFDD0>Эта команда доступна только игрокам!'
 
 ignore:
   toggle: true
-  consoleError: '<red> ⚠ <#FFFDD0>Эта команда доступна только игрокам!'
   self: '<red> ⚠ <#FFFDD0>Вы не можете добавить себя в игнор-лист!'
   notFound: '<red> ⚠ <#FFFDD0>Игрок <gold><player> <#FFFDD0>не найден или не в сети.'
   added: '<#339DD7> ℹ <#FFFDD0>Игрок <gold><player> <#FFFDD0>добавлен в игнор-лист.'
@@ -34,19 +35,16 @@ ignore:
   ignoredMessageHint: "<dark_gray>[<gray>Сообщение от игнорируемого игрока <gold><player><gray>] <dark_gray>(наведите для просмотра)"
 
 reply:
-  consoleError: '<red> ⚠ <#FFFDD0>Эта команда доступна только игрокам!'
   info: '<#339DD7> ℹ <#FFFDD0>Использование: /reply <сообщение>'
   noTarget: '<red> ⚠ <#FFFDD0>Вам некому отвечать. Сначала получите сообщение или
     напишите кому-нибудь.'
 
 do:
-  consoleError: '<red> ⚠ <#FFFDD0>Эта команда доступна только игрокам!'
   info: '<#339DD7> ℹ <#FFFDD0>Использование: /do <сообщение>'
   format: '<gold><player> <gray>→ <aqua><action>'
   radius: 50
 
 try:
-  consoleError: '<red> ⚠ <#FFFDD0>Эта команда доступна только игрокам!'
   info: '<#339DD7> ℹ <#FFFDD0>Использование: /try <команда>'
   format: '<gold><player> <gray>→ <aqua><action>: <yellow><r>'
   results:
@@ -56,7 +54,6 @@ try:
   radius: 32
 
 dice:
-  consoleError: '<red> ⚠ <#FFFDD0>Эта команда доступна только игрокам!'
   info: '<#339DD7> ℹ <#FFFDD0>Использование: /dice [кол-во]'
   info_max: '<#339DD7> ℹ <#FFFDD0>Максимальное количество кубиков за один бросок:
       <gold><max>'
@@ -74,18 +71,12 @@ dice:
 
 utils:
   setspawn:
-    consoleError: '<red> ⚠ <#FFFDD0>Эта команда доступна только игрокам!'
-    noPermission: '<red> ⚠ <#FFFDD0>У вас нет прав на выполнение этой команды!'
     info: '<#339DD7> ℹ <#FFFDD0>Использование: /setspawn'
     success: '<#339DD7> ℹ <#FFFDD0>Точка спавна была успешно установлена на ваше
       текущее местоположение.'
   spawn:
-    autoSpawn: false
-    consoleError: '<red> ⚠ <#FFFDD0>Эта команда доступна только игрокам!'
-    noPermission: '<red> ⚠ <#FFFDD0>У вас нет прав на выполнение этой команды!'
     info: '<#339DD7> ℹ <#FFFDD0>Использование: /spawn'
     spawnNotSet: '<red> ⚠ <#FFFDD0>Точка спавна не установлена. Используйте /setspawn.'
-    tpOtherNoPermission: '<red> ⚠ <#FFFDD0>У вас нет прав на телепортацию других игроков к точке спавна.'
     tpOtherError: '<red> ⚠ <#FFFDD0>Ошибка при телепортации игрока <gold><player><#FFFDD0>.'
     tpSuccess: '<#339DD7> ℹ <#FFFDD0>Вы были телепортированы к точке спавна.'
     tpOtherSuccess: '<#339DD7> ℹ <#FFFDD0>Игрок <gold><player> <#FFFDD0>был телепортирован
@@ -96,5 +87,5 @@ utils:
     location: world:-195.5,96.0,-445.5,0.0,0.0
 
 reload:
+  info: '<gray>Этот сервер использует самописную версию чата созданный ex-amess'
   success: '<#339DD7> ℹ <#FFFDD0>Плагин успешно перезагружен'
-  noPermission: '<red> ⚠ <#FFFDD0>У вас нет прав на выполнение этой команды!'

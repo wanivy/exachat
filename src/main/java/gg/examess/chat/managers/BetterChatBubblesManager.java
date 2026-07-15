@@ -29,7 +29,11 @@ public class BetterChatBubblesManager implements Listener {
         String text = event.getChatBubble().getText();
         if (text == null) return;
 
-        Matcher matcher = huinya_kakayato.matcher(text);
+        String cleanMessage = text.startsWith("!") || text.startsWith("~")
+                ? text.substring(1).trim()
+                : text.trim();
+
+        Matcher matcher = huinya_kakayato.matcher(cleanMessage);
         String result = matcher.replaceAll(match -> {
             String content = match.group(1);
             for (Replacement r : huinya_zamena) {

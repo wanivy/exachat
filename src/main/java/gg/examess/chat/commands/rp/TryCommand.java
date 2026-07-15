@@ -23,19 +23,21 @@ public class TryCommand {
 
     public LiteralCommandNode<CommandSourceStack> build() {
         return Commands.literal("try")
-                .executes(ctx -> {
-                    CommandSender sender = ctx.getSource().getSender();
-                    MainConfig cfg = MainConfig.getInstance();
-                    if (!(sender instanceof Player)) {
-                        sender.sendMessage(MM.deserialize(cfg.tryConsoleError()));
-                    } else {
-                        sender.sendMessage(MM.deserialize(cfg.tryInfo()));
-                    }
-                    return Command.SINGLE_SUCCESS;
-                })
+                .executes(ctx -> info(ctx.getSource()))
                 .then(Commands.argument("action", StringArgumentType.greedyString())
                         .executes(ctx -> run(ctx.getSource(), StringArgumentType.getString(ctx, "action"))))
                 .build();
+    }
+
+    private int info(CommandSourceStack source) {
+        CommandSender sender = source.getSender();
+        MainConfig cfg = MainConfig.getInstance();
+        if (!(sender instanceof Player)) {
+            sender.sendMessage(MM.deserialize(cfg.consoleError()));
+        } else {
+            sender.sendMessage(MM.deserialize(cfg.tryInfo()));
+        }
+        return Command.SINGLE_SUCCESS;
     }
 
     private int run(CommandSourceStack source, String action) {
@@ -43,7 +45,7 @@ public class TryCommand {
         MainConfig cfg = MainConfig.getInstance();
 
         if (!(sender instanceof Player player)) {
-            sender.sendMessage(MM.deserialize(cfg.tryConsoleError()));
+            sender.sendMessage(MM.deserialize(cfg.consoleError()));
             return Command.SINGLE_SUCCESS;
         }
 

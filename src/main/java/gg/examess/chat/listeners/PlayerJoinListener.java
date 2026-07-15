@@ -1,6 +1,11 @@
 package gg.examess.chat.listeners;
 
+import gg.examess.chat.managers.LuckPermsManager;
+import gg.examess.chat.managers.NickAPIOptional;
+import me.clip.placeholderapi.PlaceholderAPI;
 import net.kyori.adventure.text.Component;
+import net.kyori.adventure.text.event.ClickEvent;
+import net.kyori.adventure.text.event.HoverEvent;
 import net.kyori.adventure.text.minimessage.MiniMessage;
 import net.kyori.adventure.text.minimessage.tag.resolver.Placeholder;
 import net.kyori.adventure.title.Title;
@@ -12,23 +17,26 @@ import org.bukkit.event.Listener;
 import gg.examess.chat.MainPaper;
 import gg.examess.chat.MainConfig;
 import gg.examess.chat.commands.utils.SpawnCommand;
+import org.bukkit.event.player.PlayerJoinEvent;
 
 import java.time.Duration;
 import java.util.List;
 
-public class PlayerJoinEvent implements Listener {
+public class PlayerJoinListener implements Listener {
 
     private static final MiniMessage MM = MiniMessage.miniMessage();
     private static final long TITLE_DELAY_TICKS = 20L;
 
     private final MainPaper plugin;
+    private final NickAPIOptional nickAPIOptional;
 
-    public PlayerJoinEvent(MainPaper plugin) {
+    public PlayerJoinListener(MainPaper plugin) {
         this.plugin = plugin;
+        this.nickAPIOptional = plugin.getNickAPIOptional();
     }
 
     @EventHandler
-    public void onPlayerJoin(org.bukkit.event.player.PlayerJoinEvent event) {
+    public void onPlayerJoin(PlayerJoinEvent event) {
         Player player = event.getPlayer();
         MainConfig cfg = MainConfig.getInstance();
 
@@ -62,9 +70,32 @@ public class PlayerJoinEvent implements Listener {
         }
     }
 
-    private void setJoinMessage(org.bukkit.event.player.PlayerJoinEvent event, Player player, MainConfig cfg, boolean isReturning) {
+    private void setJoinMessage(PlayerJoinEvent event, Player player, MainConfig cfg, boolean isReturning) {
         String format = isReturning ? cfg.joinMessageReturning() : cfg.joinMessageFirstTime();
-        event.joinMessage(MM.deserialize(format, Placeholder.parsed("player", player.getName())));
+
+        String parsedFormat = format;
+        if (plugin.isPlaceholderApiEnabled()){
+            parsedFormat = PlaceholderAPI.setPlaceholders(player, parsedFormat);
+        }
+
+        String rawNick = nickAPIOptional.getNickOrName(player);
+        if (rawNick == null || rawNick.isEmpty()) {
+            rawNick = player.getName();
+        }
+
+        String prefix = LuckPermsManager.getInstance().getPlayerPrefix(player);
+        String suffix = LuckPermsManager.getInstance().getPlayerSuffix(player);
+
+        Component nickComponent = MM.deserialize(rawNick)
+                .hoverEvent(HoverEvent.showText(Component.text("Написать в ЛС")))
+                .clickEvent(ClickEvent.suggestCommand("/msg " + player.getName() + ""));
+
+        Component message = MM.deserialize(parsedFormat,
+                Placeholder.component("player", nickComponent),
+                Placeholder.parsed("prefix", prefix),
+                Placeholder.parsed("suffix", suffix));
+
+        event.joinMessage(message);
     }
 
     private void sendTitle(Player player, MainConfig cfg, boolean isReturning) {

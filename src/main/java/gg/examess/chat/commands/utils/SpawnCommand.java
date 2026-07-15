@@ -37,12 +37,7 @@ public class SpawnCommand {
         MainConfig cfg = MainConfig.getInstance();
 
         if (!(sender instanceof Player player)) {
-            sender.sendMessage(MM.deserialize(cfg.spawnConsoleError()));
-            return Command.SINGLE_SUCCESS;
-        }
-
-        if (!player.hasPermission("examess.chat.utils.spawn")) {
-            player.sendMessage(MM.deserialize(cfg.spawnNoPermission()));
+            sender.sendMessage(MM.deserialize(cfg.consoleError()));
             return Command.SINGLE_SUCCESS;
         }
 

@@ -20,19 +20,21 @@ public class DoCommand {
 
     public LiteralCommandNode<CommandSourceStack> build() {
         return Commands.literal("do")
-                .executes(ctx -> {
-                    CommandSender sender = ctx.getSource().getSender();
-                    MainConfig cfg = MainConfig.getInstance();
-                    if (!(sender instanceof Player)) {
-                        sender.sendMessage(MM.deserialize(cfg.doConsoleError()));
-                    } else {
-                        sender.sendMessage(MM.deserialize(cfg.doInfo()));
-                    }
-                    return Command.SINGLE_SUCCESS;
-                })
+                .executes(ctx -> info(ctx.getSource()))
                 .then(Commands.argument("action", StringArgumentType.greedyString())
                         .executes(ctx -> run(ctx.getSource(), StringArgumentType.getString(ctx, "action"))))
                 .build();
+    }
+
+    private int info(CommandSourceStack source) {
+        CommandSender sender = source.getSender();
+        MainConfig cfg = MainConfig.getInstance();
+        if (!(sender instanceof Player)) {
+            sender.sendMessage(MM.deserialize(cfg.consoleError()));
+        } else {
+            sender.sendMessage(MM.deserialize(cfg.doInfo()));
+        }
+        return Command.SINGLE_SUCCESS;
     }
 
     private int run(CommandSourceStack source, String text) {
@@ -40,7 +42,7 @@ public class DoCommand {
         MainConfig cfg = MainConfig.getInstance();
 
         if (!(sender instanceof Player player)) {
-            sender.sendMessage(MM.deserialize(cfg.doConsoleError()));
+            sender.sendMessage(MM.deserialize(cfg.consoleError()));
             return Command.SINGLE_SUCCESS;
         }
 

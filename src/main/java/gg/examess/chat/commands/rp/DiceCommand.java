@@ -34,11 +34,22 @@ public class DiceCommand {
 
     public LiteralCommandNode<CommandSourceStack> build() {
         return Commands.literal("dice")
-                .executes(ctx -> roll(ctx.getSource(), 1))
+                .executes(ctx -> info(ctx.getSource()))
                 .then(Commands.argument("count", IntegerArgumentType.integer(1))
                         .suggests(COUNT_SUGGESTIONS)
                         .executes(ctx -> roll(ctx.getSource(), IntegerArgumentType.getInteger(ctx, "count"))))
                 .build();
+    }
+
+    private int info(CommandSourceStack source) {
+        CommandSender sender = source.getSender();
+        MainConfig cfg = MainConfig.getInstance();
+        if (!(sender instanceof Player)) {
+            sender.sendMessage(MM.deserialize(cfg.consoleError()));
+        } else {
+            sender.sendMessage(MM.deserialize(cfg.diceInfo()));
+        }
+        return Command.SINGLE_SUCCESS;
     }
 
     private int roll(CommandSourceStack source, int count) {
@@ -46,7 +57,7 @@ public class DiceCommand {
         MainConfig cfg = MainConfig.getInstance();
 
         if (!(sender instanceof Player player)) {
-            sender.sendMessage(MM.deserialize(cfg.diceConsoleError()));
+            sender.sendMessage(MM.deserialize(cfg.consoleError()));
             return Command.SINGLE_SUCCESS;
         }
 

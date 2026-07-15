@@ -14,7 +14,7 @@ import gg.examess.chat.commands.utils.SpawnCommand;
 import gg.examess.chat.listeners.PlayerAdvancementDoneMessage;
 import gg.examess.chat.listeners.PlayerChatEvent;
 import gg.examess.chat.listeners.PlayerDeathMessage;
-import gg.examess.chat.listeners.PlayerJoinEvent;
+import gg.examess.chat.listeners.PlayerJoinListener;
 import gg.examess.chat.listeners.PlayerQuitMessage;
 import gg.examess.chat.listeners.idk.PlayerSpamKickEvent;
 import gg.examess.chat.managers.*;
@@ -30,6 +30,7 @@ public final class MainPaper extends JavaPlugin {
     public static MainPaper plugin;
     public static boolean placeholderApiEnabled;
     private final ChatsCommand chatsCommand = new ChatsCommand();
+    private NickAPIOptional nickAPIOptional;
 
     @Override
     public void onEnable() {
@@ -45,6 +46,8 @@ public final class MainPaper extends JavaPlugin {
         DiscordManager.init(this);
         VanishManager.getInstance();
         AnnouncementManager.getInstance().start(this);
+
+        this.nickAPIOptional = new NickAPIOptional();
 
         placeholderApiEnabled = getServer().getPluginManager().getPlugin("PlaceholderAPI") != null;
         if (placeholderApiEnabled) {
@@ -78,6 +81,7 @@ public final class MainPaper extends JavaPlugin {
             commands.register(new ExaCommand().build(), "Перезагрузить команда");
             commands.register(chatsCommand.build(), "Настройки команда");
             commands.register(new PluginsCommand().build(), "Плагин команда", List.of("pl"));
+            commands.register(new PluginsCommand().buildalias(), "Босс это точно сработает");
         });
     }
 
@@ -85,8 +89,8 @@ public final class MainPaper extends JavaPlugin {
         PluginManager pm = getServer().getPluginManager();
 
         pm.registerEvents(new PlayerChatEvent(this), this);
-        pm.registerEvents(new PlayerJoinEvent(this), this);
-        pm.registerEvents(new PlayerQuitMessage(), this);
+        pm.registerEvents(new PlayerJoinListener(this), this);
+        pm.registerEvents(new PlayerQuitMessage(this), this);
         pm.registerEvents(chatsCommand, this);
 
         if (MainConfig.getInstance().playerKickEnabled()) {
@@ -100,11 +104,15 @@ public final class MainPaper extends JavaPlugin {
             getLogger().warning("BetterChatBubbles не найден");
         }
 
-        pm.registerEvents(new PlayerDeathMessage(), this);
-        pm.registerEvents(new PlayerAdvancementDoneMessage(), this);
+        pm.registerEvents(new PlayerDeathMessage(this), this);
+        pm.registerEvents(new PlayerAdvancementDoneMessage(this), this);
     }
 
     public boolean isPlaceholderApiEnabled() {
         return placeholderApiEnabled;
+    }
+
+    public NickAPIOptional getNickAPIOptional() {
+        return this.nickAPIOptional;
     }
 }

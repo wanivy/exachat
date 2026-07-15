@@ -23,19 +23,21 @@ public class ReplyCommand {
 
     public LiteralCommandNode<CommandSourceStack> build() {
         return Commands.literal("reply")
-                .executes(ctx -> {
-                    CommandSender sender = ctx.getSource().getSender();
-                    MainConfig cfg = MainConfig.getInstance();
-                    if (!(sender instanceof Player)) {
-                        sender.sendMessage(MM.deserialize(cfg.replyConsoleError()));
-                    } else {
-                        sender.sendMessage(MM.deserialize(cfg.replyInfo()));
-                    }
-                    return Command.SINGLE_SUCCESS;
-                })
+                .executes(ctx -> info(ctx.getSource()))
                 .then(Commands.argument("message", StringArgumentType.greedyString())
                         .executes(ctx -> reply(ctx.getSource(), StringArgumentType.getString(ctx, "message"))))
                 .build();
+    }
+
+    private int info(CommandSourceStack source) {
+        CommandSender sender = source.getSender();
+        MainConfig cfg = MainConfig.getInstance();
+        if (!(sender instanceof Player)) {
+            sender.sendMessage(MM.deserialize(cfg.consoleError()));
+        } else {
+            sender.sendMessage(MM.deserialize(cfg.replyInfo()));
+        }
+        return Command.SINGLE_SUCCESS;
     }
 
     private int reply(CommandSourceStack source, String message) {
@@ -43,7 +45,7 @@ public class ReplyCommand {
         MainConfig cfg = MainConfig.getInstance();
 
         if (!(sender instanceof Player player)) {
-            sender.sendMessage(MM.deserialize(cfg.replyConsoleError()));
+            sender.sendMessage(MM.deserialize(cfg.consoleError()));
             return Command.SINGLE_SUCCESS;
         }
 

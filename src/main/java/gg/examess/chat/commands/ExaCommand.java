@@ -17,25 +17,27 @@ public final class ExaCommand {
 
     public LiteralCommandNode<CommandSourceStack> build() {
         return Commands.literal("exachat")
-                .executes(ctx -> {
-                    ctx.getSource().getSender().sendMessage(
-                            MM.deserialize("<gray>Этот сервер использует самописную версию чата созданный ex-amess"));
-                    return Command.SINGLE_SUCCESS;
-                })
+                .executes(ctx -> info(ctx.getSource()))
                 .then(Commands.literal("reload")
                         .requires(sender -> sender.getSender().hasPermission("examess.chat.reload"))
-                        .executes(ctx -> {
-                            CommandSender sender = ctx.getSource().getSender();
-                            MainConfig cfg = MainConfig.getInstance();
-                            if (!sender.hasPermission("examess.chat.reload")) {
-                                sender.sendMessage(MM.deserialize(cfg.reloadNoPermission()));
-                                return Command.SINGLE_SUCCESS;
-                            }
-                            cfg.reload();
-                            AnnouncementManager.getInstance().start(MainPaper.plugin);
-                            sender.sendMessage(MM.deserialize(cfg.reloadSuccess()));
-                            return Command.SINGLE_SUCCESS;
-                        }))
+                        .executes(ctx -> run(ctx.getSource())))
                 .build();
+    }
+
+    private int info(CommandSourceStack source){
+        CommandSender sender = source.getSender();
+        MainConfig cfg = MainConfig.getInstance();
+        sender.sendMessage(MM.deserialize(cfg.reloadInfo()));
+        return Command.SINGLE_SUCCESS;
+    }
+
+    private int run(CommandSourceStack source) {
+        CommandSender sender = source.getSender();
+        MainConfig cfg = MainConfig.getInstance();
+
+        cfg.reload();
+        AnnouncementManager.getInstance().start(MainPaper.plugin);
+        sender.sendMessage(MM.deserialize(cfg.reloadSuccess()));
+        return Command.SINGLE_SUCCESS;
     }
 }

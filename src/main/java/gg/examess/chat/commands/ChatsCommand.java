@@ -12,9 +12,11 @@ import org.bukkit.event.EventHandler;
 import org.bukkit.event.Listener;
 import org.bukkit.event.inventory.InventoryClickEvent;
 import org.bukkit.inventory.Inventory;
+import org.bukkit.inventory.InventoryHolder;
 import org.bukkit.inventory.ItemStack;
 import org.bukkit.inventory.meta.ItemMeta;
 import gg.examess.chat.managers.ChatPreferencesManager;
+import org.jetbrains.annotations.NotNull;
 
 import java.util.List;
 import java.util.UUID;
@@ -35,22 +37,23 @@ public class ChatsCommand implements Listener {
     }
 
     private void openGui(Player player) {
-        Inventory inv = Bukkit.createInventory(null, 27, MM.deserialize("<dark_gray>Настройки чатов"));
+        MenuHolder holder = new MenuHolder(0);
+        Inventory inv = Bukkit.createInventory(holder, 27, MM.deserialize("<dark_gray>Настройки чатов"));
         UUID uuid = player.getUniqueId();
         ChatPreferencesManager prefs = ChatPreferencesManager.getInstance();
 
         inv.setItem(11, buildItem(
                 prefs.isGlobalEnabled(uuid) ? Material.LIME_DYE : Material.GRAY_DYE,
-                "<italic:false><gold>Глобальный чат",
-                prefs.isGlobalEnabled(uuid) ? "<italic:false><green>✔ Включён" : "<italic:false><red>✘ Выключен",
-                "<italic:false><gray>Получение сообщений из глобального чата"
+                "<!i><gold>Глобальный чат",
+                prefs.isGlobalEnabled(uuid) ? "<!i><green>✔ Включён" : "<!i><red>✘ Выключен",
+                "<!i><gray>Получение сообщений из глобального чата"
         ));
 
         inv.setItem(15, buildItem(
                 prefs.isLocalEnabled(uuid) ? Material.LIME_DYE : Material.GRAY_DYE,
-                "<italic:false><aqua>Локальный чат",
-                prefs.isLocalEnabled(uuid) ? "<italic:false><green>✔ Включён" : "<italic:false><red>✘ Выключен",
-                "<italic:false><gray>Получение сообщений из локального чата"
+                "<!i><aqua>Локальный чат",
+                prefs.isLocalEnabled(uuid) ? "<!i><green>✔ Включён" : "<!i><red>✘ Выключен",
+                "<!i><gray>Получение сообщений из локального чата"
         ));
 
         player.openInventory(inv);
@@ -63,7 +66,7 @@ public class ChatsCommand implements Listener {
         meta.lore(List.of(
                 MM.deserialize(status),
                 MM.deserialize(lore),
-                MM.deserialize("<italic:false><dark_gray>» Нажмите чтобы переключить")
+                MM.deserialize("<!i><dark_gray>» Нажмите чтобы переключить")
         ));
         item.setItemMeta(meta);
         return item;
@@ -72,18 +75,46 @@ public class ChatsCommand implements Listener {
     @EventHandler
     public void onInventoryClick(InventoryClickEvent event) {
         if (!(event.getWhoClicked() instanceof Player player)) return;
-        if (event.getView().title().equals(MM.deserialize("<dark_gray>Настройки чатов"))) {
-            event.setCancelled(true);
-            int slot = event.getRawSlot();
-            ChatPreferencesManager prefs = ChatPreferencesManager.getInstance();
-            UUID uuid = player.getUniqueId();
-            if (slot == 11) {
-                prefs.toggleGlobal(uuid);
-                openGui(player);
-            } else if (slot == 15) {
-                prefs.toggleLocal(uuid);
-                openGui(player);
-            }
+
+        // бро смотри оно теперь проверяет не по названию а по айдишнику
+        if (!(event.getView().getTopInventory().getHolder() instanceof MenuHolder holder)) {
+            return;
+        }
+        if (!(holder.getMenuId() == 0)){
+            return;
+        }
+
+        event.setCancelled(true);
+
+        ChatPreferencesManager prefs = ChatPreferencesManager.getInstance();
+        UUID uuid = player.getUniqueId();
+
+        int slot = event.getRawSlot();
+        if (slot == 11) {
+            prefs.toggleGlobal(uuid);
+            openGui(player);
+        } else if (slot == 15) {
+            prefs.toggleLocal(uuid);
+            openGui(player);
+        }
+    }
+
+    private static class MenuHolder implements InventoryHolder {
+
+        private final int menuId;
+        private Inventory inventory;
+
+        private MenuHolder(int menuId) {
+            this.menuId = menuId;
+        }
+
+        private int getMenuId() {
+            return menuId;
+        }
+
+        @Override
+        public @NotNull Inventory getInventory() {
+            return inventory;
         }
     }
 }

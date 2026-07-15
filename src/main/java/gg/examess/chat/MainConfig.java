@@ -34,6 +34,8 @@ public class MainConfig {
     private FileConfiguration wfm() { return ConfigManager.getInstance().get("wfm.yml"); }
     private FileConfiguration announcements() { return ConfigManager.getInstance().get("announcements.yml"); }
 
+    public String consoleError() { return commands().getString("console.error", "<red> ⚠ <#FFFDD0>Эта команда доступна только игрокам!"); }
+
     public String joinMessageReturning() { return chat().getString("join.hasPlayedBefore",
             "[+] <player>"); }
     public String joinMessageFirstTime() { return chat().getString("join.firstTime",
@@ -108,6 +110,8 @@ public class MainConfig {
     public float soundVolume() { return (float) listeners().getDouble("sound.volume", 1.0); }
     public float soundPitch() { return (float) listeners().getDouble("sound.pitch", 1.0); }
 
+    public boolean autoSpawnEnabled() { return listeners().getBoolean("utils.spawn.autoSpawn", false); }
+
 
     public String msgFormatTarget() { return commands().getString("msg.target",
             "<#8B0000><player> <gray>→ <#CD5C5C><target><gray>: <#5454fc><reset><message>"); }
@@ -126,17 +130,10 @@ public class MainConfig {
     public String msgTargetOffline() { return commands().getString("msg.targetOffline",
             "<#8B0000><player> <gray>→ <#CD5C5C><target><gray>: <#5454fc><reset><message>"); }
     public String msgTargetIsYou() { return commands().getString("msg.targetIsYou", ""); }
-    public String msgConsoleError() { return commands().getString("msg.consoleError",
-            "<#8B0000><player> <gray>→ <#CD5C5C><target><gray>: <#5454fc><reset><message>"); }
     public String replyInfo() { return commands().getString("reply.info",
             "Использование: /reply <сообщение>"); }
     public String replyNoTarget() { return commands().getString("reply.noTarget",
             "Вам некому отвечать"); }
-    public String replyConsoleError() { return commands().getString("reply.consoleError",
-            "Эта команда доступна только игрокам"); }
-
-    public String ignoreConsoleError() { return commands().getString("ignore.consoleError",
-            "Эта команда доступна только игрокам"); }
     public String ignoreSelf() { return commands().getString("ignore.self",
             "Вы не можете игнорировать самих себя"); }
     public String ignoreNotFound() { return commands().getString("ignore.notFound",
@@ -161,16 +158,11 @@ public class MainConfig {
     }
 
 
-    public String doConsoleError() { return commands().getString("do.consoleError",
-            "Эта команда доступна только игрокам"); }
     public String doInfo() { return commands().getString("do.info",
             "Использование: /do [команда]"); }
     public String doFormat() { return commands().getString("do.format",
             "<player> > <action>:"); }
     public int doRadius() { return commands().getInt("do.radius", 50); }
-
-    public String tryConsoleError() { return commands().getString("try.consoleError",
-            "Эта команда доступна только игрокам"); }
     public String tryInfo() { return commands().getString("try.info",
             "Использование: /try [команда]"); }
     public String tryFormat() { return commands().getString("try.format",
@@ -203,9 +195,7 @@ public class MainConfig {
     }
     public int tryRadius() { return commands().getInt("try.radius", 32); }
 
-    public String diceConsoleError() { return commands().getString("dice.consoleError",
-            "Эта команда доступна только игрокам"); }
-    public String diceInfo() { return commands().getString("dice.info",
+     public String diceInfo() { return commands().getString("dice.info",
             "Использование: /dice [кол-во]"); }
     public String diceInfoMax() { return commands().getString("dice.info_max",
             "Максимальное количество бросков: [max]"); }
@@ -215,29 +205,22 @@ public class MainConfig {
             "Результат броска игрока <player>: <result>"); }
     public int diceRadius() { return commands().getInt("dice.radius", 32); }
 
-    public String reloadSuccess() { return commands().getString("reload.success", ""); }
-    public String reloadNoPermission() { return commands().getString("reload.noPermission", ""); }
+    public String reloadInfo() { return commands().getString("reload.info", "<gray>Этот сервер использует самописную версию чата созданный ex-amess"); }
+    public String reloadSuccess() { return commands().getString("reload.success", "<#339DD7> ℹ <#FFFDD0>Плагин успешно перезагружен"); }
 
 
     public boolean advancementMessagesEnabled() { return wfm().getBoolean("AdvancementListenerMessage.toggle", false); }
+    public String advancementFormat() { return wfm().getString("AdvancementListenerMessage.format", "[\uD83C\uDFC6] <suffix><prefix><#B0CAE8><player> <reset>получил(-а) новое достижение <advancement>"); }
     public boolean deathMessagesEnabled() { return wfm().getBoolean("DeathListenerMessage.toggle", false); }
+    public String deathFormat() { return wfm().getString("DeathListenerMessage.format", "[💀] <#B0CAE8><message>"); }
+    public String victimDeathFormat() { return wfm().getString("DeathListenerMessage.victimFormat", "<suffix><prefix><#B0CAE8><player>"); }
+    public String killerDeathFormat() { return wfm().getString("DeathListenerMessage.killerFormat", "<suffix><prefix><#B0CAE8><player>"); }
     public boolean playerKickEnabled() { return wfm().getBoolean("PlayerKick.toggle", true); }
 
 
-    public String setSpawnConsoleError() { return commands().getString("utils.setspawn.consoleError",
-            "Эта команда доступна только игрокам"); }
-    public String setSpawnNoPermission() { return commands().getString("utils.setspawn.noPermission",
-            "У вас нет прав не выполнение этой команды"); }
-    public String setSpawnInfo() { return commands().getString("utils.setspawn.info",
-            "Использование: /setspawn"); }
     public String setSpawnSuccess() { return commands().getString("utils.setspawn.success",
             "Точка спавна была успешно установлена на ваше текущее местоположение"); }
 
-    public boolean autoSpawnEnabled() { return listeners().getBoolean("utils.spawn.autoSpawn", false); }
-    public String spawnConsoleError() { return commands().getString("utils.spawn.consoleError",
-            "Эта команда доступна только игрокам"); }
-    public String spawnNoPermission() { return commands().getString("utils.spawn.noPermission",
-            "У вас нет прав для выполнения этой команды"); }
     public String spawnOtherNotFound() { return commands().getString("utils.spawn.tpOtherNotFound",
             "Игрок не найден"); }
     public String spawnOtherSuccess() { return commands().getString("utils.spawn.tpOtherSuccess",
@@ -247,8 +230,6 @@ public class MainConfig {
             "Точка спавна не установлена"); }
     public String spawnSuccess() { return commands().getString("utils.spawn.tpSuccess",
             "Вы были телепортированы к точке спавна"); }
-    public String spawnOtherNoPermission() { return commands().getString("utils.spawn.tpOtherNoPermission",
-            "У вас нет прав для телепортации других игроков"); }
     public String getSpawnLocationRaw() { return commands().getString("utils.spawn.location", null); }
     public String spawnLocationReadError() { return commands().getString("utils.spawn.locationReadError",
             "Ошибка чтения точки спавна"); }

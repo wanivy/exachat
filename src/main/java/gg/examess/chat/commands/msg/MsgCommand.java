@@ -60,7 +60,7 @@ public class MsgCommand {
         CommandSender sender = source.getSender();
         MainConfig cfg = MainConfig.getInstance();
         if (!(sender instanceof Player)) {
-            sender.sendMessage(MM.deserialize(cfg.msgConsoleError()));
+            sender.sendMessage(MM.deserialize(cfg.consoleError()));
         } else {
             sender.sendMessage(MM.deserialize(cfg.msgInfo()));
         }
@@ -72,7 +72,7 @@ public class MsgCommand {
         MainConfig cfg = MainConfig.getInstance();
 
         if (!(sender instanceof Player player)) {
-            sender.sendMessage(MM.deserialize(cfg.msgConsoleError()));
+            sender.sendMessage(MM.deserialize(cfg.consoleError()));
             return Command.SINGLE_SUCCESS;
         }
 
