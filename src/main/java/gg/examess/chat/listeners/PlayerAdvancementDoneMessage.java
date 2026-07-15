@@ -47,18 +47,16 @@ public class PlayerAdvancementDoneMessage implements Listener {
             rawNick = player.getName();
         }
 
-        String prefix = LuckPermsManager.getInstance().getPlayerPrefix(player); // <prefix>
-        String suffix = LuckPermsManager.getInstance().getPlayerSuffix(player); // <suffix>
+        String prefix = LuckPermsManager.getInstance().getPlayerPrefix(player);
+        String suffix = LuckPermsManager.getInstance().getPlayerSuffix(player);
 
         Component nickComponent = MM.deserialize(rawNick)
                 .hoverEvent(HoverEvent.showText(Component.text("Написать в ЛС")))
-                .clickEvent(ClickEvent.suggestCommand("/msg " + player.getName() + " ")); //<player>
+                .clickEvent(ClickEvent.suggestCommand("/msg " + player.getName() + " "));
 
         Component displayName = event.getAdvancement().displayName();
-        String serialized = MM.serialize(displayName); // <advancement>
+        String serialized = MM.serialize(displayName);
 
-
-        //event.message(MM.deserialize("[🏆] <#B0CAE8>" + event.getPlayer().getName() + " <reset>получил(-а) новое достижение " + serialized));
         event.message(MM.deserialize(parcedFormat,
                 Placeholder.component("player", nickComponent),
                 Placeholder.parsed("prefix", prefix),
