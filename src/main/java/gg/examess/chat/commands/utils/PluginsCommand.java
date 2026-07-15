@@ -38,7 +38,7 @@ public class PluginsCommand {
             return Command.SINGLE_SUCCESS;
         }
 
-        player.sendMessage(MM.deserialize("<#287dab>ℹ<white> Server Plugins (1):\n<#0174b2>Paper Plugins (1):\n <dark_gray>- <green>mqaio-chat\n<#da7605>Bukkit Plugins (0):"));
+        player.sendMessage(MM.deserialize("<#287dab>ℹ<white> Server Plugins (1):\n<#0174b2>Paper Plugins (1):\n <dark_gray>- <green>exa-chat\n<#da7605>Bukkit Plugins (0):"));
         return Command.SINGLE_SUCCESS;
     }
 

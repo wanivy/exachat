@@ -19,7 +19,7 @@ public final class ExaCommand {
         return Commands.literal("exachat")
                 .executes(ctx -> {
                     ctx.getSource().getSender().sendMessage(
-                            MM.deserialize("<gray>Использование: <white>/exachat reload"));
+                            MM.deserialize("<gray>Этот сервер использует самописную версию чата созданный ex-amess"));
                     return Command.SINGLE_SUCCESS;
                 })
                 .then(Commands.literal("reload")
