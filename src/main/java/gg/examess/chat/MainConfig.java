@@ -205,7 +205,7 @@ public class MainConfig {
             "Результат броска игрока <player>: <result>"); }
     public int diceRadius() { return commands().getInt("dice.radius", 32); }
 
-    public String reloadInfo() { return commands().getString("reload.info", "<gray>Этот сервер использует самописную версию чата созданный ex-amess"); }
+    public String reloadInfo() { return commands().getString("reload.info", "<gray>Этот сервер использует самописную версию чата созданную ex-amess"); }
     public String reloadSuccess() { return commands().getString("reload.success", "<#339DD7> ℹ <#FFFDD0>Плагин успешно перезагружен"); }
 
 
@@ -221,11 +221,6 @@ public class MainConfig {
     public String setSpawnSuccess() { return commands().getString("utils.setspawn.success",
             "Точка спавна была успешно установлена на ваше текущее местоположение"); }
 
-    public String spawnOtherNotFound() { return commands().getString("utils.spawn.tpOtherNotFound",
-            "Игрок не найден"); }
-    public String spawnOtherSuccess() { return commands().getString("utils.spawn.tpOtherSuccess",
-            "Вы были телепортированы к игроку"); }
-    public String spawnInfo() { return commands().getString("utils.spawn.info", "Использование: /spawn"); }
     public String spawnLocationNotSet() { return commands().getString("utils.spawn.spawnNotSet",
             "Точка спавна не установлена"); }
     public String spawnSuccess() { return commands().getString("utils.spawn.tpSuccess",
