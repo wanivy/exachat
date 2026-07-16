@@ -1,5 +1,5 @@
 name: exa-chat
-version: "1.0"
+version: "${version}"
 main: gg.examess.chat.MainPaper
 description: "Супер крутой нигга чат который почти ничего не умеет"
 api-version: "1.21"

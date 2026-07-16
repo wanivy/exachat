@@ -71,6 +71,18 @@ tasks.withType<Javadoc> {
     options.encoding = "UTF-8"
 }
 
+
+tasks.processResources {
+    filteringCharset = "UTF-8"
+
+    val props = mapOf("version" to version)
+    inputs.properties(props)
+
+    filesMatching("paper-plugin.yml") {
+        expand(props)
+    }
+}
+
 tasks.runServer {
     minecraftVersion("1.21.11")
 }
