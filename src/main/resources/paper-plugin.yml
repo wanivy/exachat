@@ -1,9 +1,9 @@
 name: exa-chat
 version: "1.0"
 main: gg.examess.chat.MainPaper
+description: "Супер мега крутой нигга чат который почти ничего не умеет"
 api-version: "1.21"
-authors:
-  - ex-amess
+authors: [ex-amess]
 folia-supported: true
 
 dependencies:

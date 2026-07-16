@@ -6,6 +6,7 @@ import com.mojang.brigadier.tree.LiteralCommandNode;
 import gg.examess.chat.MainConfig;
 import io.papermc.paper.command.brigadier.CommandSourceStack;
 import io.papermc.paper.command.brigadier.Commands;
+import io.papermc.paper.plugin.configuration.PluginMeta;
 import net.kyori.adventure.text.Component;
 import net.kyori.adventure.text.JoinConfiguration;
 import net.kyori.adventure.text.TextComponent;
@@ -164,7 +165,39 @@ public class PluginsCommand {
         String name = plugin.getPluginMeta().getName();
         TextColor color = plugin.isEnabled() ? NamedTextColor.GREEN : NamedTextColor.RED;
         builder.append(Component.text(name, color)
-                .clickEvent(ClickEvent.runCommand("/version " + name)));
+                        .hoverEvent(pluginInfoHover(plugin))
+                        .clickEvent(ClickEvent.runCommand("/version " + name)));
+
+        return builder.build();
+    }
+
+    private static Component pluginInfoHover(Plugin plugin) {
+        PluginMeta meta = plugin.getPluginMeta();
+        TextComponent.Builder builder = Component.text();
+
+        builder.append(Component.text("Version: ", NamedTextColor.WHITE))
+                .append(Component.text(meta.getVersion(), NamedTextColor.GREEN));
+
+        String description = meta.getDescription();
+        if (description != null && !description.isBlank()) {
+            builder.append(Component.newline())
+                    .append(Component.text("Description: ", NamedTextColor.WHITE))
+                    .append(Component.text(description, NamedTextColor.GREEN));
+        }
+
+        String website = meta.getWebsite();
+        if (website != null && !website.isBlank()) {
+            builder.append(Component.newline())
+                    .append(Component.text("Website: ", NamedTextColor.WHITE))
+                    .append(Component.text(website, NamedTextColor.GREEN));
+        }
+
+        List<String> authors = meta.getAuthors();
+        if (authors != null && !authors.isEmpty()) {
+            builder.append(Component.newline())
+                    .append(Component.text("Author: ", NamedTextColor.WHITE))
+                    .append(Component.text(String.join(", ", authors), NamedTextColor.GREEN));
+        }
 
         return builder.build();
     }
