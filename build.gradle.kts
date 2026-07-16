@@ -46,7 +46,16 @@ java {
 }
 
 group = "gg.examess.chat"
-version = "1.0"
+
+val baseVersion = "1.0.0"
+
+val buildNumber = System.getenv("GITHUB_RUN_NUMBER") ?: "local"
+
+version = if (buildNumber == "local") {
+    "$baseVersion-LOCAL"
+} else {
+    "$baseVersion.$buildNumber"
+}
 
 publishing {
     publications.create<MavenPublication>("maven") {
@@ -63,5 +72,5 @@ tasks.withType<Javadoc> {
 }
 
 tasks.runServer {
-    minecraftVersion("1.21.1")
+    minecraftVersion("1.21.11")
 }

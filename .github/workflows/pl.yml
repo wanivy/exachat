@@ -1,14 +1,10 @@
-name: Build and Deploy Plugin
+name: "Build and Deploy Plugin"
 
 on:
   push:
     branches:
       - master
   workflow_dispatch:
-
-env:
-  SERVER_ID: 9e717074-391c-4a47-aa97-9d16dc8196af
-  PANEL_URL: https://manage.wanivy.com
 
 jobs:
   build-and-upload:
@@ -22,7 +18,9 @@ jobs:
         with:
           distribution: "temurin"
           java-version: "21"
-          cache: "gradle"
+
+      - name: Setup Gradle
+        uses: gradle/actions/setup-gradle@v3
 
       - name: Make gradlew executable
         run: chmod +x ./gradlew
@@ -30,29 +28,8 @@ jobs:
       - name: Build with Gradle
         run: ./gradlew build
 
-      - name: Upload Plugin
-        run: |
-          JAR_FILE=$(find build/libs -name "*.jar" ! -name "*-dev.jar" ! -name "*-sources.jar" ! -name "*-javadoc.jar" | head -n 1)
-          JAR_NAME=$(basename "$JAR_FILE")
-          
-          echo "JAR_FILE: $JAR_FILE"
-          echo "JAR_NAME: $JAR_NAME"
-
-          RESPONSE=$(curl -s -X GET \
-            -H "Authorization: Bearer ${{ secrets.CLIENT_KEY }}" \
-            "${{ env.PANEL_URL }}/api/client/servers/${{ env.SERVER_ID }}/files/upload")
-
-          echo "API Response: $RESPONSE"
-          
-          UPLOAD_URL=$(echo "$RESPONSE" | jq -r '.attributes.url // empty')
-          
-          echo "UPLOAD_URL: $UPLOAD_URL"
-          
-          if [ -z "$UPLOAD_URL" ]; then
-            echo "Error: Failed to get upload URL from API response"
-            exit 1
-          fi
-
-          curl -X POST "$UPLOAD_URL&directory=plugins" \
-            -F "files=@$JAR_FILE" \
-            -H 'Content-Type: multipart/form-data'
+      - name: Upload Artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: Plugin-Release
+          path: build/libs/*.jar
