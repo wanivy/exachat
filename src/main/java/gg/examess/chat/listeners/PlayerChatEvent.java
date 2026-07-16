@@ -115,7 +115,7 @@ public class PlayerChatEvent implements Listener {
     private void sendWhisperMessage(Player player, String prefix, String suffix, String message) {
         Component chatMessage = buildChatComponent(player, prefix, suffix, message, MainConfig.getInstance().chatFormatWhisper());
         Component maskedMessage = buildIgnoredComponent(player, chatMessage);
-        int radius = 5;
+        double radius = MainConfig.getInstance().chatWhisperRadius();
 
         Bukkit.getConsoleSender().sendMessage(chatMessage);
         Bukkit.getScheduler().runTask(plugin, () ->
@@ -132,10 +132,10 @@ public class PlayerChatEvent implements Listener {
 
     private void sendLocalMessage(Player player, String prefix, String suffix, String message) {
         boolean senderBypass = player.hasPermission("examess.chat.chat.local.bypass");
+        double radius = MainConfig.getInstance().chatLocalRadius();
 
         Component chatMessageClean = buildChatComponent(player, prefix, suffix, message, MainConfig.getInstance().chatFormatLocal());
         Component maskedMessage = buildIgnoredComponent(player, chatMessageClean);
-        double radius = 100;
 
         org.bukkit.Location loc = player.getLocation();
         String coords = "[" + loc.getWorld().getName() + " "

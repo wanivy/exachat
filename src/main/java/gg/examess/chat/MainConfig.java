@@ -49,9 +49,11 @@ public class MainConfig {
     public String chatFormatLocal() { return chat().getString("local.format",
             "<suffix><prefix> <player> > <message>"); }
     public boolean chatLocalEnabled() { return chat().getBoolean("local.toggle", true); }
+    public double chatLocalRadius() { return chat().getDouble("local.radius", 100); }
     public String chatFormatWhisper() { return chat().getString("whisper.format",
             "[*] <suffix><prefix> <player> > <message>"); }
     public boolean chatWhisperEnabled() { return chat().getBoolean("whisper.toggle", true); }
+    public double chatWhisperRadius() { return chat().getDouble("whisper.radius", 50); }
 
     public List<AnnouncementManager.AnnouncementEntry> announcementEntries() {
         List<AnnouncementManager.AnnouncementEntry> result = new ArrayList<>();

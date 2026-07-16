@@ -3,9 +3,11 @@ global:
   format: '<suffix><prefix> <#FBA700><player> → <reset><message>'
 local:
   toggle: true
+  radius: 100
   format: '<suffix><prefix> <#54FC54><player> → <gray><message>'
 whisper:
   toggle: true
+  radius: 50
   format: '<#B0CAE8><player> <#12FC11><message>'
 
 join:
