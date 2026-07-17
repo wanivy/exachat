@@ -22,8 +22,7 @@ public class IgnoreCommand {
     private static final MiniMessage MM = MiniMessage.miniMessage();
 
     private static final SuggestionProvider<CommandSourceStack> ignore_suggest = (ctx, builder) -> {
-        if (!(ctx.getSource().getSender() instanceof Player)) return builder.buildFuture();
-        Player self = (Player) ctx.getSource().getSender();
+        if (!(ctx.getSource().getSender() instanceof Player self)) return builder.buildFuture();
         String remaining = builder.getRemainingLowerCase();
         IgnoreManager ignoreManager = IgnoreManager.getInstance();
         for (Player p: Bukkit.getOnlinePlayers()){

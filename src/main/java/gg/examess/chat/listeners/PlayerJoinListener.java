@@ -71,9 +71,8 @@ public class PlayerJoinListener implements Listener {
     }
 
     private void setJoinMessage(PlayerJoinEvent event, Player player, MainConfig cfg, boolean isReturning) {
-        String format = isReturning ? cfg.joinMessageReturning() : cfg.joinMessageFirstTime();
 
-        String parsedFormat = format;
+        String parsedFormat = isReturning ? cfg.joinMessageReturning() : cfg.joinMessageFirstTime();
         if (plugin.isPlaceholderApiEnabled()){
             parsedFormat = PlaceholderAPI.setPlaceholders(player, parsedFormat);
         }
@@ -88,7 +87,7 @@ public class PlayerJoinListener implements Listener {
 
         Component nickComponent = MM.deserialize(rawNick)
                 .hoverEvent(HoverEvent.showText(Component.text("Написать в ЛС")))
-                .clickEvent(ClickEvent.suggestCommand("/msg " + player.getName() + ""));
+                .clickEvent(ClickEvent.suggestCommand("/msg " + player.getName() + " "));
 
         Component message = MM.deserialize(parsedFormat,
                 Placeholder.component("player", nickComponent),

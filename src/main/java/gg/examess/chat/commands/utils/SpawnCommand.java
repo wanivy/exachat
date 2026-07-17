@@ -28,7 +28,7 @@ public class SpawnCommand {
                 .requires(sender -> sender.getSender().hasPermission("examess.chat.utils.spawn"))
                 .then(Commands.argument("target", ArgumentTypes.player())
                         .requires(src -> src.getSender().hasPermission("examess.chat.utils.spawn.other"))
-                        .executes(ctx -> other(ctx)))
+                        .executes(this::other))
                 .build();
     }
 
@@ -54,7 +54,7 @@ public class SpawnCommand {
                 .resolve(source);
 
         if (resolved.isEmpty()) return Command.SINGLE_SUCCESS;
-        Player target = resolved.get(0);
+        Player target = resolved.getFirst();
 
         teleportToSpawn(target, cfg);
         target.sendMessage(MM.deserialize(cfg.spawnSuccess()));

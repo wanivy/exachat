@@ -193,7 +193,7 @@ public class PluginsCommand {
         }
 
         List<String> authors = meta.getAuthors();
-        if (authors != null && !authors.isEmpty()) {
+        if (!authors.isEmpty()) {
             builder.append(Component.newline())
                     .append(Component.text("Author: ", NamedTextColor.WHITE))
                     .append(Component.text(String.join(", ", authors), NamedTextColor.GREEN));

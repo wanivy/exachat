@@ -35,9 +35,7 @@ public class PlayerAdvancementDoneMessage implements Listener {
 
         Player player = event.getPlayer();
 
-        String format = MainConfig.getInstance().advancementFormat();
-
-        String parcedFormat = format;
+        String parcedFormat = MainConfig.getInstance().advancementFormat();
         if (plugin.isPlaceholderApiEnabled()){
             parcedFormat = PlaceholderAPI.setPlaceholders(player, parcedFormat);
         }

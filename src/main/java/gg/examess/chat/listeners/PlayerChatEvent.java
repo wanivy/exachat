@@ -9,14 +9,15 @@ import net.kyori.adventure.text.minimessage.MiniMessage;
 import net.kyori.adventure.text.minimessage.tag.resolver.Placeholder;
 import net.kyori.adventure.text.serializer.plain.PlainTextComponentSerializer;
 import org.bukkit.Bukkit;
+import org.bukkit.NamespacedKey;
 import org.bukkit.entity.Player;
 import org.bukkit.event.EventHandler;
 import org.bukkit.event.EventPriority;
 import org.bukkit.event.Listener;
-import org.bukkit.metadata.MetadataValue;
 import gg.examess.chat.MainPaper;
 import gg.examess.chat.MainConfig;
 import me.clip.placeholderapi.PlaceholderAPI;
+import org.bukkit.persistence.PersistentDataType;
 
 public class PlayerChatEvent implements Listener {
 
@@ -24,10 +25,13 @@ public class PlayerChatEvent implements Listener {
 
     private final MainPaper plugin;
     public final NickAPIOptional nickAPIOptional;
+    private final NamespacedKey staffChatKey;
 
     public PlayerChatEvent(MainPaper plugin) {
         this.plugin = plugin;
         this.nickAPIOptional = plugin.getNickAPIOptional();
+        this.staffChatKey = new NamespacedKey(plugin, "staffchat");
+
     }
 
     @EventHandler(priority = EventPriority.LOWEST)
@@ -83,12 +87,8 @@ public class PlayerChatEvent implements Listener {
     }
 
     private boolean isInStaffChat(Player player) {
-        if (player.hasMetadata("staffchat")) {
-            for (MetadataValue meta : player.getMetadata("staffchat")) {
-                if (meta.asBoolean()) return true;
-            }
-        }
-        return false;
+        return player.getPersistentDataContainer().has(staffChatKey, PersistentDataType.BOOLEAN)
+                && Boolean.TRUE.equals(player.getPersistentDataContainer().get(staffChatKey, PersistentDataType.BOOLEAN));
     }
 
     private void sendGlobalMessage(Player player, String prefix, String suffix, String message) {

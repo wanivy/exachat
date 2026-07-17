@@ -47,7 +47,7 @@ public class PlayerQuitMessage implements Listener {
 
         Component nickComponent = MM.deserialize(rawNick)
                 .hoverEvent(HoverEvent.showText(Component.text("Написать в ЛС")))
-                .clickEvent(ClickEvent.suggestCommand("/msg " + player.getName() + ""));
+                .clickEvent(ClickEvent.suggestCommand("/msg " + player.getName() + " "));
 
         Component message = MM.deserialize(parsedFormat,
                 Placeholder.component("player", nickComponent),
