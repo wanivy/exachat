@@ -3,11 +3,10 @@ package gg.examess.chat.listeners;
 import gg.examess.chat.MainPaper;
 import gg.examess.chat.managers.LuckPermsManager;
 import gg.examess.chat.managers.NickAPIOptional;
+import gg.examess.chat.managers.NicknameComponentFactory;
 import me.clip.placeholderapi.PlaceholderAPI;
 import net.kyori.adventure.text.Component;
 import net.kyori.adventure.text.TextReplacementConfig;
-import net.kyori.adventure.text.event.ClickEvent;
-import net.kyori.adventure.text.event.HoverEvent;
 import net.kyori.adventure.text.minimessage.MiniMessage;
 import net.kyori.adventure.text.minimessage.tag.resolver.Placeholder;
 import org.bukkit.entity.Player;
@@ -36,11 +35,6 @@ public class PlayerDeathMessage implements Listener {
 
         Player victim = event.getEntity();
 
-        String rawVictimNick = nickAPIOptional.getNickOrName(victim);
-        if (rawVictimNick == null || rawVictimNick.isEmpty()) {
-            rawVictimNick = victim.getName();
-        }
-
         String victimPrefix = LuckPermsManager.getInstance().getPlayerPrefix(victim);
         String victimSuffix = LuckPermsManager.getInstance().getPlayerSuffix(victim);
 
@@ -49,9 +43,8 @@ public class PlayerDeathMessage implements Listener {
             victimFormat = PlaceholderAPI.setPlaceholders(victim, victimFormat);
         }
 
-        Component victimNickComponent = MM.deserialize(rawVictimNick)
-                .hoverEvent(HoverEvent.showText(Component.text("Написать в ЛС")))
-                .clickEvent(ClickEvent.suggestCommand("/msg " + victim.getName() + " "));
+        Component victimNickComponent = NicknameComponentFactory.build(
+                nickAPIOptional, victim, MainConfig.getInstance().victimNickColor());
 
         Component fullVictimComponent = MM.deserialize(victimFormat,
                 Placeholder.component("player", victimNickComponent),
@@ -70,17 +63,11 @@ public class PlayerDeathMessage implements Listener {
                 killerFormat = PlaceholderAPI.setPlaceholders(killer, killerFormat);
             }
 
-            String rawKillerNick = nickAPIOptional.getNickOrName(killer);
-            if (rawKillerNick == null || rawKillerNick.isEmpty()) {
-                rawKillerNick = killer.getName();
-            }
-
             String killerPrefix = LuckPermsManager.getInstance().getPlayerPrefix(killer);
             String killerSuffix = LuckPermsManager.getInstance().getPlayerSuffix(killer);
 
-            Component killerNickComponent = MM.deserialize(rawKillerNick)
-                    .hoverEvent(HoverEvent.showText(Component.text("Написать в ЛС")))
-                    .clickEvent(ClickEvent.suggestCommand("/msg " + killer.getName() + " "));
+            Component killerNickComponent = NicknameComponentFactory.build(
+                    nickAPIOptional, killer, MainConfig.getInstance().killerNickColor());
 
             Component fullKillerComponent = MM.deserialize(killerFormat,
                     Placeholder.component("player", killerNickComponent),

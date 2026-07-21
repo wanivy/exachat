@@ -213,10 +213,15 @@ public class MainConfig {
 
     public boolean advancementMessagesEnabled() { return wfm().getBoolean("AdvancementListenerMessage.toggle", false); }
     public String advancementFormat() { return wfm().getString("AdvancementListenerMessage.format", "[\uD83C\uDFC6] <suffix><prefix><#B0CAE8><player> <reset>получил(-а) новое достижение <advancement>"); }
+    public String advancementNickColor() {return wfm().getString("AdvancementListenerMessage.nickColor", "<#B0CAE8>");}
+
     public boolean deathMessagesEnabled() { return wfm().getBoolean("DeathListenerMessage.toggle", false); }
     public String deathFormat() { return wfm().getString("DeathListenerMessage.format", "[💀] <#B0CAE8><message>"); }
     public String victimDeathFormat() { return wfm().getString("DeathListenerMessage.victimFormat", "<suffix><prefix><#B0CAE8><player>"); }
     public String killerDeathFormat() { return wfm().getString("DeathListenerMessage.killerFormat", "<suffix><prefix><#B0CAE8><player>"); }
+    public String victimNickColor() {return wfm().getString("DeathListenerMessage.victimNickColor", "<#B0CAE8>");}
+    public String killerNickColor() {return wfm().getString("DeathListenerMessage.killerNickColor", "<#B0CAE8>");}
+
     public boolean playerKickEnabled() { return wfm().getBoolean("PlayerKick.toggle", true); }
 
 
@@ -235,5 +240,4 @@ public class MainConfig {
         commands().set("utils.spawn.location", value);
         ConfigManager.getInstance().save("commands.yml");
     }
-
 }

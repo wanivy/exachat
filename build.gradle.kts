@@ -2,7 +2,7 @@ plugins {
     id("java-library")
     id("maven-publish")
     kotlin("jvm")
-    id("xyz.jpenilla.run-paper") version "2.3.1"
+    id("xyz.jpenilla.run-paper") version "3.0.2"
 }
 
 repositories {
@@ -85,4 +85,5 @@ tasks.processResources {
 
 tasks.runServer {
     minecraftVersion("1.21.11")
+    jvmArgs("-Xms2G", "-Xmx2G")
 }
