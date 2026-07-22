@@ -90,7 +90,7 @@ public class DiceCommand {
         }
 
         Component nickComponent = NicknameComponentFactory.build(
-                nickAPIOptional, player, "");
+                nickAPIOptional, player, "", cfg.nicknameHoverLines(), plugin.isPlaceholderApiEnabled());
 
         Component finalMessage = MM.deserialize(cfg.diceFormat(),
                 Placeholder.component("player", nickComponent),

@@ -214,8 +214,8 @@ public class MainConfig {
     public boolean advancementMessagesEnabled() { return wfm().getBoolean("AdvancementListenerMessage.toggle", false); }
     public String advancementFormat() { return wfm().getString("AdvancementListenerMessage.format", "[\uD83C\uDFC6] <suffix><prefix><#B0CAE8><player> <reset>получил(-а) новое достижение <advancement>"); }
     public String advancementNickColor() {return wfm().getString("AdvancementListenerMessage.nickColor", "<#B0CAE8>");}
-    public String advancementNameColor() {return wfm().getString("AdvancementListenerMessage.advancementNameColor", "");}
-    public String advancementTextColor() {return wfm().getString("AdvancementListenerMessage.advancementTextColor", "");}
+    public String advancementNameColor() {return wfm().getString("AdvancementListenerMessage.advancementNameColor", "<#B0CAE8>");}
+    public String advancementTextColor() {return wfm().getString("AdvancementListenerMessage.advancementTextColor", "<#B0CAE8>");}
 
     public boolean deathMessagesEnabled() { return wfm().getBoolean("DeathListenerMessage.toggle", false); }
     public String deathFormat() { return wfm().getString("DeathListenerMessage.format", "[💀] <#B0CAE8><message>"); }
@@ -223,6 +223,24 @@ public class MainConfig {
     public String killerDeathFormat() { return wfm().getString("DeathListenerMessage.killerFormat", "<suffix><prefix><#B0CAE8><player>"); }
     public String victimNickColor() {return wfm().getString("DeathListenerMessage.victimNickColor", "<#B0CAE8>");}
     public String killerNickColor() {return wfm().getString("DeathListenerMessage.killerNickColor", "<#B0CAE8>");}
+
+
+    public List<String> nicknameHoverLines() {
+        List<String> lines = wfm().getStringList("NicknameComponentFactory.hoverLines");
+        if (lines.isEmpty()) {
+            lines = List.of(
+                    "<#339DD7>◆ <#FFFDD0>Информация об игроке",
+                    "<dark_gray>┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈",
+                    "<gray>⌂ Пинг: <#B0CAE8>%player_ping%<gray> мс",
+                    "<gray>⏱ Наиграно: <#B0CAE8>%statistic_time_played%",
+                    "",
+                    "<#339DD7>✉ <#FFFDD0>Нажмите, чтобы написать в ЛС"
+            );
+        }
+        return lines;
+    }
+
+
 
     public boolean playerKickEnabled() { return wfm().getBoolean("PlayerKick.toggle", true); }
 

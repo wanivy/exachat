@@ -44,7 +44,9 @@ public class PlayerDeathMessage implements Listener {
         }
 
         Component victimNickComponent = NicknameComponentFactory.build(
-                nickAPIOptional, victim, MainConfig.getInstance().victimNickColor());
+                nickAPIOptional, victim, MainConfig.getInstance().victimNickColor(),
+                MainConfig.getInstance().nicknameHoverLines(), plugin.isPlaceholderApiEnabled());
+
 
         Component fullVictimComponent = MM.deserialize(victimFormat,
                 Placeholder.component("player", victimNickComponent),
@@ -67,7 +69,9 @@ public class PlayerDeathMessage implements Listener {
             String killerSuffix = LuckPermsManager.getInstance().getPlayerSuffix(killer);
 
             Component killerNickComponent = NicknameComponentFactory.build(
-                    nickAPIOptional, killer, MainConfig.getInstance().killerNickColor());
+                    nickAPIOptional, killer, MainConfig.getInstance().killerNickColor(),
+                    MainConfig.getInstance().nicknameHoverLines(), plugin.isPlaceholderApiEnabled());
+
 
             Component fullKillerComponent = MM.deserialize(killerFormat,
                     Placeholder.component("player", killerNickComponent),

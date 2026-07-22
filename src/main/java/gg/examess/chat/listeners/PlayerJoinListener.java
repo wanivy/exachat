@@ -77,7 +77,7 @@ public class PlayerJoinListener implements Listener {
         }
 
         Component nickComponent = NicknameComponentFactory.build(
-                nickAPIOptional, player, "");
+                nickAPIOptional, player, "", cfg.nicknameHoverLines(), plugin.isPlaceholderApiEnabled());
 
         String prefix = LuckPermsManager.getInstance().getPlayerPrefix(player);
         String suffix = LuckPermsManager.getInstance().getPlayerSuffix(player);

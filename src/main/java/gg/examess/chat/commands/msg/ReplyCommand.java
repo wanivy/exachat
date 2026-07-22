@@ -83,7 +83,7 @@ public class ReplyCommand {
             }
         }
         Component nickComponent = NicknameComponentFactory.build(
-                nickAPIOptional, player, "");
+                nickAPIOptional, player, "", cfg.nicknameHoverLines(), plugin.isPlaceholderApiEnabled());
 
         Component toTarget = MM.deserialize(cfg.msgFormatTarget() + " ",
                 Placeholder.component("player", nickComponent),

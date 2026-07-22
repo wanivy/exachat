@@ -62,7 +62,7 @@ public class TryCommand {
         String result = results.get(ThreadLocalRandom.current().nextInt(results.size()));
 
         Component nickComponent = NicknameComponentFactory.build(
-                nickAPIOptional, player, "");
+                nickAPIOptional, player, "", cfg.nicknameHoverLines(), plugin.isPlaceholderApiEnabled());
 
         Component finalMessage = MM.deserialize(cfg.tryFormat(),
                 Placeholder.component("player", nickComponent),

@@ -56,7 +56,7 @@ public class DoCommand {
         }
 
         Component nickComponent = NicknameComponentFactory.build(
-                nickAPIOptional, player, "");
+                nickAPIOptional, player, "", cfg.nicknameHoverLines(), plugin.isPlaceholderApiEnabled());
 
         Component doMessage = MM.deserialize(cfg.doFormat(),
                 Placeholder.component("player", nickComponent),

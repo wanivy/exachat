@@ -168,7 +168,7 @@ public class PlayerChatEvent implements Listener {
 
     private Component buildChatComponent(Player player, String prefix, String suffix, String message, String format) {
         Component nickComponent = NicknameComponentFactory.build(
-                nickAPIOptional, player, "");
+                nickAPIOptional, player, "", MainConfig.getInstance().nicknameHoverLines(), plugin.isPlaceholderApiEnabled());
 
         String parcedFormat = format;
         if (plugin.isPlaceholderApiEnabled()){

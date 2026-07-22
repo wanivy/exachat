@@ -15,3 +15,12 @@ DeathListenerMessage:
 
 PlayerKick:
   toggle: true
+
+NicknameComponentFactory:
+  hoverLines:
+    - '<#339DD7>◆ <#FFFDD0>Информация об игроке'
+    - '<dark_gray>┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈'
+    - '<gray>⌂ Пинг: <#B0CAE8>%player_ping%<gray> мс'
+    - '<gray>⏱ Наиграно: <#B0CAE8>%statistic_time_played%'
+    - ''
+    - '<#339DD7>✉ <#FFFDD0>Нажмите, чтобы написать в ЛС'

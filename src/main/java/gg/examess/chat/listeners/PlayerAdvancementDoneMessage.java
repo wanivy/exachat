@@ -51,7 +51,8 @@ public class PlayerAdvancementDoneMessage implements Listener {
         String suffix = LuckPermsManager.getInstance().getPlayerSuffix(player);
 
         Component nickComponent = NicknameComponentFactory.build(
-                nickAPIOptional, player, MainConfig.getInstance().advancementNickColor());
+                nickAPIOptional, player, MainConfig.getInstance().advancementNickColor(),
+                MainConfig.getInstance().nicknameHoverLines(), plugin.isPlaceholderApiEnabled());
 
         Component fullAdvancementMessage = originalMessage;
         if (originalMessage instanceof TranslatableComponent translatable) {

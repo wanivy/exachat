@@ -37,7 +37,7 @@ public class PlayerQuitMessage implements Listener {
         }
 
         Component nickComponent = NicknameComponentFactory.build(
-                nickAPIOptional, player, "");
+                nickAPIOptional, player, "", MainConfig.getInstance().nicknameHoverLines(), plugin.isPlaceholderApiEnabled());
 
         String prefix = LuckPermsManager.getInstance().getPlayerPrefix(player);
         String suffix = LuckPermsManager.getInstance().getPlayerSuffix(player);
