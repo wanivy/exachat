@@ -16,7 +16,7 @@ DeathListenerMessage:
 PlayerKick:
   toggle: true
 
-NicknameComponentFactory:
+NicknameComponent:
   hoverLines:
     - '<#339DD7>◆ <#FFFDD0>Информация об игроке'
     - '<dark_gray>┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈'

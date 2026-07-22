@@ -226,7 +226,7 @@ public class MainConfig {
 
 
     public List<String> nicknameHoverLines() {
-        List<String> lines = wfm().getStringList("NicknameComponentFactory.hoverLines");
+        List<String> lines = wfm().getStringList("NicknameComponent.hoverLines");
         if (lines.isEmpty()) {
             lines = List.of(
                     "<#339DD7>◆ <#FFFDD0>Информация об игроке",
