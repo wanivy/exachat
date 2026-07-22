@@ -3,6 +3,9 @@ package gg.examess.chat.commands.rp;
 import com.mojang.brigadier.Command;
 import com.mojang.brigadier.arguments.StringArgumentType;
 import com.mojang.brigadier.tree.LiteralCommandNode;
+import gg.examess.chat.MainPaper;
+import gg.examess.chat.managers.NickAPIOptional;
+import gg.examess.chat.managers.NicknameComponentFactory;
 import io.papermc.paper.command.brigadier.CommandSourceStack;
 import io.papermc.paper.command.brigadier.Commands;
 import net.kyori.adventure.text.Component;
@@ -17,6 +20,13 @@ import gg.examess.chat.MainConfig;
 public class DoCommand {
 
     private static final MiniMessage MM = MiniMessage.miniMessage();
+    private final MainPaper plugin;
+    private final NickAPIOptional nickAPIOptional;
+
+    public DoCommand(MainPaper plugin) {
+        this.plugin = plugin;
+        this.nickAPIOptional = plugin.getNickAPIOptional();
+    }
 
     public LiteralCommandNode<CommandSourceStack> build() {
         return Commands.literal("do")
@@ -45,6 +55,9 @@ public class DoCommand {
             sender.sendMessage(MM.deserialize(cfg.consoleError()));
             return Command.SINGLE_SUCCESS;
         }
+
+        Component nickComponent = NicknameComponentFactory.build(
+                nickAPIOptional, player, MainConfig.getInstance().advancementNickColor());
 
         Component doMessage = MM.deserialize(cfg.doFormat(),
                 Placeholder.component("player",

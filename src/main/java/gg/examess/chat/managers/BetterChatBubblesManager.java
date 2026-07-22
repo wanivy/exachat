@@ -12,16 +12,17 @@ import java.util.regex.Pattern;
 public class BetterChatBubblesManager implements Listener {
 
     private static final Pattern huinya_kakayato =
-            Pattern.compile("<chat=[0-9a-fA-F\\-]+:([^>:]*):?>", Pattern.CASE_INSENSITIVE);
+            Pattern.compile("<chat=[0-9a-fA-F\\-]+:([^>]*)>", Pattern.CASE_INSENSITIVE);
 
-    private record Replacement(Pattern pattern, String replacement) {
-
-    }
+    private record Replacement(Pattern pattern, String replacement) {}
 
     private static final List<Replacement> huinya_zamena = List.of(
-            new Replacement(Pattern.compile("(?i)\\[inv\\]|\\[inventory\\]"),"[Инвентарь]"),
-            new Replacement(Pattern.compile("(?i)\\[ping\\]"),"[Пинг]"),
-            new Replacement(Pattern.compile("(?i)\\[ender\\]|\\[e\\]"), "[Эндер-сундук]")
+            new Replacement(Pattern.compile("(?i)inv|inventory"), "[Инвентарь]"),
+            new Replacement(Pattern.compile("(?i)ping"),          "[Пинг]"),
+            new Replacement(Pattern.compile("(?i)ender|e"),       "[Эндер-сундук]"),
+            new Replacement(Pattern.compile("(?i)item"),          "[Предмет]"),
+            new Replacement(Pattern.compile("(?i)loc"),           "[Позиция]"),
+            new Replacement(Pattern.compile("(?i)send+"),         "[Перевод]")
     );
 
     @EventHandler(priority = EventPriority.NORMAL)
@@ -35,7 +36,8 @@ public class BetterChatBubblesManager implements Listener {
 
         Matcher matcher = huinya_kakayato.matcher(cleanMessage);
         String result = matcher.replaceAll(match -> {
-            String content = match.group(1);
+            // срезаем ЛЮБОЕ количество двоеточий по краям, не завязываясь на их число
+            String content = match.group(1).replaceAll("^:+|:+$", "");
             for (Replacement r : huinya_zamena) {
                 if (r.pattern().matcher(content).matches()) {
                     return r.replacement();

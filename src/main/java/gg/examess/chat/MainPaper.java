@@ -70,12 +70,12 @@ public final class MainPaper extends JavaPlugin {
         getLifecycleManager().registerEventHandler(LifecycleEvents.COMMANDS, event -> {
             Commands commands = event.registrar();
 
-            commands.register(new MsgCommand().build(), "Команда ЛС", List.of("w", "tell"));
-            commands.register(new ReplyCommand().build(), "Команда ответа", List.of("r"));
+            commands.register(new MsgCommand(this).build(), "Команда ЛС", List.of("w", "tell"));
+            commands.register(new ReplyCommand(this).build(), "Команда ответа", List.of("r"));
             commands.register(new IgnoreCommand().build(), "Игнор команда", List.of("bl", "blacklist"));
-            commands.register(new DoCommand().build(), "Ду команда", List.of("me"));
-            commands.register(new TryCommand().build(), "Трай команда");
-            commands.register(new DiceCommand().build(), "Кубик команда", List.of("roll"));
+            commands.register(new DoCommand(this).build(), "Ду команда", List.of("me"));
+            commands.register(new TryCommand(this).build(), "Трай команда");
+            commands.register(new DiceCommand(this).build(), "Кубик команда", List.of("roll"));
             commands.register(new SpawnCommand().build(), "Команда спавна");
             commands.register(new SetSpawnCommand().build(), "Установить спавн команда");
             commands.register(new ExaCommand().build(), "Перезагрузить команда");

@@ -3,6 +3,9 @@ package gg.examess.chat.commands.rp;
 import com.mojang.brigadier.Command;
 import com.mojang.brigadier.arguments.StringArgumentType;
 import com.mojang.brigadier.tree.LiteralCommandNode;
+import gg.examess.chat.MainPaper;
+import gg.examess.chat.managers.NickAPIOptional;
+import gg.examess.chat.managers.NicknameComponentFactory;
 import io.papermc.paper.command.brigadier.CommandSourceStack;
 import io.papermc.paper.command.brigadier.Commands;
 import net.kyori.adventure.text.Component;
@@ -20,6 +23,13 @@ import java.util.concurrent.ThreadLocalRandom;
 public class TryCommand {
 
     private static final MiniMessage MM = MiniMessage.miniMessage();
+    private final MainPaper plugin;
+    private final NickAPIOptional nickAPIOptional;
+
+    public TryCommand(MainPaper plugin) {
+        this.plugin = plugin;
+        this.nickAPIOptional = plugin.getNickAPIOptional();
+    }
 
     public LiteralCommandNode<CommandSourceStack> build() {
         return Commands.literal("try")
@@ -52,12 +62,11 @@ public class TryCommand {
         List<String> results = cfg.tryResults();
         String result = results.get(ThreadLocalRandom.current().nextInt(results.size()));
 
+        Component nickComponent = NicknameComponentFactory.build(
+                nickAPIOptional, player, MainConfig.getInstance().advancementNickColor());
+
         Component finalMessage = MM.deserialize(cfg.tryFormat(),
-                Placeholder.component("player",
-                        Component.text(player.getName())
-                                .hoverEvent(Component.text("Написать в ЛС"))
-                                .clickEvent(ClickEvent.suggestCommand("/msg " + player.getName() + " "))
-                ),
+                Placeholder.component("player", nickComponent),
                 Placeholder.unparsed("action", action),
                 Placeholder.parsed("r", result)
         );

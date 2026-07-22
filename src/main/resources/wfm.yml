@@ -1,7 +1,9 @@
 AdvancementListenerMessage:
   toggle: false
   nickColor: '<#B0CAE8>'
-  format: '[🏆] <suffix><prefix><white><advancement>'
+  advancementNameColor: '<#B0CAE8>'
+  advancementTextColor: '<#B0CAE8>'
+  format: '[🏆] <suffix><prefix><advancement>'
 
 DeathListenerMessage:
   toggle: false

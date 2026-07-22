@@ -4,6 +4,9 @@ import com.mojang.brigadier.Command;
 import com.mojang.brigadier.arguments.IntegerArgumentType;
 import com.mojang.brigadier.suggestion.SuggestionProvider;
 import com.mojang.brigadier.tree.LiteralCommandNode;
+import gg.examess.chat.MainPaper;
+import gg.examess.chat.managers.NickAPIOptional;
+import gg.examess.chat.managers.NicknameComponentFactory;
 import io.papermc.paper.command.brigadier.CommandSourceStack;
 import io.papermc.paper.command.brigadier.Commands;
 import net.kyori.adventure.text.Component;
@@ -22,6 +25,13 @@ import java.util.concurrent.ThreadLocalRandom;
 public class DiceCommand {
 
     private static final MiniMessage MM = MiniMessage.miniMessage();
+    private final MainPaper plugin;
+    private final NickAPIOptional nickAPIOptional;
+
+    public DiceCommand(MainPaper plugin) {
+        this.plugin = plugin;
+        this.nickAPIOptional = plugin.getNickAPIOptional();
+    }
 
     private static final SuggestionProvider<CommandSourceStack> COUNT_SUGGESTIONS = (ctx, builder) -> {
         int max = MainConfig.getInstance().diceMaxRolls();
@@ -80,12 +90,11 @@ public class DiceCommand {
             rolled.add(resultsPool.get(ThreadLocalRandom.current().nextInt(resultsPool.size())));
         }
 
+        Component nickComponent = NicknameComponentFactory.build(
+                nickAPIOptional, player, MainConfig.getInstance().advancementNickColor());
+
         Component finalMessage = MM.deserialize(cfg.diceFormat(),
-                Placeholder.component("player",
-                        Component.text(player.getName())
-                                .hoverEvent(Component.text("Написать в ЛС"))
-                                .clickEvent(ClickEvent.suggestCommand("/msg " + player.getName() + " "))
-                ),
+                Placeholder.component("player", nickComponent),
                 Placeholder.unparsed("result", String.join(", ", rolled))
         );
 

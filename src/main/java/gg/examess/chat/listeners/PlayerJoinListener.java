@@ -2,6 +2,7 @@ package gg.examess.chat.listeners;
 
 import gg.examess.chat.managers.LuckPermsManager;
 import gg.examess.chat.managers.NickAPIOptional;
+import gg.examess.chat.managers.NicknameComponentFactory;
 import me.clip.placeholderapi.PlaceholderAPI;
 import net.kyori.adventure.text.Component;
 import net.kyori.adventure.text.event.ClickEvent;
@@ -77,17 +78,11 @@ public class PlayerJoinListener implements Listener {
             parsedFormat = PlaceholderAPI.setPlaceholders(player, parsedFormat);
         }
 
-        String rawNick = nickAPIOptional.getNickOrName(player);
-        if (rawNick == null || rawNick.isEmpty()) {
-            rawNick = player.getName();
-        }
+        Component nickComponent = NicknameComponentFactory.build(
+                nickAPIOptional, player, MainConfig.getInstance().advancementNickColor());
 
         String prefix = LuckPermsManager.getInstance().getPlayerPrefix(player);
         String suffix = LuckPermsManager.getInstance().getPlayerSuffix(player);
-
-        Component nickComponent = MM.deserialize(rawNick)
-                .hoverEvent(HoverEvent.showText(Component.text("Написать в ЛС")))
-                .clickEvent(ClickEvent.suggestCommand("/msg " + player.getName() + " "));
 
         Component message = MM.deserialize(parsedFormat,
                 Placeholder.component("player", nickComponent),

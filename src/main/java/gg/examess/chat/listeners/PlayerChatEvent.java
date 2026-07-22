@@ -168,14 +168,8 @@ public class PlayerChatEvent implements Listener {
     }
 
     private Component buildChatComponent(Player player, String prefix, String suffix, String message, String format) {
-        String rawNick = nickAPIOptional.getNickOrName(player);
-        if (rawNick.isEmpty()) {
-            rawNick = player.getName();
-        }
-
-        Component nickComponent = MM.deserialize(rawNick)
-                .hoverEvent(HoverEvent.showText(Component.text("Написать в ЛС")))
-                .clickEvent(ClickEvent.suggestCommand("/msg " + player.getName() + " "));
+        Component nickComponent = NicknameComponentFactory.build(
+                nickAPIOptional, player, MainConfig.getInstance().advancementNickColor());
 
         String parcedFormat = format;
         if (plugin.isPlaceholderApiEnabled()){

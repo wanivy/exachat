@@ -8,6 +8,7 @@ import me.clip.placeholderapi.PlaceholderAPI;
 import net.kyori.adventure.text.Component;
 import net.kyori.adventure.text.TranslatableComponent;
 import net.kyori.adventure.text.TranslationArgument;
+import net.kyori.adventure.text.format.TextColor;
 import net.kyori.adventure.text.minimessage.MiniMessage;
 import net.kyori.adventure.text.minimessage.tag.resolver.Placeholder;
 import org.bukkit.entity.Player;
@@ -58,7 +59,8 @@ public class PlayerAdvancementDoneMessage implements Listener {
             List<TranslationArgument> args = new ArrayList<>(translatable.arguments());
             if (!args.isEmpty()) {
                 args.set(0, TranslationArgument.component(nickComponent));
-                fullAdvancementMessage = translatable.arguments(args);
+                args.set(1, changeColor(args.get(1), MainConfig.getInstance().advancementAdvancementNameColor()));
+                fullAdvancementMessage = MM.deserialize(MainConfig.getInstance().advancementAdvancementTextColor()).append(translatable.arguments(args));
             }
         }
 
@@ -68,5 +70,14 @@ public class PlayerAdvancementDoneMessage implements Listener {
                 Placeholder.parsed("suffix", suffix),
                 Placeholder.component("advancement", fullAdvancementMessage)
         ));
+    }
+
+    public TranslationArgument changeColor(TranslationArgument arg, String miniMessageColorTag) {
+        Component reset = arg.asComponent().color(null);
+        Component colored = MM.deserialize(
+                miniMessageColorTag + "<arg>",
+                Placeholder.component("arg", reset)
+        );
+        return TranslationArgument.component(colored);
     }
 }
