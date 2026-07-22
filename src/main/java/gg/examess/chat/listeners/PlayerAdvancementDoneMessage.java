@@ -59,8 +59,8 @@ public class PlayerAdvancementDoneMessage implements Listener {
             List<TranslationArgument> args = new ArrayList<>(translatable.arguments());
             if (!args.isEmpty()) {
                 args.set(0, TranslationArgument.component(nickComponent));
-                args.set(1, changeColor(args.get(1), MainConfig.getInstance().advancementAdvancementNameColor()));
-                fullAdvancementMessage = MM.deserialize(MainConfig.getInstance().advancementAdvancementTextColor()).append(translatable.arguments(args));
+                args.set(1, changeColor(args.get(1), MainConfig.getInstance().advancementNameColor()));
+                fullAdvancementMessage = MM.deserialize(MainConfig.getInstance().advancementTextColor()).append(translatable.arguments(args));
             }
         }
 

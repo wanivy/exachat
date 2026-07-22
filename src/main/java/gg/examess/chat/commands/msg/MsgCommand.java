@@ -123,7 +123,7 @@ public class MsgCommand {
         }
 
         Component nickComponent = NicknameComponentFactory.build(
-                nickAPIOptional, player, MainConfig.getInstance().advancementNickColor());
+                nickAPIOptional, player, "");
 
         Component toTarget = MM.deserialize(cfg.msgFormatTarget() + " ",
                 Placeholder.component("player", nickComponent),

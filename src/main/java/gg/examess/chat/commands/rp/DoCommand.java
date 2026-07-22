@@ -57,14 +57,10 @@ public class DoCommand {
         }
 
         Component nickComponent = NicknameComponentFactory.build(
-                nickAPIOptional, player, MainConfig.getInstance().advancementNickColor());
+                nickAPIOptional, player, "");
 
         Component doMessage = MM.deserialize(cfg.doFormat(),
-                Placeholder.component("player",
-                        Component.text(player.getName())
-                                .hoverEvent(Component.text("Написать в ЛС"))
-                                .clickEvent(ClickEvent.suggestCommand("/msg " + player.getName() + " "))
-                ),
+                Placeholder.component("player", nickComponent),
                 Placeholder.unparsed("action", text)
         );
 

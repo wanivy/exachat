@@ -214,8 +214,8 @@ public class MainConfig {
     public boolean advancementMessagesEnabled() { return wfm().getBoolean("AdvancementListenerMessage.toggle", false); }
     public String advancementFormat() { return wfm().getString("AdvancementListenerMessage.format", "[\uD83C\uDFC6] <suffix><prefix><#B0CAE8><player> <reset>получил(-а) новое достижение <advancement>"); }
     public String advancementNickColor() {return wfm().getString("AdvancementListenerMessage.nickColor", "<#B0CAE8>");}
-    public String advancementAdvancementNameColor() {return wfm().getString("AdvancementListenerMessage.advancementNameColor", "");}
-    public String advancementAdvancementTextColor() {return wfm().getString("AdvancementListenerMessage.advancementTextColor", "");}
+    public String advancementNameColor() {return wfm().getString("AdvancementListenerMessage.advancementNameColor", "");}
+    public String advancementTextColor() {return wfm().getString("AdvancementListenerMessage.advancementTextColor", "");}
 
     public boolean deathMessagesEnabled() { return wfm().getBoolean("DeathListenerMessage.toggle", false); }
     public String deathFormat() { return wfm().getString("DeathListenerMessage.format", "[💀] <#B0CAE8><message>"); }

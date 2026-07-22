@@ -91,7 +91,7 @@ public class DiceCommand {
         }
 
         Component nickComponent = NicknameComponentFactory.build(
-                nickAPIOptional, player, MainConfig.getInstance().advancementNickColor());
+                nickAPIOptional, player, "");
 
         Component finalMessage = MM.deserialize(cfg.diceFormat(),
                 Placeholder.component("player", nickComponent),

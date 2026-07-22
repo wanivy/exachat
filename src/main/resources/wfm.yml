@@ -7,7 +7,8 @@ AdvancementListenerMessage:
 
 DeathListenerMessage:
   toggle: false
-  nickColor: '<#B0CAE8>'
+  victimNickColor: '<#B0CAE8>'
+  killerNickColor: '<#B0CAE8>'
   format: '[💀] <#B0CAE8><message>'
   victimFormat: '<suffix><prefix><#B0CAE8><player>'
   killerFormat: '<suffix><prefix><#B0CAE8><player>'

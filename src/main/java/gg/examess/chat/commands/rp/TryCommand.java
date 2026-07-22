@@ -63,7 +63,7 @@ public class TryCommand {
         String result = results.get(ThreadLocalRandom.current().nextInt(results.size()));
 
         Component nickComponent = NicknameComponentFactory.build(
-                nickAPIOptional, player, MainConfig.getInstance().advancementNickColor());
+                nickAPIOptional, player, "");
 
         Component finalMessage = MM.deserialize(cfg.tryFormat(),
                 Placeholder.component("player", nickComponent),
