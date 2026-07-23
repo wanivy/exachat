@@ -179,7 +179,7 @@ public class PlayerChatEvent implements Listener {
                 Placeholder.component("player", nickComponent),
                 Placeholder.parsed("prefix", prefix),
                 Placeholder.parsed("suffix", suffix),
-                Placeholder.unparsed("message", message)
+                Placeholder.component("message", MessageParser.parse(player, message, "examess.chat.minimessage"))
         );
     }
 }

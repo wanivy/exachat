@@ -56,3 +56,6 @@ permissions:
   examess.chat.utils.plugins.bypass:
     description: "/plugins"
     default: op
+  examess.chat.utils.minimessage:
+    description: "Использование всего арсенала MiniMessage в чате"
+    default: op

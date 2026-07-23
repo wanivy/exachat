@@ -24,3 +24,8 @@ NicknameComponent:
     - '<gray>⏱ Наиграно: <#B0CAE8>%statistic_time_played%'
     - ''
     - '<#339DD7>✉ <#FFFDD0>Нажмите, чтобы написать в ЛС'
+
+MessageParser:
+  linkColor: '<#339DD7>'
+  linkUnderline: true
+  linkHoverText: '<#339DD7>➤ <#FFFDD0>Открыть ссылку: <white><url>'

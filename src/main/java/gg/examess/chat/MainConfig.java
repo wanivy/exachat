@@ -240,6 +240,9 @@ public class MainConfig {
         return lines;
     }
 
+    public String linkColor() { return wfm().getString("MessageParser.linkColor", "<#339DD7>"); }
+    public boolean linkUnderline() { return wfm().getBoolean("MessageParser.linkUnderline", true); }
+    public String linkHoverText() { return wfm().getString("MessageParser.linkHoverText", "<#339DD7>➤ <#FFFDD0>Открыть ссылку: <white><url>"); }
 
 
     public boolean playerKickEnabled() { return wfm().getBoolean("PlayerKick.toggle", true); }

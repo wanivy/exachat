@@ -4,6 +4,7 @@ import com.mojang.brigadier.Command;
 import com.mojang.brigadier.arguments.StringArgumentType;
 import com.mojang.brigadier.tree.LiteralCommandNode;
 import gg.examess.chat.MainPaper;
+import gg.examess.chat.managers.MessageParser;
 import gg.examess.chat.managers.NickAPIOptional;
 import gg.examess.chat.managers.NicknameComponentFactory;
 import io.papermc.paper.command.brigadier.CommandSourceStack;
@@ -85,15 +86,17 @@ public class ReplyCommand {
         Component nickComponent = NicknameComponentFactory.build(
                 nickAPIOptional, player, "", cfg.nicknameHoverLines(), plugin.isPlaceholderApiEnabled());
 
+        Component parsedMessage = MessageParser.parse(player, message, "examess.utils.chat.minimessage");
+
         Component toTarget = MM.deserialize(cfg.msgFormatTarget() + " ",
                 Placeholder.component("player", nickComponent),
                 Placeholder.parsed("target", target.getName()),
-                Placeholder.parsed("message", message));
+                Placeholder.component("message", parsedMessage));
 
         Component toPlayer = MM.deserialize(cfg.msgFormatPlayer() + " ",
                 Placeholder.parsed("player", player.getName()),
                 Placeholder.parsed("target", target.getName()),
-                Placeholder.parsed("message", message));
+                Placeholder.component("message", parsedMessage));
 
         target.sendMessage(toTarget);
         player.sendMessage(toPlayer);

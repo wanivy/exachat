@@ -5,8 +5,7 @@ import com.mojang.brigadier.arguments.StringArgumentType;
 import com.mojang.brigadier.suggestion.SuggestionProvider;
 import com.mojang.brigadier.tree.LiteralCommandNode;
 import gg.examess.chat.MainPaper;
-import gg.examess.chat.managers.NickAPIOptional;
-import gg.examess.chat.managers.NicknameComponentFactory;
+import gg.examess.chat.managers.*;
 import io.papermc.paper.command.brigadier.CommandSourceStack;
 import io.papermc.paper.command.brigadier.Commands;
 import net.kyori.adventure.text.Component;
@@ -16,8 +15,6 @@ import org.bukkit.Bukkit;
 import org.bukkit.command.CommandSender;
 import org.bukkit.entity.Player;
 import gg.examess.chat.MainConfig;
-import gg.examess.chat.managers.IgnoreManager;
-import gg.examess.chat.managers.VanishManager;
 
 import java.util.Map;
 import java.util.UUID;
@@ -124,15 +121,17 @@ public class MsgCommand {
         Component nickComponent = NicknameComponentFactory.build(
                 nickAPIOptional, player, "", cfg.nicknameHoverLines(), plugin.isPlaceholderApiEnabled());
 
+        Component parsedMessage = MessageParser.parse(player, message, "examess.utils.chat.minimessage");
+
         Component toTarget = MM.deserialize(cfg.msgFormatTarget() + " ",
                 Placeholder.component("player", nickComponent),
                 Placeholder.parsed("target", target.getName()),
-                Placeholder.unparsed("message", message));
+                Placeholder.component("message", parsedMessage));
 
         Component toPlayer = MM.deserialize(cfg.msgFormatPlayer() + " ",
                 Placeholder.parsed("player", player.getName()),
                 Placeholder.parsed("target", target.getName()),
-                Placeholder.unparsed("message", message));
+                Placeholder.component("message", parsedMessage));
 
         target.sendMessage(toTarget);
         playSound(target, cfg.msgSoundReceiveEnabled(), cfg.msgSoundReceive(), cfg.msgSoundVolume(), cfg.msgSoundPitch());
