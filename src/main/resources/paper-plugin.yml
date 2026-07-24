@@ -1,7 +1,7 @@
 name: exa-chat
 version: "${version}"
 main: gg.examess.chat.MainPaper
-description: "Супер крутой нигга чат который почти ничего не умеет"
+description: "Супер крутой чат который почти ничего не умеет"
 api-version: "1.21"
 authors: [ex-amess]
 folia-supported: true
