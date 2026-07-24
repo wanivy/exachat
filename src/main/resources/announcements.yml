@@ -1,7 +1,7 @@
 announcements:
   - name: "Sponsor"
     enabled: false
-    message: "<gold>Купите крутую спонсорку на нашем сайте!"
+    message: "<gold>НЕ Купите крутую спонсорку на нашем сайте!"
     cron: "*/5 * * * *"
 
   - name: "Discord"
