@@ -1,0 +1,32 @@
+features:
+  advancementMessage:
+    toggle: false
+    nickColor: '<#B0CAE8>'
+    advancementNameColor: '<#B0CAE8>'
+    advancementTextColor: '<#B0CAE8>'
+    format: '[🏆] <suffix><prefix><advancement>'
+
+  deathMessage:
+    toggle: false
+    victimNickColor: '<#B0CAE8>'
+    killerNickColor: '<#B0CAE8>'
+    format: '[💀] <#B0CAE8><message>'
+    victimFormat: '<suffix><prefix><#B0CAE8><player>'
+    killerFormat: '<suffix><prefix><#B0CAE8><player>'
+
+  nicknameComponent:
+    hoverLines:
+      - '<#339DD7>◆ <#FFFDD0>Информация об игроке'
+      - '<dark_gray>┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈'
+      - '<gray>⌂ Пинг: <#B0CAE8>%player_ping%<gray> мс'
+      - '<gray>⏱ Наиграно: <#B0CAE8>%statistic_time_played%'
+      - ''
+      - '<#339DD7>✉ <#FFFDD0>Нажмите, чтобы написать в ЛС'
+
+  linkParser:
+    linkColor: '<#339DD7>'
+    linkUnderline: true
+    linkHoverText: '<#339DD7>➤ <#FFFDD0>Открыть ссылку: <white><url>'
+
+antiPlayerSpamKick:
+  toggle: true

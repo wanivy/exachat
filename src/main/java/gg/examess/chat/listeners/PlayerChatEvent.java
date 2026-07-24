@@ -67,26 +67,39 @@ public class PlayerChatEvent implements Listener {
             return;
         }
 
-        if (message.startsWith("!")) {
-            if (!MainConfig.getInstance().chatGlobalEnabled()) {
-                player.sendMessage(MM.deserialize("<red>⚠ <#FFFDD0>Глобальный чат отключен!"));
-                return;
-            }
-            sendGlobalMessage(player, prefix, suffix, cleanMessage);
-        } else if (message.startsWith("~")) {
+        if (message.startsWith("~")) {
             if (!MainConfig.getInstance().chatWhisperEnabled()) {
                 player.sendMessage(MM.deserialize("<red>⚠ <#FFFDD0>Чат шепотом отключен!"));
                 return;
             }
             sendWhisperMessage(player, prefix, suffix, cleanMessage);
-        } else {
-            if (!MainConfig.getInstance().chatLocalEnabled()) {
-                player.sendMessage(MM.deserialize("<red>⚠ <#FFFDD0>Локальный чат отключен!"));
+            return;
+        }
+
+        boolean globalEnabled = MainConfig.getInstance().chatGlobalEnabled();
+        boolean localEnabled = MainConfig.getInstance().chatLocalEnabled();
+
+        if (!localEnabled) {
+            if (!globalEnabled) {
+                player.sendMessage(MM.deserialize("<red>⚠ <#FFFDD0>Чат сейчас недоступен!"));
                 return;
             }
+            sendGlobalMessage(player, prefix, suffix, cleanMessage);
+            return;
+        }
+
+        if (message.startsWith("!") && !globalEnabled) {
+            sendLocalMessage(player, prefix, suffix, cleanMessage);
+            return;
+        }
+
+        if (message.startsWith("!")) {
+            sendGlobalMessage(player, prefix, suffix, cleanMessage);
+        } else {
             sendLocalMessage(player, prefix, suffix, cleanMessage);
         }
     }
+
 
     private boolean isInStaffChat(Player player) {
         return player.getPersistentDataContainer().has(staffChatKey, PersistentDataType.BOOLEAN)

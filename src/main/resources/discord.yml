@@ -1,4 +1,5 @@
-enabled: false
-global-channel: global
-local-channel: local
-whisper-channel: ''
+discord:
+  enabled: false
+  global-channel: global
+  local-channel: local
+  whisper-channel: whisper

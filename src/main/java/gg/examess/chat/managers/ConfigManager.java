@@ -23,8 +23,8 @@ public class ConfigManager {
             "chat.yml",
             "discord.yml",
             "listeners.yml",
-            "commands.yml",
-            "wfm.yml",
+            "messages.yml",
+            "features.yml",
             "announcements.yml"
     };
 
