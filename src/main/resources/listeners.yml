@@ -10,6 +10,10 @@ chat:
     toggle: true
     radius: 50
     format: '<#B0CAE8><player> <#12FC11><message>'
+    disabled: '<red> ⚠ <#FFFDD0>Чат шепотом отключен!'
+
+  lengthError: '<red> ⚠ <#FFFDD0>Сообщение слишком короткое!'
+  disabledGlobal: '<red> ⚠ <#FFFDD0>Чат отключен!'
 
 join:
   format:
@@ -18,11 +22,11 @@ join:
   title:
     hasPlayedBefore:
       toggle: false
-      title: <#FFFFFF>С возвращением на <#FF9B00>Сервер
+      title: <#FFFFFF>С возвращением, <#FF9B00><player>
       subtitle: <gray>Приятной игры!
     firstTime:
       toggle: false
-      title: <#FFFFFF>Добро пожаловать на <#FF9B00>Сервер
+      title: <#FFFFFF>Добро пожаловать, <#FF9B00><player>
       subtitle: <gray>Приятной игры!
     fadeIn: 1
     stay: 5
@@ -31,8 +35,8 @@ join:
   newsline:
     delayTicks: 40
     newsLine:
-      - <#B0CAE8>➤ Представляете, у нас теперь есть новый сайт!
-      - Посетите <gold>https://wanivy.com/<#B0CAE8> для получения дополнительной информации.
+      - <#B0CAE8>➤ Представляете, это строка для новостей!
+      - И это тоже.
 
     newsLine_toggle: false
 
@@ -40,6 +44,7 @@ join:
     toggle: false
     format:
       - <#B0CAE8>➤ Приветствуем тебя на нашем сервере, <gold><player><#B0CAE8>!
+      - <#B0CAE8>➤ У вас можно это, то и все короче.
 
   sound:
     hasPlayedBefore:

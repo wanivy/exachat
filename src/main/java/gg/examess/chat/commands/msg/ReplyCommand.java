@@ -16,7 +16,7 @@ import org.bukkit.Bukkit;
 import org.bukkit.command.CommandSender;
 import org.bukkit.entity.Player;
 import gg.examess.chat.MainConfig;
-import gg.examess.chat.managers.ext.apis.VanishManager;
+import gg.examess.chat.managers.VanishManager;
 
 import java.util.UUID;
 

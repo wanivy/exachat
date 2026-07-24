@@ -58,7 +58,13 @@ public class MainConfig {
     public String chatFormatWhisper() { return listeners().getString("chat.whisper.format",
             "[*] <suffix><prefix> <player> > <message>"); }
     public boolean chatWhisperEnabled() { return listeners().getBoolean("chat.whisper.toggle", true); }
+    public String chatWhisperDisabled() { return listeners().getString("chat.whisper.disabled",
+            "<red> ⚠ <#FFFDD0>Чат шепотом отключен!"); }
     public double chatWhisperRadius() { return listeners().getDouble("chat.whisper.radius", 50); }
+    public String chatLengthError() { return listeners().getString("chat.lengthError",
+            "<red> ⚠ <#FFFDD0>Сообщение слишком короткое!"); }
+    public String chatDisabled() {return listeners().getString("chat.disabledGlobal",
+            "<red> ⚠ <#FFFDD0>Чат сейчас недоступен!");}
 
 
     public String titleReturningMain() { return listeners().getString("title.hasPlayedBefore.title", ""); }
@@ -262,6 +268,5 @@ public class MainConfig {
     public boolean linkUnderline() { return features().getBoolean("features.MessageParser.linkUnderline", true); }
     public String linkHoverText() { return features().getString("features.MessageParser.linkHoverText", "<#339DD7>➤ <#FFFDD0>Открыть ссылку: <white><url>"); }
 
-
-    public boolean playerKickEnabled() { return features().getBoolean("antiPlayerSpamKick.toggle", true); }
+    public boolean playerKickEnabled() { return features().getBoolean("noPlayerSpamKick.toggle", true); }
 }
