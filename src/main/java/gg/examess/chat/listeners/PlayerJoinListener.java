@@ -1,7 +1,7 @@
 package gg.examess.chat.listeners;
 
-import gg.examess.chat.managers.LuckPermsManager;
-import gg.examess.chat.managers.NickAPIOptional;
+import gg.examess.chat.managers.ext.apis.LuckPermsManager;
+import gg.examess.chat.managers.ext.apis.NickAPIOptional;
 import gg.examess.chat.managers.NicknameComponentFactory;
 import me.clip.placeholderapi.PlaceholderAPI;
 import net.kyori.adventure.text.Component;

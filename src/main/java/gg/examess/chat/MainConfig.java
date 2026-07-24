@@ -26,34 +26,64 @@ public class MainConfig {
         ConfigManager.getInstance().reloadAll();
     }
 
-    private FileConfiguration chat() { return ConfigManager.getInstance().get("chat.yml"); }
-
     private FileConfiguration discord() { return ConfigManager.getInstance().get("discord.yml"); }
     private FileConfiguration listeners() { return ConfigManager.getInstance().get("listeners.yml"); }
     private FileConfiguration commands() { return ConfigManager.getInstance().get("commands.yml"); }
     private FileConfiguration wfm() { return ConfigManager.getInstance().get("wfm.yml"); }
     private FileConfiguration announcements() { return ConfigManager.getInstance().get("announcements.yml"); }
 
-    public String consoleError() { return commands().getString("console.error", "<red> ⚠ <#FFFDD0>Эта команда доступна только игрокам!"); }
+    public String consoleError() { return commands().getString("debug.console.error",
+            "<red> ⚠ <#FFFDD0>Эта команда доступна только игрокам!"); }
+    public String reloadInfo() { return commands().getString("debug.reload.info",
+            "<gray>Этот сервер использует самописную версию чата созданную ex-amess"); }
+    public String reloadSuccess() { return commands().getString("debug.reload.success",
+            "<#339DD7> ℹ <#FFFDD0>Плагин успешно перезагружен"); }
 
-    public String joinMessageReturning() { return chat().getString("join.hasPlayedBefore",
+    public String joinMessageReturning() { return listeners().getString("join.format.hasPlayedBefore",
             "[+] <player>"); }
-    public String joinMessageFirstTime() { return chat().getString("join.firstTime",
+    public String joinMessageFirstTime() { return listeners().getString("join.format.firstTime",
             "[+] <player> присоединился(-ась впервые!"); }
-    public String quitMessage() { return chat().getString("quit.format",
+    public String quitMessage() { return listeners().getString("quit.format",
             "[-] <player>"); }
 
-    public String chatFormatGlobal() { return chat().getString("global.format",
+    public boolean autoSpawnEnabled() { return listeners().getBoolean("utils.spawn.autoSpawn", false); }
+
+    public String chatFormatGlobal() { return listeners().getString("chat.format.global",
             "[!] <suffix><prefix> <player> > <message>"); }
-    public boolean chatGlobalEnabled() { return chat().getBoolean("global.toggle", true); }
-    public String chatFormatLocal() { return chat().getString("local.format",
+    public boolean chatGlobalEnabled() { return listeners().getBoolean("chat.toggle.global", true); }
+    public String chatFormatLocal() { return listeners().getString("chat.format.local",
             "<suffix><prefix> <player> > <message>"); }
-    public boolean chatLocalEnabled() { return chat().getBoolean("local.toggle", true); }
-    public double chatLocalRadius() { return chat().getDouble("local.radius", 100); }
-    public String chatFormatWhisper() { return chat().getString("whisper.format",
+    public boolean chatLocalEnabled() { return listeners().getBoolean("chat.toggle.local", true); }
+    public double chatLocalRadius() { return listeners().getDouble("chat.local.radius", 100); }
+    public String chatFormatWhisper() { return listeners().getString("chat.format.whisper",
             "[*] <suffix><prefix> <player> > <message>"); }
-    public boolean chatWhisperEnabled() { return chat().getBoolean("whisper.toggle", true); }
-    public double chatWhisperRadius() { return chat().getDouble("whisper.radius", 50); }
+    public boolean chatWhisperEnabled() { return listeners().getBoolean("chat.toggle.whisper", true); }
+    public double chatWhisperRadius() { return listeners().getDouble("chat.whisper.radius", 50); }
+
+
+    public String titleReturningMain() { return listeners().getString("title.hasPlayedBefore.title", ""); }
+    public String titleReturningSubtitle() { return listeners().getString("title.hasPlayedBefore.subtitle", ""); }
+    public String titleFirstTimeMain() { return listeners().getString("title.firstTime.title", ""); }
+    public String titleFirstTimeSubtitle() { return listeners().getString("title.firstTime.subtitle", ""); }
+    public int titleFadeIn() { return listeners().getInt("title.fadeIn", 1); }
+    public int titleStay() { return listeners().getInt("title.stay", 5); }
+    public int titleFadeOut() { return listeners().getInt("title.fadeOut", 1); }
+
+    public boolean titleReturningEnabled() { return listeners().getBoolean("title.hasPlayedBefore.toggle", false); }
+    public boolean titleFirstTimeEnabled() { return listeners().getBoolean("title.firstTime.toggle", false); }
+    public boolean newsLineEnabled() { return listeners().getBoolean("newsline.toggle", false); }
+    public long newsLineDelayTicks() { return listeners().getLong("newsline.delayTicks", 40); }
+    public List<String> newsLineMessages() { return listeners().getStringList("newsline.newsLine"); }
+    public boolean tutorialEnabled() { return listeners().getBoolean("tutorial.toggle", false); }
+    public List<String> tutorialLines() { return listeners().getStringList("tutorial.format"); }
+
+    public boolean soundFirstTimeEnabled() { return listeners().getBoolean("sound.firstTime.toggle", false); }
+    public String soundFirstTime() { return listeners().getString("sound.firstTime.playSound", "entity.player.levelup"); }
+    public boolean soundReturningEnabled() { return listeners().getBoolean("sound.hasPlayedBefore.toggle", false); }
+    public String soundReturning() { return listeners().getString("sound.hasPlayedBefore.playSound", "entity.villager.yes"); }
+    public float soundVolume() { return (float) listeners().getDouble("sound.volume", 1.0); }
+    public float soundPitch() { return (float) listeners().getDouble("sound.pitch", 1.0); }
+
 
     public List<AnnouncementManager.AnnouncementEntry> announcementEntries() {
         List<AnnouncementManager.AnnouncementEntry> result = new ArrayList<>();
@@ -89,88 +119,63 @@ public class MainConfig {
     public String discordLocalChannel() { return discord().getString("local-channel", "local"); }
     public String discordWhisperChannel() { return discord().getString("whisper_channel", "whisper"); }
 
-    public String titleReturningMain() { return listeners().getString("title.hasPlayedBefore.title", ""); }
-    public String titleReturningSubtitle() { return listeners().getString("title.hasPlayedBefore.subtitle", ""); }
-    public String titleFirstTimeMain() { return listeners().getString("title.firstTime.title", ""); }
-    public String titleFirstTimeSubtitle() { return listeners().getString("title.firstTime.subtitle", ""); }
-    public int titleFadeIn() { return listeners().getInt("title.fadeIn", 1); }
-    public int titleStay() { return listeners().getInt("title.stay", 5); }
-    public int titleFadeOut() { return listeners().getInt("title.fadeOut", 1); }
 
-    public boolean titleReturningEnabled() { return listeners().getBoolean("title.hasPlayedBefore.toggle", false); }
-    public boolean titleFirstTimeEnabled() { return listeners().getBoolean("title.firstTime.toggle", false); }
-    public boolean newsLineEnabled() { return listeners().getBoolean("newsline.toggle", false); }
-    public long newsLineDelayTicks() { return listeners().getLong("newsline.delayTicks", 40); }
-    public List<String> newsLineMessages() { return listeners().getStringList("newsline.newsLine"); }
-    public boolean tutorialEnabled() { return listeners().getBoolean("tutorial.toggle", false); }
-    public List<String> tutorialLines() { return listeners().getStringList("tutorial.format"); }
-
-    public boolean soundFirstTimeEnabled() { return listeners().getBoolean("sound.firstTime.toggle", false); }
-    public String soundFirstTime() { return listeners().getString("sound.firstTime.playSound", "entity.player.levelup"); }
-    public boolean soundReturningEnabled() { return listeners().getBoolean("sound.hasPlayedBefore.toggle", false); }
-    public String soundReturning() { return listeners().getString("sound.hasPlayedBefore.playSound", "entity.villager.yes"); }
-    public float soundVolume() { return (float) listeners().getDouble("sound.volume", 1.0); }
-    public float soundPitch() { return (float) listeners().getDouble("sound.pitch", 1.0); }
-
-    public boolean autoSpawnEnabled() { return listeners().getBoolean("utils.spawn.autoSpawn", false); }
-
-
-    public String msgFormatTarget() { return commands().getString("msg.target",
+    public String msgFormatTarget() { return commands().getString("chat.msg.target",
             "<#8B0000><player> <gray>→ <#CD5C5C><target><gray>: <#5454fc><reset><message>"); }
-    public String msgFormatPlayer() { return commands().getString("msg.player",
+    public String msgFormatPlayer() { return commands().getString("chat.msg.player",
             "<#8B0000><player> <gray>→ <#CD5C5C><target><gray>: <#5454fc><reset><message>"); }
-    public String msgSoundSent() { return commands().getString("msg.sound.sent.play",
+    public String msgSoundSent() { return commands().getString("chat.msg.sound.sent.play",
             "entity.experience_orb.pickup"); }
-    public String msgSoundReceive() { return commands().getString("msg.sound.receive.play",
+    public String msgSoundReceive() { return commands().getString("chat.msg.sound.receive.play",
             "entity.experience_orb.pickup"); }
-    public float msgSoundVolume() { return (float) commands().getDouble("msg.sound.volume", 1.0); }
-    public float msgSoundPitch() { return (float) commands().getDouble("msg.sound.pitch", 1.0); }
-    public boolean msgSoundSentEnabled() { return commands().getBoolean("msg.sound.sent.toggle", false); }
-    public boolean msgSoundReceiveEnabled() { return commands().getBoolean("msg.sound.receive.toggle", true); }
-    public String msgInfo() { return commands().getString("msg.info",
+    public float msgSoundVolume() { return (float) commands().getDouble("chat.msg.sound.volume", 1.0); }
+    public float msgSoundPitch() { return (float) commands().getDouble("chat.msg.sound.pitch", 1.0); }
+    public boolean msgSoundSentEnabled() { return commands().getBoolean("chat.msg.sound.sent.toggle", false); }
+    public boolean msgSoundReceiveEnabled() { return commands().getBoolean("chat.msg.sound.receive.toggle", true); }
+    public String msgInfo() { return commands().getString("chat.msg.info",
             "<#8B0000><player> <gray>→ <#CD5C5C><target><gray>: <#5454fc><reset><message>"); }
-    public String msgTargetOffline() { return commands().getString("msg.targetOffline",
+    public String msgTargetOffline() { return commands().getString("chat.msg.targetOffline",
             "<#8B0000><player> <gray>→ <#CD5C5C><target><gray>: <#5454fc><reset><message>"); }
-    public String msgTargetIsYou() { return commands().getString("msg.targetIsYou", ""); }
-    public String replyInfo() { return commands().getString("reply.info",
+    public String msgTargetIsYou() { return commands().getString("chat.msg.targetIsYou", ""); }
+    public String replyInfo() { return commands().getString("chat.reply.info",
             "Использование: /reply <сообщение>"); }
-    public String replyNoTarget() { return commands().getString("reply.noTarget",
+    public String replyNoTarget() { return commands().getString("chat.reply.noTarget",
             "Вам некому отвечать"); }
-    public String ignoreSelf() { return commands().getString("ignore.self",
+    public String ignoreSelf() { return commands().getString("chat.ignore.self",
             "Вы не можете игнорировать самих себя"); }
-    public String ignoreNotFound() { return commands().getString("ignore.notFound",
+    public String ignoreNotFound() { return commands().getString("chat.ignore.notFound",
             "Игрок <player> не найден"); }
-    public String ignoreAdded() { return commands().getString("ignore.added",
+    public String ignoreAdded() { return commands().getString("chat.ignore.added",
             "Игрок <player> добавлен в список игнорируемых"); }
-    public String ignoreRemoved() { return commands().getString("ignore.removed",
+    public String ignoreRemoved() { return commands().getString("chat.ignore.removed",
             "Игрок <player> удален из списка игнорируемых"); }
-    public String ignoreListEmpty() { return commands().getString("ignore.listEmpty",
+    public String ignoreListEmpty() { return commands().getString("chat.ignore.listEmpty",
             "Список игнорируемых пуст"); }
-    public String ignoreListHeader() { return commands().getString("ignore.listHeader",
+    public String ignoreListHeader() { return commands().getString("chat.ignore.listHeader",
             "Игнорируемые игроки:"); }
-    public String ignoreListEntry() { return commands().getString("ignore.listEntry",
+    public String ignoreListEntry() { return commands().getString("chat.ignore.listEntry",
             "<player>"); }
-    public String ignoreBlockedSender() { return commands().getString("ignore.blockedSender",
+    public String ignoreBlockedSender() { return commands().getString("chat.ignore.blockedSender",
             "Игрок <player> не принимает от вас сообщения"); }
-    public String ignoreBlockedTarget() { return commands().getString("ignore.blockedTarget",
+    public String ignoreBlockedTarget() { return commands().getString("chat.ignore.blockedTarget",
             "Вы игнорируете игрока <player>"); }
     public String ignoredMessageHint() {
-        return commands().getString("ignore.ignoredMessageHint",
+        return commands().getString("chat.ignore.ignoredMessageHint",
                 "<dark_gray>[<gray>Сообщение от игнорируемого игрока <gold><player><gray>] <dark_gray>(наведите для просмотра)");
     }
 
 
-    public String doInfo() { return commands().getString("do.info",
+    public String doInfo() { return commands().getString("rp.do.info",
             "Использование: /do [команда]"); }
-    public String doFormat() { return commands().getString("do.format",
+    public String doFormat() { return commands().getString("rp.do.format",
             "<player> > <action>:"); }
-    public int doRadius() { return commands().getInt("do.radius", 50); }
-    public String tryInfo() { return commands().getString("try.info",
+    public int doRadius() { return commands().getInt("rp.do.radius", 50); }
+    public String tryInfo() { return commands().getString("rp.try.info",
             "Использование: /try [команда]"); }
-    public String tryFormat() { return commands().getString("try.format",
+    public String tryFormat() { return commands().getString("rp.try.format",
             "<player> > <action>:"); }
     public List<String> tryResults() {
-        List<String> raw = commands().getStringList("try.results");
+        List<String> raw = commands().getStringList("rp.try.results");
         boolean isPercentFormat = raw.stream().anyMatch(s -> s.contains(":"));
         if (!isPercentFormat) return raw;
 
@@ -195,20 +200,34 @@ public class MainConfig {
         }
         return expanded;
     }
-    public int tryRadius() { return commands().getInt("try.radius", 32); }
+    public int tryRadius() { return commands().getInt("rp.try.radius", 32); }
 
-     public String diceInfo() { return commands().getString("dice.info",
+     public String diceInfo() { return commands().getString("rp.dice.info",
             "Использование: /dice [кол-во]"); }
-    public String diceInfoMax() { return commands().getString("dice.info_max",
+    public String diceInfoMax() { return commands().getString("rp.dice.info_max",
             "Максимальное количество бросков: [max]"); }
-    public int diceMaxRolls() { return commands().getInt("dice.maxRolls", 10); }
-    public List<String> diceResults() { return commands().getStringList("dice.results"); }
-    public String diceFormat() { return commands().getString("dice.format",
+    public int diceMaxRolls() { return commands().getInt("rp.dice.maxRolls", 10); }
+    public List<String> diceResults() { return commands().getStringList("rp.dice.results"); }
+    public String diceFormat() { return commands().getString("rp.dice.format",
             "Результат броска игрока <player>: <result>"); }
-    public int diceRadius() { return commands().getInt("dice.radius", 32); }
+    public int diceRadius() { return commands().getInt("rp.dice.radius", 32); }
 
-    public String reloadInfo() { return commands().getString("reload.info", "<gray>Этот сервер использует самописную версию чата созданную ex-amess"); }
-    public String reloadSuccess() { return commands().getString("reload.success", "<#339DD7> ℹ <#FFFDD0>Плагин успешно перезагружен"); }
+
+    public String setSpawnSuccess() { return commands().getString("utils.setspawn.success",
+            "Точка спавна была успешно установлена на ваше текущее местоположение"); }
+
+    public String spawnLocationNotSet() { return commands().getString("utils.spawn.spawnNotSet",
+            "Точка спавна не установлена"); }
+    public String spawnSuccess() { return commands().getString("utils.spawn.tpSuccess",
+            "Вы были телепортированы к точке спавна"); }
+    public String getSpawnLocationRaw() { return commands().getString("utils.spawn.location", null); }
+    public String spawnLocationReadError() { return commands().getString("utils.spawn.locationReadError",
+            "Ошибка чтения точки спавна"); }
+    public void setSpawnLocationRaw(String worldName, double x, double y, double z, float yaw, float pitch) {
+        String value = worldName + ":" + x + "," + y + "," + z + "," + yaw + "," + pitch;
+        commands().set("utils.spawn.location", value);
+        ConfigManager.getInstance().save("commands.yml");
+    }
 
 
     public boolean advancementMessagesEnabled() { return wfm().getBoolean("AdvancementListenerMessage.toggle", false); }
@@ -223,7 +242,6 @@ public class MainConfig {
     public String killerDeathFormat() { return wfm().getString("DeathListenerMessage.killerFormat", "<suffix><prefix><#B0CAE8><player>"); }
     public String victimNickColor() {return wfm().getString("DeathListenerMessage.victimNickColor", "<#B0CAE8>");}
     public String killerNickColor() {return wfm().getString("DeathListenerMessage.killerNickColor", "<#B0CAE8>");}
-
 
     public List<String> nicknameHoverLines() {
         List<String> lines = wfm().getStringList("NicknameComponent.hoverLines");
@@ -246,21 +264,4 @@ public class MainConfig {
 
 
     public boolean playerKickEnabled() { return wfm().getBoolean("PlayerKick.toggle", true); }
-
-
-    public String setSpawnSuccess() { return commands().getString("utils.setspawn.success",
-            "Точка спавна была успешно установлена на ваше текущее местоположение"); }
-
-    public String spawnLocationNotSet() { return commands().getString("utils.spawn.spawnNotSet",
-            "Точка спавна не установлена"); }
-    public String spawnSuccess() { return commands().getString("utils.spawn.tpSuccess",
-            "Вы были телепортированы к точке спавна"); }
-    public String getSpawnLocationRaw() { return commands().getString("utils.spawn.location", null); }
-    public String spawnLocationReadError() { return commands().getString("utils.spawn.locationReadError",
-            "Ошибка чтения точки спавна"); }
-    public void setSpawnLocationRaw(String worldName, double x, double y, double z, float yaw, float pitch) {
-        String value = worldName + ":" + x + "," + y + "," + z + "," + yaw + "," + pitch;
-        commands().set("utils.spawn.location", value);
-        ConfigManager.getInstance().save("commands.yml");
-    }
 }

@@ -1,72 +1,69 @@
-console:
-  error: '<red> ⚠ <#FFFDD0>Эта команда доступна только игрокам!'
+chat:
+  msg:
+    target: '<#8B0000><player> <gray>→ <#CD5C5C><target><gray>: <#5454fc><reset><message>'
+    player: '<#8B0000><player> <gray>→ <#CD5C5C><target><gray>: <#5454fc><reset><message>'
 
-msg:
-  toggle: true
-  target: '<#8B0000><player> <gray>→ <#CD5C5C><target><gray>: <#5454fc><reset><message>'
-  player: '<#8B0000><player> <gray>→ <#CD5C5C><target><gray>: <#5454fc><reset><message>'
+    sound:
+      sent:
+        toggle: false
+        play: entity.experience_orb.pickup
+      receive:
+        toggle: true
+        play: entity.experience_orb.pickup
+      volume: 1.0
+      pitch: 1.0
 
-  sound:
-    sent:
-      toggle: false
-      play: entity.experience_orb.pickup
-    receive:
-      toggle: true
-      play: entity.experience_orb.pickup
-    volume: 1.0
-    pitch: 1.0
+    info: '<#339DD7> ℹ <#FFFDD0>Использование: /msg <игрок> <сообщение>'
+    targetOffline: '<red> ⚠ <#FFFDD0>Игрок (<player>), которому вы хотели написать,
+      не найден или не в сети.'
+    targetIsYou: '<red> ⚠ <#FFFDD0>Игрок (<player>), которому вы хотели написать это Вы.'
 
-  info: '<#339DD7> ℹ <#FFFDD0>Использование: /msg <игрок> <сообщение>'
-  targetOffline: '<red> ⚠ <#FFFDD0>Игрок (<player>), которому вы хотели написать,
-    не найден или не в сети.'
-  targetIsYou: '<red> ⚠ <#FFFDD0>Игрок (<player>), которому вы хотели написать это вы.'
+  reply:
+    info: '<#339DD7> ℹ <#FFFDD0>Использование: /reply <сообщение>'
+    noTarget: '<red> ⚠ <#FFFDD0>Вам некому отвечать. Сначала получите сообщение или
+      напишите кому-нибудь.'
 
-ignore:
-  toggle: true
-  self: '<red> ⚠ <#FFFDD0>Вы не можете добавить себя в игнор-лист!'
-  notFound: '<red> ⚠ <#FFFDD0>Игрок <gold><player> <#FFFDD0>не найден или не в сети.'
-  added: '<#339DD7> ℹ <#FFFDD0>Игрок <gold><player> <#FFFDD0>добавлен в игнор-лист.'
-  removed: '<#339DD7> ℹ <#FFFDD0>Игрок <gold><player> <#FFFDD0>удалён из игнор-листа.'
-  listEmpty: '<#339DD7> ℹ <#FFFDD0>Ваш список игнорирования пуст.'
-  listHeader: '<#339DD7> ℹ <#FFFDD0>Вы игнорируете:'
-  listEntry: '<gray> • <gold><player>'
-  blockedSender: '<red> ⚠ <#FFFDD0>Игрок <gold><player> <#FFFDD0>не принимает от вас сообщения.'
-  blockedTarget: '<red> ⚠ <#FFFDD0>Вы игнорируете <gold><player><#FFFDD0>. Снимите игнор командой /ignore <player>.'
-  ignoredMessageHint: "<dark_gray>[<gray>Сообщение от игнорируемого игрока <gold><player><gray>] <dark_gray>(наведите для просмотра)"
+  ignore:
+    self: '<red> ⚠ <#FFFDD0>Вы не можете добавить себя в игнор-лист!'
+    notFound: '<red> ⚠ <#FFFDD0>Игрок <gold><player> <#FFFDD0>не найден или не в сети.'
+    added: '<#339DD7> ℹ <#FFFDD0>Игрок <gold><player> <#FFFDD0>добавлен в игнор-лист.'
+    removed: '<#339DD7> ℹ <#FFFDD0>Игрок <gold><player> <#FFFDD0>удалён из игнор-листа.'
+    listEmpty: '<#339DD7> ℹ <#FFFDD0>Ваш список игнорирования пуст.'
+    listHeader: '<#339DD7> ℹ <#FFFDD0>Вы игнорируете:'
+    listEntry: '<gray> • <gold><player>'
+    blockedSender: '<red> ⚠ <#FFFDD0>Игрок <gold><player> <#FFFDD0>не принимает от вас сообщения.'
+    blockedTarget: '<red> ⚠ <#FFFDD0>Вы игнорируете <gold><player><#FFFDD0>. Снимите игнор командой /ignore <player>.'
+    ignoredMessageHint: "<dark_gray>[<gray>Сообщение от игнорируемого игрока <gold><player><gray>] <dark_gray>(наведите для просмотра)"
 
-reply:
-  info: '<#339DD7> ℹ <#FFFDD0>Использование: /reply <сообщение>'
-  noTarget: '<red> ⚠ <#FFFDD0>Вам некому отвечать. Сначала получите сообщение или
-    напишите кому-нибудь.'
+rp:
+  do:
+    info: '<#339DD7> ℹ <#FFFDD0>Использование: /do <сообщение>'
+    format: '<gold><player> <gray>→ <aqua><action>'
+    radius: 50
 
-do:
-  info: '<#339DD7> ℹ <#FFFDD0>Использование: /do <сообщение>'
-  format: '<gold><player> <gray>→ <aqua><action>'
-  radius: 50
+  try:
+    info: '<#339DD7> ℹ <#FFFDD0>Использование: /try <команда>'
+    format: '<gold><player> <gray>→ <aqua><action>: <yellow><r>'
+    results:
+      - '<#fb5454>Неудача:76%'
+      - '<#54fb54>Удача:20%'
+      - '<#fba700>Великолепно:4%'
+    radius: 32
 
-try:
-  info: '<#339DD7> ℹ <#FFFDD0>Использование: /try <команда>'
-  format: '<gold><player> <gray>→ <aqua><action>: <yellow><r>'
-  results:
-    - '<#fb5454>Неудача:76%'
-    - '<#54fb54>Удача:20%'
-    - '<#fba700>Великолепно:4%'
-  radius: 32
-
-dice:
-  info: '<#339DD7> ℹ <#FFFDD0>Использование: /dice [кол-во]'
-  info_max: '<#339DD7> ℹ <#FFFDD0>Максимальное количество кубиков за один бросок:
-      <gold><max>'
-  maxRolls: 10
-  results:
-    - ⚀
-    - ⚁
-    - ⚂
-    - ⚃
-    - ⚄
-    - ⚅
-  format: '<#545454><player> <#54fbfb>бросил кубики: <result>'
-  radius: 32
+  dice:
+    info: '<#339DD7> ℹ <#FFFDD0>Использование: /dice [кол-во]'
+    info_max: '<#339DD7> ℹ <#FFFDD0>Максимальное количество кубиков за один бросок:
+        <gold><max>'
+    maxRolls: 10
+    results:
+      - ⚀
+      - ⚁
+      - ⚂
+      - ⚃
+      - ⚄
+      - ⚅
+    format: '<#545454><player> <#54fbfb>бросил кубики: <result>'
+    radius: 32
 
 
 utils:
@@ -86,6 +83,9 @@ utils:
     SpawnLocationReadError: '<red> ⚠ <#FFFDD0>Ошибка при чтении точки спавна из конфига.'
     location: world:-195.5,96.0,-445.5,0.0,0.0
 
-reload:
-  info: '<gray>Этот сервер использует самописную версию чата созданную ex-amess'
-  success: '<#339DD7> ℹ <#FFFDD0>Плагин успешно перезагружен'
+debug:
+  console:
+    error: '<red> ⚠ <#FFFDD0>Эта команда доступна только игрокам!'
+  reload:
+    info: '<gray>Этот сервер использует самописную версию чата созданную ex-amess'
+    success: '<#339DD7> ℹ <#FFFDD0>Плагин успешно перезагружен'

@@ -1,6 +1,9 @@
 package gg.examess.chat.listeners;
 
 import gg.examess.chat.managers.*;
+import gg.examess.chat.managers.ext.apis.DiscordManager;
+import gg.examess.chat.managers.ext.apis.LuckPermsManager;
+import gg.examess.chat.managers.ext.apis.NickAPIOptional;
 import io.papermc.paper.event.player.AsyncChatEvent;
 import net.kyori.adventure.text.Component;
 import net.kyori.adventure.text.event.HoverEvent;

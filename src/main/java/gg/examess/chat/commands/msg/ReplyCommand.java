@@ -5,7 +5,7 @@ import com.mojang.brigadier.arguments.StringArgumentType;
 import com.mojang.brigadier.tree.LiteralCommandNode;
 import gg.examess.chat.MainPaper;
 import gg.examess.chat.managers.MessageParser;
-import gg.examess.chat.managers.NickAPIOptional;
+import gg.examess.chat.managers.ext.apis.NickAPIOptional;
 import gg.examess.chat.managers.NicknameComponentFactory;
 import io.papermc.paper.command.brigadier.CommandSourceStack;
 import io.papermc.paper.command.brigadier.Commands;
@@ -16,7 +16,7 @@ import org.bukkit.Bukkit;
 import org.bukkit.command.CommandSender;
 import org.bukkit.entity.Player;
 import gg.examess.chat.MainConfig;
-import gg.examess.chat.managers.VanishManager;
+import gg.examess.chat.managers.ext.apis.VanishManager;
 
 import java.util.UUID;
 

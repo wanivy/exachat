@@ -1,43 +1,60 @@
-title:
-  hasPlayedBefore:
-    toggle: false
-    title: <#FFFFFF>С возвращением на <#FF9B00>Сервер
-    subtitle: <gray>Приятной игры!
-  firstTime:
-    toggle: false
-    title: <#FFFFFF>Добро пожаловать на <#FF9B00>Сервер
-    subtitle: <gray>Приятной игры!
-  fadeIn: 1
-  stay: 5
-  fadeOut: 1
-
-newsline:
-  delayTicks: 40
-  newsLine:
-    - <#B0CAE8>➤ Представляете, у нас теперь есть новый сайт!
-    - Посетите <gold>https://wanivy.com/<#B0CAE8> для получения дополнительной информации.
-
-  newsLine_toggle: false
-
-tutorial:
-  toggle: false
+chat:
   format:
-    - <#B0CAE8>➤ Приветствуем тебя на нашем сервере, <gold><player><#B0CAE8>!
-
-sound:
-  hasPlayedBefore:
-    toggle: false
-    playSound: entity.villager.yes
-  firstTime:
-    toggle: false
-    playSound: entity.player.levelup
-
-  volume: 1.0
-  pitch: 1.0
-
-autoSpawn:
-  toggle: false
+    global:
+      toggle: true
+      format: '<suffix><prefix> <#FBA700><player> → <reset><message>'
+    local:
+      toggle: true
+      radius: 100
+      format: '<suffix><prefix> <#54FC54><player> → <gray><message>'
+    whisper:
+      toggle: true
+      radius: 50
+      format: '<#B0CAE8><player> <#12FC11><message>'
 
 join:
-  hasPlayedBefore: '[<#55FF55>+<reset>] <#B0CAE8><player>'
-  firstTime: '[<#FFFF55>!<reset>] <#B0CAE8><player> присоединился(-ась) впервые!'
+  format:
+    hasPlayedBefore: '[<#55FF55>+<reset>] <#B0CAE8><player>'
+    firstTime: '[<#FFFF55>!<reset>] <#B0CAE8><player> присоединился(-ась) впервые!'
+  title:
+    hasPlayedBefore:
+      toggle: false
+      title: <#FFFFFF>С возвращением на <#FF9B00>Сервер
+      subtitle: <gray>Приятной игры!
+    firstTime:
+      toggle: false
+      title: <#FFFFFF>Добро пожаловать на <#FF9B00>Сервер
+      subtitle: <gray>Приятной игры!
+    fadeIn: 1
+    stay: 5
+    fadeOut: 1
+
+  newsline:
+    delayTicks: 40
+    newsLine:
+      - <#B0CAE8>➤ Представляете, у нас теперь есть новый сайт!
+      - Посетите <gold>https://wanivy.com/<#B0CAE8> для получения дополнительной информации.
+
+    newsLine_toggle: false
+
+  tutorial:
+    toggle: false
+    format:
+      - <#B0CAE8>➤ Приветствуем тебя на нашем сервере, <gold><player><#B0CAE8>!
+
+  sound:
+    hasPlayedBefore:
+      toggle: false
+      playSound: entity.villager.yes
+    firstTime:
+      toggle: false
+      playSound: entity.player.levelup
+
+    volume: 1.0
+    pitch: 1.0
+
+  autoSpawn:
+    toggle: false
+
+quit:
+  format: '[<#FF5555>-<reset>] <#B0CAE8><player>'

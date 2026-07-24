@@ -1,4 +1,4 @@
-package gg.examess.chat.managers;
+package gg.examess.chat.managers.ext.apis;
 
 import github.scarsz.discordsrv.DiscordSRV;
 import org.bukkit.entity.Player;

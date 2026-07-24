@@ -1,4 +1,4 @@
-package gg.examess.chat.managers;
+package gg.examess.chat.managers.ext.apis;
 
 import com.maximde.betterchatbubbles.api.events.BubbleCreateEvent;
 import org.bukkit.event.EventHandler;

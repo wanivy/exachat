@@ -1,4 +1,4 @@
-package gg.examess.chat.managers;
+package gg.examess.chat.managers.ext.apis;
 
 import org.bukkit.entity.Player;
 import net.luckperms.api.LuckPerms;
