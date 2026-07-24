@@ -7,7 +7,7 @@ import com.mojang.brigadier.tree.LiteralCommandNode;
 import gg.examess.chat.MainPaper;
 import gg.examess.chat.managers.*;
 import gg.examess.chat.managers.ext.apis.NickAPIOptional;
-import gg.examess.chat.managers.ext.apis.VanishManager;
+import gg.examess.chat.managers.VanishManager;
 import io.papermc.paper.command.brigadier.CommandSourceStack;
 import io.papermc.paper.command.brigadier.Commands;
 import net.kyori.adventure.text.Component;

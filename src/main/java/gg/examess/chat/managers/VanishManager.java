@@ -1,4 +1,4 @@
-package gg.examess.chat.managers.ext.apis;
+package gg.examess.chat.managers;
 
 import org.bukkit.entity.Player;
 import org.bukkit.metadata.MetadataValue;

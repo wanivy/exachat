@@ -20,7 +20,6 @@ public class ConfigManager {
     private final Map<String, File> files = new HashMap<>();
 
     private static final String[] CONFIG_FILES = {
-            "chat.yml",
             "discord.yml",
             "listeners.yml",
             "messages.yml",

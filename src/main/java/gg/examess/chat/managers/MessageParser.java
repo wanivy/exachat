@@ -59,8 +59,10 @@ public class MessageParser {
     private static Component buildLink(String url) {
         String href = url.toLowerCase().startsWith("http") ? url : "https://" + url;
         String display = DISPLAY_STRIP_PATTERN.matcher(url).replaceFirst("");
-        if (display.endsWith("/")) {
-            display = display.substring(0, display.length() - 1);
+
+        int slashIndex = display.indexOf('/');
+        if (slashIndex != -1) {
+            display = display.substring(0, slashIndex);
         }
 
         MainConfig cfg = MainConfig.getInstance();

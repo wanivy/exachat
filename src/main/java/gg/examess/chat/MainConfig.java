@@ -58,31 +58,44 @@ public class MainConfig {
     public String chatFormatWhisper() { return listeners().getString("chat.whisper.format",
             "[*] <suffix><prefix> <player> > <message>"); }
     public boolean chatWhisperEnabled() { return listeners().getBoolean("chat.whisper.toggle", true); }
+    public String chatWhisperDisabled() { return listeners().getString("chat.whisper.disabled",
+            "<red> ⚠ <#FFFDD0>Чат шепотом отключен!"); }
     public double chatWhisperRadius() { return listeners().getDouble("chat.whisper.radius", 50); }
+    public String chatLengthError() { return listeners().getString("chat.lengthError",
+            "<red> ⚠ <#FFFDD0>Сообщение слишком короткое!"); }
+    public String chatDisabled() {return listeners().getString("chat.disabledGlobal",
+            "<red> ⚠ <#FFFDD0>Чат сейчас недоступен!");}
 
 
-    public String titleReturningMain() { return listeners().getString("title.hasPlayedBefore.title", ""); }
-    public String titleReturningSubtitle() { return listeners().getString("title.hasPlayedBefore.subtitle", ""); }
-    public String titleFirstTimeMain() { return listeners().getString("title.firstTime.title", ""); }
-    public String titleFirstTimeSubtitle() { return listeners().getString("title.firstTime.subtitle", ""); }
-    public int titleFadeIn() { return listeners().getInt("title.fadeIn", 1); }
-    public int titleStay() { return listeners().getInt("title.stay", 5); }
-    public int titleFadeOut() { return listeners().getInt("title.fadeOut", 1); }
+    public boolean titleReturningEnabled() { return listeners().getBoolean("join.title.hasPlayedBefore.toggle", false); }
+    public boolean titleFirstTimeEnabled() { return listeners().getBoolean("join.title.firstTime.toggle", false); }
+    public boolean newsLineEnabled() { return listeners().getBoolean("join.newsline.toggle", false); }
 
-    public boolean titleReturningEnabled() { return listeners().getBoolean("title.hasPlayedBefore.toggle", false); }
-    public boolean titleFirstTimeEnabled() { return listeners().getBoolean("title.firstTime.toggle", false); }
-    public boolean newsLineEnabled() { return listeners().getBoolean("newsline.toggle", false); }
-    public long newsLineDelayTicks() { return listeners().getLong("newsline.delayTicks", 40); }
-    public List<String> newsLineMessages() { return listeners().getStringList("newsline.newsLine"); }
-    public boolean tutorialEnabled() { return listeners().getBoolean("tutorial.toggle", false); }
-    public List<String> tutorialLines() { return listeners().getStringList("tutorial.format"); }
+    public String titleReturningMain() { return listeners().getString("join.title.hasPlayedBefore.title",
+            "<#FFFFFF>С возвращением, <#FF9B00><player>"); }
+    public String titleReturningSubtitle() { return listeners().getString("join.title.hasPlayedBefore.subtitle",
+            "<gray>Приятной игры!"); }
+    public String titleFirstTimeMain() { return listeners().getString("join.title.firstTime.title",
+            "<#FFFFFF>Добро пожаловать, <#FF9B00><player>"); }
+    public String titleFirstTimeSubtitle() { return listeners().getString("join.title.firstTime.subtitle",
+            "<gray>Приятной игры!"); }
 
-    public boolean soundFirstTimeEnabled() { return listeners().getBoolean("sound.firstTime.toggle", false); }
-    public String soundFirstTime() { return listeners().getString("sound.firstTime.playSound", "entity.player.levelup"); }
-    public boolean soundReturningEnabled() { return listeners().getBoolean("sound.hasPlayedBefore.toggle", false); }
-    public String soundReturning() { return listeners().getString("sound.hasPlayedBefore.playSound", "entity.villager.yes"); }
-    public float soundVolume() { return (float) listeners().getDouble("sound.volume", 1.0); }
-    public float soundPitch() { return (float) listeners().getDouble("sound.pitch", 1.0); }
+    public int titleFadeIn() { return listeners().getInt("join.title.fadeIn", 1); }
+    public int titleStay() { return listeners().getInt("join.title.stay", 5); }
+    public int titleFadeOut() { return listeners().getInt("join.title.fadeOut", 1); }
+
+    public long newsLineDelayTicks() { return listeners().getLong("join.newsline.delayTicks", 40); }
+    public List<String> newsLineMessages() { return listeners().getStringList("join.newsline.newsLine"); }
+
+    public boolean tutorialEnabled() { return listeners().getBoolean("join.tutorial.toggle", false); }
+    public List<String> tutorialLines() { return listeners().getStringList("join.tutorial.format"); }
+
+    public boolean soundFirstTimeEnabled() { return listeners().getBoolean("join.sound.firstTime.toggle", false); }
+    public String soundFirstTime() { return listeners().getString("join.sound.firstTime.playSound", "entity.player.levelup"); }
+    public boolean soundReturningEnabled() { return listeners().getBoolean("join.sound.hasPlayedBefore.toggle", false); }
+    public String soundReturning() { return listeners().getString("join.sound.hasPlayedBefore.playSound", "entity.villager.yes"); }
+    public float soundVolume() { return (float) listeners().getDouble("join.sound.volume", 1.0); }
+    public float soundPitch() { return (float) listeners().getDouble("join.sound.pitch", 1.0); }
 
 
     public List<AnnouncementManager.AnnouncementEntry> announcementEntries() {
@@ -117,7 +130,7 @@ public class MainConfig {
     public boolean discordEnabled() { return discord().getBoolean("enabled", false); }
     public String discordGlobalChannel() { return discord().getString("global-channel", "global"); }
     public String discordLocalChannel() { return discord().getString("local-channel", "local"); }
-    public String discordWhisperChannel() { return discord().getString("whisper_channel", "whisper"); }
+    public String discordWhisperChannel() { return discord().getString("whisper-channel", "whisper"); }
 
 
     public String msgFormatTarget() { return messages().getString("chat.msg.target",
@@ -262,6 +275,5 @@ public class MainConfig {
     public boolean linkUnderline() { return features().getBoolean("features.MessageParser.linkUnderline", true); }
     public String linkHoverText() { return features().getString("features.MessageParser.linkHoverText", "<#339DD7>➤ <#FFFDD0>Открыть ссылку: <white><url>"); }
 
-
-    public boolean playerKickEnabled() { return features().getBoolean("antiPlayerSpamKick.toggle", true); }
+    public boolean playerKickEnabled() { return features().getBoolean("noPlayerSpamKick.toggle", true); }
 }

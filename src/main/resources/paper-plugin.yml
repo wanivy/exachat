@@ -1,7 +1,7 @@
 name: exa-chat
 version: "${version}"
 main: gg.examess.chat.MainPaper
-description: "Супер крутой чат который почти ничего не умеет"
+description: "Просто супер крутой чат"
 api-version: "1.21"
 authors: [ex-amess]
 folia-supported: true
@@ -27,7 +27,7 @@ dependencies:
 
 permissions:
   examess.chat.reload:
-    description: "/exachat reload"
+    description: "Перезагрузка конфигурации плагина"
     default: op
   examess.chat.global.bypass:
     description: "Сообщения в глобале видят все, даже с выключенным глобалом"
@@ -42,20 +42,20 @@ permissions:
     description: "Обход кика за спам в чате"
     default: op
   examess.chat.utils.setspawn:
-    description: "/setspawn"
+    description: "Установка точки спавна"
     default: op
   examess.chat.utils.spawn:
-    description: "/spawn"
+    description: "Телепортация на точку спавна"
     default: op
   examess.chat.utils.spawn.other:
-    description: "/spawn <player>"
+    description: "Телепортация других игроков на точку спавна"
     default: op
   examess.chat.utils.plugins:
-    description: "/plugins"
+    description: "Фейковый список плагинов /pl"
     default: op
   examess.chat.utils.plugins.bypass:
-    description: "/plugins"
+    description: "Настоящий список плагинов /pl"
     default: op
   examess.chat.utils.minimessage:
-    description: "Использование всего арсенала MiniMessage в чате"
+    description: "Использование всего MiniMessage в чате"
     default: op

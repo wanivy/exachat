@@ -63,13 +63,13 @@ public class PlayerChatEvent implements Listener {
                 : message.trim();
 
         if (cleanMessage.isEmpty()) {
-            player.sendMessage(MM.deserialize("<red>⚠ <#FFFDD0>Ошибка: Сообщение слишком короткое!"));
+            player.sendMessage(MM.deserialize(MainConfig.getInstance().chatLengthError()));
             return;
         }
 
         if (message.startsWith("~")) {
             if (!MainConfig.getInstance().chatWhisperEnabled()) {
-                player.sendMessage(MM.deserialize("<red>⚠ <#FFFDD0>Чат шепотом отключен!"));
+                player.sendMessage(MM.deserialize(MainConfig.getInstance().chatWhisperDisabled()));
                 return;
             }
             sendWhisperMessage(player, prefix, suffix, cleanMessage);
@@ -81,7 +81,7 @@ public class PlayerChatEvent implements Listener {
 
         if (!localEnabled) {
             if (!globalEnabled) {
-                player.sendMessage(MM.deserialize("<red>⚠ <#FFFDD0>Чат сейчас недоступен!"));
+                player.sendMessage(MM.deserialize(MainConfig.getInstance().chatDisabled()));
                 return;
             }
             sendGlobalMessage(player, prefix, suffix, cleanMessage);
