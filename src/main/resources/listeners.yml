@@ -35,7 +35,7 @@ join:
   newsline:
     toggle: false
     delayTicks: 40
-    newsLine:
+    format:
       - <#B0CAE8>➤ Представляете, это строка для новостей!
       - И это тоже.
 

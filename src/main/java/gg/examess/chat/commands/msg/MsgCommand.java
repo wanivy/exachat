@@ -7,7 +7,7 @@ import com.mojang.brigadier.tree.LiteralCommandNode;
 import gg.examess.chat.MainPaper;
 import gg.examess.chat.managers.*;
 import gg.examess.chat.managers.ext.apis.NickAPIOptional;
-import gg.examess.chat.managers.VanishManager;
+import gg.examess.chat.managers.VanishStaffManager;
 import io.papermc.paper.command.brigadier.CommandSourceStack;
 import io.papermc.paper.command.brigadier.Commands;
 import net.kyori.adventure.text.Component;
@@ -40,7 +40,7 @@ public class MsgCommand {
         String remaining = builder.getRemainingLowerCase();
         for (Player p : Bukkit.getOnlinePlayers()) {
             if (!p.getName().toLowerCase().startsWith(remaining)) continue;
-            if (VanishManager.getInstance().isVanished(p)) {
+            if (VanishStaffManager.getInstance().isVanished(p)) {
                 boolean canSee = sender.hasPermission("examess.chat.vanish.see");
                 boolean activeDialog = sender instanceof Player sp
                         && p.getUniqueId().equals(lastTarget.get(sp.getUniqueId()));
@@ -91,7 +91,7 @@ public class MsgCommand {
             return Command.SINGLE_SUCCESS;
         }
 
-        boolean vanished = VanishManager.getInstance().isVanished(target);
+        boolean vanished = VanishStaffManager.getInstance().isVanished(target);
         if (vanished) {
             boolean canSeeVanished = player.hasPermission("examess.chat.vanish.see");
             boolean hasActiveDialog = target.getUniqueId().equals(lastTarget.get(player.getUniqueId()));

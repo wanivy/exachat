@@ -45,7 +45,7 @@ public final class MainPaper extends JavaPlugin {
 
         LuckPermsManager.getInstance();
         DiscordManager.init(this);
-        VanishManager.getInstance();
+        VanishStaffManager.getInstance();
         AnnouncementManager.getInstance().start(this);
 
         this.nickAPIOptional = new NickAPIOptional();

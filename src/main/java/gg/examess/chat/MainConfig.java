@@ -69,7 +69,6 @@ public class MainConfig {
 
     public boolean titleReturningEnabled() { return listeners().getBoolean("join.title.hasPlayedBefore.toggle", false); }
     public boolean titleFirstTimeEnabled() { return listeners().getBoolean("join.title.firstTime.toggle", false); }
-    public boolean newsLineEnabled() { return listeners().getBoolean("join.newsline.toggle", false); }
 
     public String titleReturningMain() { return listeners().getString("join.title.hasPlayedBefore.title",
             "<#FFFFFF>С возвращением, <#FF9B00><player>"); }
@@ -84,8 +83,9 @@ public class MainConfig {
     public int titleStay() { return listeners().getInt("join.title.stay", 5); }
     public int titleFadeOut() { return listeners().getInt("join.title.fadeOut", 1); }
 
+    public boolean newsLineEnabled() { return listeners().getBoolean("join.newsline.toggle", false); }
     public long newsLineDelayTicks() { return listeners().getLong("join.newsline.delayTicks", 40); }
-    public List<String> newsLineMessages() { return listeners().getStringList("join.newsline.newsLine"); }
+    public List<String> newsLineMessages() { return listeners().getStringList("join.newsline.format"); }
 
     public boolean tutorialEnabled() { return listeners().getBoolean("join.tutorial.toggle", false); }
     public List<String> tutorialLines() { return listeners().getStringList("join.tutorial.format"); }
@@ -127,10 +127,10 @@ public class MainConfig {
         return true;
     }
 
-    public boolean discordEnabled() { return discord().getBoolean("enabled", false); }
-    public String discordGlobalChannel() { return discord().getString("global-channel", "global"); }
-    public String discordLocalChannel() { return discord().getString("local-channel", "local"); }
-    public String discordWhisperChannel() { return discord().getString("whisper-channel", "whisper"); }
+    public boolean discordEnabled() { return discord().getBoolean("discord.enabled", false); }
+    public String discordGlobalChannel() { return discord().getString("discord.global-channel", "global"); }
+    public String discordLocalChannel() { return discord().getString("discord.local-channel", "local"); }
+    public String discordWhisperChannel() { return discord().getString("discord.whisper-channel", "whisper"); }
 
 
     public String msgFormatTarget() { return messages().getString("chat.msg.target",

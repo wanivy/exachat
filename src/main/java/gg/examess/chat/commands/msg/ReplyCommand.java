@@ -16,7 +16,7 @@ import org.bukkit.Bukkit;
 import org.bukkit.command.CommandSender;
 import org.bukkit.entity.Player;
 import gg.examess.chat.MainConfig;
-import gg.examess.chat.managers.VanishManager;
+import gg.examess.chat.managers.VanishStaffManager;
 
 import java.util.UUID;
 
@@ -73,7 +73,7 @@ public class ReplyCommand {
             return Command.SINGLE_SUCCESS;
         }
 
-        boolean vanished = VanishManager.getInstance().isVanished(target);
+        boolean vanished = VanishStaffManager.getInstance().isVanished(target);
         if (vanished) {
             boolean canSeeVanished = player.hasPermission("examess.chat.vanish.see");
             boolean hasActiveDialog = target.getUniqueId().equals(MsgCommand.lastTarget.get(player.getUniqueId()));
