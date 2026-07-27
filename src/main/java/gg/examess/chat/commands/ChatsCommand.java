@@ -18,7 +18,6 @@ import org.bukkit.inventory.meta.ItemMeta;
 import gg.examess.chat.managers.ChatPreferencesManager;
 import org.jetbrains.annotations.NotNull;
 
-import java.util.List;
 import java.util.UUID;
 
 public class ChatsCommand implements Listener {
@@ -56,18 +55,28 @@ public class ChatsCommand implements Listener {
                 "<!i><gray>Получение сообщений из локального чата"
         ));
 
+        inv.setItem(13, buildItem(
+                prefs.isTranslitEnabled(uuid) ? Material.LIME_DYE : Material.GRAY_DYE,
+                "<!i><light_purple>Кнопка перевода раскладки",
+                prefs.isTranslitEnabled(uuid) ? "<!i><green>✔ Включена" : "<!i><red>✘ Выключена",
+                "<!i><gray>Показывать кнопку перевода текста",
+                "<!i><gray>с латинской раскладки на кириллицу"
+        ));
+
         player.openInventory(inv);
     }
 
-    private ItemStack buildItem(Material material, String name, String status, String lore) {
+    private ItemStack buildItem(Material material, String name, String status, String... lore) {
         ItemStack item = new ItemStack(material);
         ItemMeta meta = item.getItemMeta();
         meta.displayName(MM.deserialize(name));
-        meta.lore(List.of(
-                MM.deserialize(status),
-                MM.deserialize(lore),
-                MM.deserialize("<!i><dark_gray>» Нажмите чтобы переключить")
-        ));
+        java.util.List<net.kyori.adventure.text.Component> loreLines = new java.util.ArrayList<>();
+        loreLines.add(MM.deserialize(status));
+        for (String line : lore) {
+            loreLines.add(MM.deserialize(line));
+        }
+        loreLines.add(MM.deserialize("<!i><dark_gray>» Нажмите чтобы переключить"));
+        meta.lore(loreLines);
         item.setItemMeta(meta);
         return item;
     }
@@ -95,6 +104,9 @@ public class ChatsCommand implements Listener {
             openGui(player);
         } else if (slot == 15) {
             prefs.toggleLocal(uuid);
+            openGui(player);
+        } else if (slot == 13) {
+            prefs.toggleTranslit(uuid);
             openGui(player);
         }
     }

@@ -47,6 +47,8 @@ public final class MainPaper extends JavaPlugin {
         DiscordManager.init(this);
         VanishStaffManager.getInstance();
         AnnouncementManager.getInstance().start(this);
+        LayoutTranslator.init();
+
 
         this.nickAPIOptional = new NickAPIOptional();
 
