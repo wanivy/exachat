@@ -253,7 +253,7 @@ public class MainConfig {
     public String deathFormat() { return features().getString("features.deathMessage.format", "[💀] <#B0CAE8><message>"); }
     public String victimDeathFormat() { return features().getString("features.deathMessage.victimFormat", "<suffix><prefix><#B0CAE8><player>"); }
     public String killerDeathFormat() { return features().getString("features.deathMessage.killerFormat", "<suffix><prefix><#B0CAE8><player>"); }
-    public String victimNickColor() {return features().getString("features.deathMessage.victimNickColor", "<#B0CAE8>");}
+    public String victimNickColor() { return features().getString("features.deathMessage.victimNickColor", "<#B0CAE8>"); }
     public String killerNickColor() {return features().getString("features.deathMessage.killerNickColor", "<#B0CAE8>");}
 
     public List<String> nicknameHoverLines() {
@@ -274,6 +274,10 @@ public class MainConfig {
     public String linkColor() { return features().getString("features.linkParser.linkColor", "<#339DD7>"); }
     public boolean linkUnderline() { return features().getBoolean("features.linkParser.linkUnderline", true); }
     public String linkHoverText() { return features().getString("features.linkParser.linkHoverText", "<#339DD7>➤ <#FFFDD0>Открыть ссылку: <white><url>"); }
+
+    public boolean autoChangeLayoutEnabled() { return features().getBoolean("features.autoChangeLayout.toggle", false); }
+    public double changePercent() { return features().getDouble("features.autoChangeLayout.percent", 0.8); }
+    public boolean changeOriginalHover() { return features().getBoolean("features.autoChangeLayout.originalInHover", false); }
 
     public boolean playerKickEnabled() { return features().getBoolean("noPlayerSpamKick.toggle", true); }
 }

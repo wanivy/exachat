@@ -2,8 +2,10 @@ package gg.examess.chat.commands;
 
 import com.mojang.brigadier.Command;
 import com.mojang.brigadier.tree.LiteralCommandNode;
+import gg.examess.chat.MainConfig;
 import io.papermc.paper.command.brigadier.CommandSourceStack;
 import io.papermc.paper.command.brigadier.Commands;
+import net.kyori.adventure.text.Component;
 import net.kyori.adventure.text.minimessage.MiniMessage;
 import org.bukkit.Bukkit;
 import org.bukkit.Material;
@@ -18,6 +20,7 @@ import org.bukkit.inventory.meta.ItemMeta;
 import gg.examess.chat.managers.ChatPreferencesManager;
 import org.jetbrains.annotations.NotNull;
 
+import java.util.ArrayList;
 import java.util.List;
 import java.util.UUID;
 
@@ -42,6 +45,16 @@ public class ChatsCommand implements Listener {
         UUID uuid = player.getUniqueId();
         ChatPreferencesManager prefs = ChatPreferencesManager.getInstance();
 
+        if (MainConfig.getInstance().autoChangeLayoutEnabled()){
+            inv.setItem(4, buildItem(
+                    prefs.isChangeLayoutEnabled(uuid) ? Material.LIME_DYE : Material.GRAY_DYE,
+                    "<!i><aqua>Перевод раскладки",
+                    prefs.isChangeLayoutEnabled(uuid) ? "<!i><green>✔ Включён" : "<!i><red>✘ Выключен",
+                    "<!i><gray>Автоматически переключает раскладку",
+                    "<!i><gray>(Может работать некорректно)"
+            ));
+        }
+
         inv.setItem(11, buildItem(
                 prefs.isGlobalEnabled(uuid) ? Material.LIME_DYE : Material.GRAY_DYE,
                 "<!i><gold>Глобальный чат",
@@ -59,15 +72,17 @@ public class ChatsCommand implements Listener {
         player.openInventory(inv);
     }
 
-    private ItemStack buildItem(Material material, String name, String status, String lore) {
+    private ItemStack buildItem(Material material, String name, String status, String... lore) {
         ItemStack item = new ItemStack(material);
         ItemMeta meta = item.getItemMeta();
         meta.displayName(MM.deserialize(name));
-        meta.lore(List.of(
-                MM.deserialize(status),
-                MM.deserialize(lore),
-                MM.deserialize("<!i><dark_gray>» Нажмите чтобы переключить")
-        ));
+        List<Component> loreComponents = new ArrayList<>();
+        loreComponents.add(MM.deserialize(status));
+        for (String s : lore) {
+            loreComponents.add(MM.deserialize(s));
+        }
+        loreComponents.add(MM.deserialize("<!i><dark_gray>» Нажмите чтобы переключить"));
+        meta.lore(loreComponents);
         item.setItemMeta(meta);
         return item;
     }
@@ -95,6 +110,9 @@ public class ChatsCommand implements Listener {
             openGui(player);
         } else if (slot == 15) {
             prefs.toggleLocal(uuid);
+            openGui(player);
+        } else if (slot == 4) {
+            prefs.toggleChangeLayout(uuid);
             openGui(player);
         }
     }

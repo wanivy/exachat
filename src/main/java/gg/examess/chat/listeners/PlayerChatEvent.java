@@ -44,7 +44,7 @@ public class PlayerChatEvent implements Listener {
             String prefix = LuckPermsManager.getInstance().getPlayerPrefix(player);
             String suffix = LuckPermsManager.getInstance().getPlayerSuffix(player);
             if (message.isEmpty()) return;
-            sendLocalMessage(player, prefix, suffix, message);
+            sendLocalMessage(player, prefix, suffix, message, null);
             return;
         }
 
@@ -63,12 +63,22 @@ public class PlayerChatEvent implements Listener {
             return;
         }
 
+        String originalMessage = null;
+        if (MainConfig.getInstance().autoChangeLayoutEnabled()){
+            if (ChatPreferencesManager.getInstance().isChangeLayoutEnabled(player.getUniqueId())) {
+                if (LayoutTranslator.isWrongLayout(cleanMessage)) {
+                    originalMessage = cleanMessage;
+                    cleanMessage = LayoutTranslator.translate(cleanMessage);
+                }
+            }
+        }
+
         if (message.startsWith("~")) {
             if (!MainConfig.getInstance().chatWhisperEnabled()) {
                 player.sendMessage(MM.deserialize(MainConfig.getInstance().chatWhisperDisabled()));
                 return;
             }
-            sendWhisperMessage(player, prefix, suffix, cleanMessage);
+            sendWhisperMessage(player, prefix, suffix, cleanMessage, originalMessage);
             return;
         }
 
@@ -80,26 +90,26 @@ public class PlayerChatEvent implements Listener {
                 player.sendMessage(MM.deserialize(MainConfig.getInstance().chatDisabled()));
                 return;
             }
-            sendGlobalMessage(player, prefix, suffix, cleanMessage);
+            sendGlobalMessage(player, prefix, suffix, cleanMessage, originalMessage);
             return;
         }
 
         if (message.startsWith("!") && !globalEnabled) {
-            sendLocalMessage(player, prefix, suffix, cleanMessage);
+            sendLocalMessage(player, prefix, suffix, cleanMessage, originalMessage);
             return;
         }
 
         if (message.startsWith("!")) {
-            sendGlobalMessage(player, prefix, suffix, cleanMessage);
+            sendGlobalMessage(player, prefix, suffix, cleanMessage, originalMessage);
         } else {
-            sendLocalMessage(player, prefix, suffix, cleanMessage);
+            sendLocalMessage(player, prefix, suffix, cleanMessage, originalMessage);
         }
     }
 
-    private void sendGlobalMessage(Player player, String prefix, String suffix, String message) {
+    private void sendGlobalMessage(Player player, String prefix, String suffix, String message, String originalMessage) {
         boolean senderBypass = player.hasPermission("examess.chat.chat.global.bypass");
 
-        Component chatMessageClean = buildChatComponent(player, prefix, suffix, message, MainConfig.getInstance().chatFormatGlobal());
+        Component chatMessageClean = buildChatComponent(player, prefix, suffix, message, MainConfig.getInstance().chatFormatGlobal(), originalMessage);
         Component maskedMessage = buildIgnoredComponent(player, chatMessageClean);
 
         Bukkit.getConsoleSender().sendMessage(chatMessageClean);
@@ -117,8 +127,8 @@ public class PlayerChatEvent implements Listener {
         DiscordManager.getInstance().sendGlobalChatMessage(player, message);
     }
 
-    private void sendWhisperMessage(Player player, String prefix, String suffix, String message) {
-        Component chatMessage = buildChatComponent(player, prefix, suffix, message, MainConfig.getInstance().chatFormatWhisper());
+    private void sendWhisperMessage(Player player, String prefix, String suffix, String message, String originalMessage) {
+        Component chatMessage = buildChatComponent(player, prefix, suffix, message, MainConfig.getInstance().chatFormatWhisper(), originalMessage);
         Component maskedMessage = buildIgnoredComponent(player, chatMessage);
         double radius = MainConfig.getInstance().chatWhisperRadius();
 
@@ -135,11 +145,11 @@ public class PlayerChatEvent implements Listener {
         DiscordManager.getInstance().sendWhisperChatMessage(player, message);
     }
 
-    private void sendLocalMessage(Player player, String prefix, String suffix, String message) {
+    private void sendLocalMessage(Player player, String prefix, String suffix, String message, String originalMessage) {
         boolean senderBypass = player.hasPermission("examess.chat.chat.local.bypass");
         double radius = MainConfig.getInstance().chatLocalRadius();
 
-        Component chatMessageClean = buildChatComponent(player, prefix, suffix, message, MainConfig.getInstance().chatFormatLocal());
+        Component chatMessageClean = buildChatComponent(player, prefix, suffix, message, MainConfig.getInstance().chatFormatLocal(), originalMessage);
         Component maskedMessage = buildIgnoredComponent(player, chatMessageClean);
 
         org.bukkit.Location loc = player.getLocation();
@@ -172,7 +182,7 @@ public class PlayerChatEvent implements Listener {
                 .hoverEvent(HoverEvent.showText(originalMessage));
     }
 
-    private Component buildChatComponent(Player player, String prefix, String suffix, String message, String format) {
+    private Component buildChatComponent(Player player, String prefix, String suffix, String message, String format, String originalMessage) {
         Component nickComponent = NicknameComponentFactory.build(
                 nickAPIOptional, player, "", MainConfig.getInstance().nicknameHoverLines(), plugin.isPlaceholderApiEnabled());
 
@@ -181,11 +191,16 @@ public class PlayerChatEvent implements Listener {
             parcedFormat = PlaceholderAPI.setPlaceholders(player, parcedFormat);
         }
 
+        Component messageComponent = MessageParser.parse(player, message, "examess.chat.minimessage");
+        if (originalMessage != null && MainConfig.getInstance().changeOriginalHover()) {
+            messageComponent = messageComponent.hoverEvent(HoverEvent.showText(Component.text(originalMessage)));
+        }
+
         return MM.deserialize(parcedFormat,
                 Placeholder.component("player", nickComponent),
                 Placeholder.parsed("prefix", prefix),
                 Placeholder.parsed("suffix", suffix),
-                Placeholder.component("message", MessageParser.parse(player, message, "examess.chat.minimessage"))
+                Placeholder.component("message", messageComponent)
         );
     }
 }
