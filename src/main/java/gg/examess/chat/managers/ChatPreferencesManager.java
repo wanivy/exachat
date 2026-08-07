@@ -14,7 +14,7 @@ public class ChatPreferencesManager {
 
     private final ConcurrentHashMap<UUID, Boolean> globalEnabled = new ConcurrentHashMap<>();
     private final ConcurrentHashMap<UUID, Boolean> localEnabled = new ConcurrentHashMap<>();
-    private final ConcurrentHashMap<UUID, Boolean> translitEnabled = new ConcurrentHashMap<>();
+    private final ConcurrentHashMap<UUID, Boolean> changeLayoutEnabled = new ConcurrentHashMap<>();
 
     private File dataFile;
     private YamlConfiguration data;
@@ -52,7 +52,7 @@ public class ChatPreferencesManager {
             }
             globalEnabled.put(uuid, data.getBoolean(key + ".global", true));
             localEnabled.put(uuid, data.getBoolean(key + ".local", true));
-            translitEnabled.put(uuid, data.getBoolean(key + ".translit", false));
+            changeLayoutEnabled.put(uuid, data.getBoolean(key + ".layout", true));
         }
     }
 
@@ -61,7 +61,7 @@ public class ChatPreferencesManager {
         String k = uuid.toString();
         data.set(k + ".global", globalEnabled.getOrDefault(uuid, true));
         data.set(k + ".local", localEnabled.getOrDefault(uuid, true));
-        data.set(k + ".translit", translitEnabled.getOrDefault(uuid, true));
+        data.set(k + ".layout", changeLayoutEnabled.getOrDefault(uuid, true));
         try {
             data.save(dataFile);
         } catch (IOException e) {
@@ -77,9 +77,8 @@ public class ChatPreferencesManager {
         return localEnabled.getOrDefault(uuid, true);
     }
 
-    public boolean isTranslitEnabled(UUID uuid) {
-        return translitEnabled.getOrDefault(uuid, true);
-    }
+    public boolean isChangeLayoutEnabled(UUID uuid) { return changeLayoutEnabled.getOrDefault(uuid, true); }
+
 
     public void toggleGlobal(UUID uuid) {
         ensureLoaded(uuid);
@@ -93,15 +92,15 @@ public class ChatPreferencesManager {
         savePlayer(uuid);
     }
 
-    public void toggleTranslit(UUID uuid) {
+    public void toggleChangeLayout(UUID uuid) {
         ensureLoaded(uuid);
-        translitEnabled.put(uuid, !isTranslitEnabled(uuid));
+        changeLayoutEnabled.put(uuid, !isChangeLayoutEnabled(uuid));
         savePlayer(uuid);
     }
 
     private void ensureLoaded(UUID uuid) {
         globalEnabled.putIfAbsent(uuid, true);
         localEnabled.putIfAbsent(uuid, true);
-        translitEnabled.putIfAbsent(uuid, true);
+        changeLayoutEnabled.putIfAbsent(uuid, true);
     }
 }

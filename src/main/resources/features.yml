@@ -28,5 +28,10 @@ features:
     linkColor: '<#339DD7>'
     linkHoverText: '<#339DD7>➤ <#FFFDD0>Открыть ссылку: <white><url>'
 
+  autoChangeLayout:
+    toggle: true
+    percent: 0.8
+    originalInHover: false
+
 noPlayerSpamKick:
   toggle: true

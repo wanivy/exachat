@@ -1,31 +1,17 @@
 package gg.examess.chat.managers;
 
+import gg.examess.chat.MainConfig;
+
 import java.util.HashMap;
 import java.util.Map;
+import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 
 public class LayoutTranslator {
 
     public static void init() {}
 
-    private static final Pattern CYRILLIC_PATTERN = Pattern.compile("[а-яёА-ЯЁ]");
     private static final Map<Character, Character> LAYOUT_MAP = buildMap();
-
-    public static String translate(String text) {
-        StringBuilder sb = new StringBuilder(text.length());
-        for (char c : text.toCharArray()) {
-            Character mapped = LAYOUT_MAP.get(c);
-            sb.append(mapped != null ? mapped : c);
-        }
-        return sb.toString();
-    }
-
-    public static boolean shouldSuggestTranslation(String original) {
-        if (CYRILLIC_PATTERN.matcher(original).find()) return false;
-        String translated = translate(original);
-        return !translated.equals(original) && CYRILLIC_PATTERN.matcher(translated).find();
-    }
-
     private static Map<Character, Character> buildMap() {
         Map<Character, Character> m = new HashMap<>();
         m.put('`', 'ё'); m.put('~', 'Ё');
@@ -62,6 +48,77 @@ public class LayoutTranslator {
         m.put(',', 'б'); m.put('<', 'Б');
         m.put('.', 'ю'); m.put('>', 'Ю');
         m.put('/', '.'); m.put('?', ',');
+        m.put('&', '?'); m.put('^', ':');
         return m;
+    }
+
+    private static final Pattern URL_PATTERN = Pattern.compile(
+            "(https?://\\S+|www\\.\\S+\\.\\S+)", Pattern.CASE_INSENSITIVE);
+
+    private static boolean[] buildUrlMask(String input) {
+        boolean[] mask = new boolean[input.length()];
+        Matcher matcher = URL_PATTERN.matcher(input);
+        while (matcher.find()) {
+            for (int i = matcher.start(); i < matcher.end(); i++) {
+                mask[i] = true;
+            }
+        }
+        return mask;
+    }
+
+    public static boolean isWrongLayout(String input) {
+        if (input == null || input.isEmpty()) {
+            return false;
+        }
+
+        boolean[] urlMask = buildUrlMask(input);
+
+        int matched = 0;
+        int total = 0;
+
+        for (int i = 0; i < input.length(); i++) {
+            char c = input.charAt(i);
+            if (c == ' ' || urlMask[i]) continue;
+            total++;
+            if (LAYOUT_MAP.containsKey(c)) {
+                matched++;
+            }
+        }
+
+        double percent = (double) matched / (double) total;
+        return percent > MainConfig.getInstance().changePercent();
+    }
+
+    public static String translate(String input) {
+        if (input == null || input.isEmpty()) {
+            return input;
+        }
+
+        boolean[] urlMask = buildUrlMask(input);
+
+        boolean flag = false;
+        for (int i = 0; i < input.length(); i++) {
+            if (!urlMask[i] && LAYOUT_MAP.containsKey(input.charAt(i))) {
+                flag = true;
+                break;
+            }
+        }
+
+        if (!flag) {
+            return input;
+        }
+
+        StringBuilder result = new StringBuilder();
+        for (int i = 0; i < input.length(); i++) {
+            char c = input.charAt(i);
+            if (urlMask[i]) {
+                result.append(c);
+                continue;
+            }
+            Character mapped = LAYOUT_MAP.get(c);
+            result.append(mapped != null ? mapped : c);
+        }
+
+        return result.toString();
     }
 }

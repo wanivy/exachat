@@ -42,6 +42,7 @@ public final class MainPaper extends JavaPlugin {
 
         IgnoreManager.init(this);
         ChatPreferencesManager.init(this);
+        LayoutTranslator.init();
 
         LuckPermsManager.getInstance();
         DiscordManager.init(this);
