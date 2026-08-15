@@ -4,6 +4,7 @@ import com.mojang.brigadier.Command;
 import com.mojang.brigadier.context.CommandContext;
 import com.mojang.brigadier.exceptions.CommandSyntaxException;
 import com.mojang.brigadier.tree.LiteralCommandNode;
+import gg.examess.chat.Permissions;
 import io.papermc.paper.command.brigadier.CommandSourceStack;
 import io.papermc.paper.command.brigadier.Commands;
 import io.papermc.paper.command.brigadier.argument.ArgumentTypes;
@@ -25,9 +26,9 @@ public class SpawnCommand {
     public LiteralCommandNode<CommandSourceStack> build() {
         return Commands.literal("spawn")
                 .executes(ctx -> self(ctx.getSource()))
-                .requires(sender -> sender.getSender().hasPermission("examess.chat.utils.spawn"))
+                .requires(sender -> sender.getSender().hasPermission(Permissions.UTILS_SPAWN))
                 .then(Commands.argument("target", ArgumentTypes.player())
-                        .requires(src -> src.getSender().hasPermission("examess.chat.utils.spawn.other"))
+                        .requires(src -> src.getSender().hasPermission(Permissions.UTILS_SPAWN_OTHER))
                         .executes(this::other))
                 .build();
     }

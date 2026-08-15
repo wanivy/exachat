@@ -1,5 +1,6 @@
 package gg.examess.chat.listeners.idk;
 
+import gg.examess.chat.Permissions;
 import net.kyori.adventure.text.TranslatableComponent;
 import net.kyori.adventure.text.serializer.plain.PlainTextComponentSerializer;
 import org.bukkit.event.EventHandler;
@@ -25,7 +26,7 @@ public class PlayerSpamKickEvent implements Listener {
             }
         }
 
-        if (isSpamKick && event.getPlayer().hasPermission("mqaio.bypass.kick")) {
+        if (isSpamKick && event.getPlayer().hasPermission(Permissions.BYPASS_KICK)) {
             event.setCancelled(true);
         }
     }

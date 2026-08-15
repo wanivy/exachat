@@ -4,6 +4,7 @@ import com.google.common.collect.Lists;
 import com.mojang.brigadier.Command;
 import com.mojang.brigadier.tree.LiteralCommandNode;
 import gg.examess.chat.MainConfig;
+import gg.examess.chat.Permissions;
 import io.papermc.paper.command.brigadier.CommandSourceStack;
 import io.papermc.paper.command.brigadier.Commands;
 import io.papermc.paper.plugin.configuration.PluginMeta;
@@ -48,14 +49,14 @@ public class PluginsCommand {
     public LiteralCommandNode<CommandSourceStack> build() {
         return Commands.literal("plugins")
                 .executes(ctx -> run(ctx.getSource()))
-                .requires(sender -> sender.getSender().hasPermission("examess.chat.utils.plugins"))
+                .requires(sender -> sender.getSender().hasPermission(Permissions.UTILS_PLUGINS))
                 .build();
     }
 
     public LiteralCommandNode<CommandSourceStack> buildalias() {
         return Commands.literal("pl")
                 .executes(ctx -> run(ctx.getSource()))
-                .requires(sender -> sender.getSender().hasPermission("examess.chat.utils.plugins"))
+                .requires(sender -> sender.getSender().hasPermission(Permissions.UTILS_PLUGINS))
                 .build();
     }
 
@@ -68,7 +69,7 @@ public class PluginsCommand {
             return Command.SINGLE_SUCCESS;
         }
 
-        if (player.hasPermission("examess.chat.utils.plugins.bypass")) {
+        if (player.hasPermission(Permissions.UTILS_PLUGINS_BYPASS)) {
             sendRealPlugins(player);
         } else {
             sendFakePlugins(player);

@@ -5,6 +5,7 @@ import com.mojang.brigadier.arguments.StringArgumentType;
 import com.mojang.brigadier.suggestion.SuggestionProvider;
 import com.mojang.brigadier.tree.LiteralCommandNode;
 import gg.examess.chat.MainPaper;
+import gg.examess.chat.Permissions;
 import gg.examess.chat.managers.*;
 import gg.examess.chat.managers.ext.apis.NickAPIOptional;
 import gg.examess.chat.managers.VanishStaffManager;
@@ -41,7 +42,7 @@ public class MsgCommand {
         for (Player p : Bukkit.getOnlinePlayers()) {
             if (!p.getName().toLowerCase().startsWith(remaining)) continue;
             if (VanishStaffManager.getInstance().isVanished(p)) {
-                boolean canSee = sender.hasPermission("examess.chat.vanish.see");
+                boolean canSee = sender.hasPermission(Permissions.VANISH_SEE);
                 boolean activeDialog = sender instanceof Player sp
                         && p.getUniqueId().equals(lastTarget.get(sp.getUniqueId()));
                 if (!canSee && !activeDialog) continue;
@@ -93,7 +94,7 @@ public class MsgCommand {
 
         boolean vanished = VanishStaffManager.getInstance().isVanished(target);
         if (vanished) {
-            boolean canSeeVanished = player.hasPermission("examess.chat.vanish.see");
+            boolean canSeeVanished = player.hasPermission(Permissions.VANISH_SEE);
             boolean hasActiveDialog = target.getUniqueId().equals(lastTarget.get(player.getUniqueId()));
             if (!canSeeVanished && !hasActiveDialog) {
                 player.sendMessage(MM.deserialize(cfg.msgTargetOffline(),
@@ -123,7 +124,8 @@ public class MsgCommand {
         Component nickComponent = NicknameComponentFactory.build(
                 nickAPIOptional, player, "", cfg.nicknameHoverLines(), plugin.isPlaceholderApiEnabled());
 
-        Component parsedMessage = MessageParser.parse(player, message, "examess.utils.chat.minimessage");
+        Component parsedMessage = MessageParser.parse(player, message, Permissions.UTILS_MINIMESSAGE,
+                nickAPIOptional, plugin.isPlaceholderApiEnabled());
 
         Component toTarget = MM.deserialize(cfg.msgFormatTarget() + " ",
                 Placeholder.component("player", nickComponent),

@@ -1,6 +1,7 @@
 package gg.examess.chat.managers;
 
 import gg.examess.chat.MainConfig;
+import gg.examess.chat.managers.ext.apis.NickAPIOptional;
 import net.kyori.adventure.text.Component;
 import net.kyori.adventure.text.TextReplacementConfig;
 import net.kyori.adventure.text.event.ClickEvent;
@@ -9,10 +10,13 @@ import net.kyori.adventure.text.format.TextColor;
 import net.kyori.adventure.text.format.TextDecoration;
 import net.kyori.adventure.text.minimessage.MiniMessage;
 import net.kyori.adventure.text.minimessage.tag.resolver.Placeholder;
+import org.bukkit.Bukkit;
 import org.bukkit.entity.Player;
 
+import java.util.List;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
+import java.util.stream.Collectors;
 
 public class MessageParser {
 
@@ -22,11 +26,13 @@ public class MessageParser {
     private static final Pattern DISPLAY_STRIP_PATTERN = Pattern.compile(
             "^(https?://)?(www\\.)?", Pattern.CASE_INSENSITIVE);
 
-    public static Component parse(Player sender, String rawMessage, String minimessagePermission) {
-        if (sender.hasPermission(minimessagePermission)) {
-            return linkify(MM.deserialize(rawMessage));
-        }
-        return linkifyPlain(rawMessage);
+    public static Component parse(Player sender, String rawMessage, String minimessagePermission,
+                                  NickAPIOptional nickAPIOptional, boolean placeholdersEnabled) {
+        Component result = sender.hasPermission(minimessagePermission)
+                ? linkify(MM.deserialize(rawMessage))
+                : linkifyPlain(rawMessage);
+
+        return highlightMentions(result, nickAPIOptional, placeholdersEnabled);
     }
 
     private static Component linkifyPlain(String message) {
@@ -53,6 +59,31 @@ public class MessageParser {
         return base.replaceText(TextReplacementConfig.builder()
                 .match(URL_PATTERN)
                 .replacement((matchResult, comp) -> buildLink(matchResult.group()))
+                .build());
+    }
+
+    private static Component highlightMentions(Component base, NickAPIOptional nickAPIOptional, boolean placeholdersEnabled) {
+        List<Player> online = List.copyOf(Bukkit.getOnlinePlayers());
+        if (online.isEmpty()) {
+            return base;
+        }
+
+        String namesPattern = online.stream()
+                .map(p -> Pattern.quote(p.getName()))
+                .collect(Collectors.joining("|"));
+        Pattern mentionPattern = Pattern.compile("\\b(" + namesPattern + ")\\b", Pattern.CASE_INSENSITIVE);
+
+        return base.replaceText(TextReplacementConfig.builder()
+                .match(mentionPattern)
+                .replacement((matchResult, comp) -> {
+                    Player target = Bukkit.getPlayerExact(matchResult.group());
+                    if (target == null) {
+                        return comp;
+                    }
+                    return NicknameComponentFactory.build(
+                            nickAPIOptional, target, MainConfig.getInstance().mentionColor(),
+                            MainConfig.getInstance().nicknameHoverLines(), placeholdersEnabled);
+                })
                 .build());
     }
 

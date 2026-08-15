@@ -1,5 +1,6 @@
 package gg.examess.chat.listeners;
 
+import gg.examess.chat.Permissions;
 import gg.examess.chat.managers.*;
 import gg.examess.chat.managers.ext.apis.DiscordManager;
 import gg.examess.chat.managers.ext.apis.LuckPermsManager;
@@ -97,7 +98,7 @@ public class PlayerChatEvent implements Listener {
     }
 
     private void sendGlobalMessage(Player player, String prefix, String suffix, String message) {
-        boolean senderBypass = player.hasPermission("examess.chat.chat.global.bypass");
+        boolean senderBypass = player.hasPermission(Permissions.GLOBAL_BYPASS);
 
         Component chatMessageClean = buildChatComponent(player, prefix, suffix, message, MainConfig.getInstance().chatFormatGlobal());
         Component maskedMessage = buildIgnoredComponent(player, chatMessageClean);
@@ -136,7 +137,7 @@ public class PlayerChatEvent implements Listener {
     }
 
     private void sendLocalMessage(Player player, String prefix, String suffix, String message) {
-        boolean senderBypass = player.hasPermission("examess.chat.chat.local.bypass");
+        boolean senderBypass = player.hasPermission(Permissions.LOCAL_BYPASS);
         double radius = MainConfig.getInstance().chatLocalRadius();
 
         Component chatMessageClean = buildChatComponent(player, prefix, suffix, message, MainConfig.getInstance().chatFormatLocal());
@@ -176,16 +177,19 @@ public class PlayerChatEvent implements Listener {
         Component nickComponent = NicknameComponentFactory.build(
                 nickAPIOptional, player, "", MainConfig.getInstance().nicknameHoverLines(), plugin.isPlaceholderApiEnabled());
 
-        String parcedFormat = format;
+        String parsedFormat = format;
         if (plugin.isPlaceholderApiEnabled()){
-            parcedFormat = PlaceholderAPI.setPlaceholders(player, parcedFormat);
+            parsedFormat = PlaceholderAPI.setPlaceholders(player, parsedFormat);
         }
 
-        return MM.deserialize(parcedFormat,
+        Component parsedMessage = MessageParser.parse(player, message, Permissions.UTILS_MINIMESSAGE,
+                nickAPIOptional, plugin.isPlaceholderApiEnabled());
+
+        return MM.deserialize(parsedFormat,
                 Placeholder.component("player", nickComponent),
                 Placeholder.parsed("prefix", prefix),
                 Placeholder.parsed("suffix", suffix),
-                Placeholder.component("message", MessageParser.parse(player, message, "examess.chat.minimessage"))
+                Placeholder.component("message", parsedMessage)
         );
     }
 }

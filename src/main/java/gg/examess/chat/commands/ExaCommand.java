@@ -2,6 +2,7 @@ package gg.examess.chat.commands;
 
 import com.mojang.brigadier.Command;
 import com.mojang.brigadier.tree.LiteralCommandNode;
+import gg.examess.chat.Permissions;
 import io.papermc.paper.command.brigadier.CommandSourceStack;
 import io.papermc.paper.command.brigadier.Commands;
 import net.kyori.adventure.text.minimessage.MiniMessage;
@@ -19,7 +20,7 @@ public final class ExaCommand {
         return Commands.literal("exachat")
                 .executes(ctx -> info(ctx.getSource()))
                 .then(Commands.literal("reload")
-                        .requires(sender -> sender.getSender().hasPermission("examess.chat.reload"))
+                        .requires(sender -> sender.getSender().hasPermission(Permissions.RELOAD))
                         .executes(ctx -> run(ctx.getSource())))
                 .build();
     }

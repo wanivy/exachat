@@ -2,6 +2,7 @@ package gg.examess.chat.commands.utils;
 
 import com.mojang.brigadier.Command;
 import com.mojang.brigadier.tree.LiteralCommandNode;
+import gg.examess.chat.Permissions;
 import io.papermc.paper.command.brigadier.CommandSourceStack;
 import io.papermc.paper.command.brigadier.Commands;
 import net.kyori.adventure.text.minimessage.MiniMessage;
@@ -17,7 +18,7 @@ public class SetSpawnCommand {
     public LiteralCommandNode<CommandSourceStack> build() {
         return Commands.literal("setspawn")
                 .executes(ctx -> run(ctx.getSource()))
-                .requires(sender -> sender.getSender().hasPermission("examess.chat.utils.setspawn"))
+                .requires(sender -> sender.getSender().hasPermission(Permissions.UTILS_SETSPAWN))
                 .build();
     }
 

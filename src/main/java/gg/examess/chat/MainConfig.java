@@ -274,6 +274,7 @@ public class MainConfig {
     public String linkColor() { return features().getString("features.linkParser.linkColor", "<#339DD7>"); }
     public boolean linkUnderline() { return features().getBoolean("features.linkParser.linkUnderline", true); }
     public String linkHoverText() { return features().getString("features.linkParser.linkHoverText", "<#339DD7>➤ <#FFFDD0>Открыть ссылку: <white><url>"); }
+    public String mentionColor() { return features().getString("features.linkParser.mentionColor", "<gold>"); }
 
     public boolean playerKickEnabled() { return features().getBoolean("noPlayerSpamKick.toggle", true); }
 }
