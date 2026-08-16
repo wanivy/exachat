@@ -13,7 +13,10 @@ import net.kyori.adventure.text.minimessage.tag.resolver.Placeholder;
 import org.bukkit.Bukkit;
 import org.bukkit.entity.Player;
 
+import java.util.HashSet;
 import java.util.List;
+import java.util.Set;
+import java.util.UUID;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 import java.util.stream.Collectors;
@@ -75,16 +78,25 @@ public class MessageParser {
                 .collect(Collectors.joining("|"));
         Pattern mentionPattern = Pattern.compile("\\b(" + namesPattern + ")\\b", Pattern.CASE_INSENSITIVE);
 
+        MainConfig cfg = MainConfig.getInstance();
+        Set<UUID> notified = new HashSet<>();
+
         return base.replaceText(TextReplacementConfig.builder()
                 .match(mentionPattern)
                 .replacement((matchResult, comp) -> {
                     Player target = Bukkit.getPlayerExact(matchResult.group());
-                    if (target == null || VanishStaffManager.getInstance().isVanished(target)) {
+                    if (target == null || (VanishStaffManager.getInstance().isVanished(target))) {
                         return comp;
                     }
+
+                    if (cfg.mentionSoundEnabled() && notified.add(target.getUniqueId())) {
+                        target.playSound(target.getLocation(), cfg.mentionSound(),
+                                cfg.mentionSoundVolume(), cfg.mentionSoundPitch());
+                    }
+
                     return NicknameComponentFactory.build(
-                            nickAPIOptional, target, MainConfig.getInstance().mentionColor(),
-                            MainConfig.getInstance().nicknameHoverLines(), placeholdersEnabled);
+                            nickAPIOptional, target, cfg.mentionColor(),
+                            cfg.nicknameHoverLines(), placeholdersEnabled);
                 })
                 .build());
     }
