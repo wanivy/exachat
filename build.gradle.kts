@@ -1,3 +1,6 @@
+import java.time.LocalDate
+import java.time.format.DateTimeFormatter
+
 plugins {
     id("java-library")
     id("maven-publish")
@@ -47,7 +50,7 @@ java {
 
 group = "gg.examess.chat"
 
-val baseVersion = "1.0.0"
+val baseVersion: String = LocalDate.now().format(DateTimeFormatter.ofPattern("yy.MM"))
 
 val buildNumber = System.getenv("GITHUB_RUN_NUMBER") ?: "local"
 
