@@ -28,5 +28,13 @@ features:
     linkColor: '<#339DD7>'
     linkHoverText: '<#339DD7>➤ <#FFFDD0>Открыть ссылку: <white><url>'
 
+  highlightMentions:
+    mentionColor: '<#339DD7>'
+    mentionSound:
+      toggle: true
+      play: entity.experience_orb.pickup
+      volume: 1.0
+      pitch: 1.0
+
 noPlayerSpamKick:
   toggle: true

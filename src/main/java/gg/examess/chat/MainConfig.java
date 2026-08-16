@@ -274,7 +274,13 @@ public class MainConfig {
     public String linkColor() { return features().getString("features.linkParser.linkColor", "<#339DD7>"); }
     public boolean linkUnderline() { return features().getBoolean("features.linkParser.linkUnderline", true); }
     public String linkHoverText() { return features().getString("features.linkParser.linkHoverText", "<#339DD7>➤ <#FFFDD0>Открыть ссылку: <white><url>"); }
-    public String mentionColor() { return features().getString("features.linkParser.mentionColor", "<gold>"); }
+
+    public String mentionColor() { return features().getString("features.highlightMentions.mentionColor", "<gold>"); }
+    public boolean mentionSoundEnabled() { return features().getBoolean("features.highlightMentions.mentionSound.toggle", true); }
+    public String mentionSound() { return features().getString("features.highlightMentions.mentionSound.play", "entity.experience_orb.pickup"); }
+    public float mentionSoundVolume() { return (float) features().getDouble("features.highlightMentions.mentionSound.volume", 1.0); }
+    public float mentionSoundPitch() { return (float) features().getDouble("features.highlightMentions.mentionSound.pitch", 1.0); }
+
 
     public boolean playerKickEnabled() { return features().getBoolean("noPlayerSpamKick.toggle", true); }
 }
