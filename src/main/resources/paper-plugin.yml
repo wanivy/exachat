@@ -51,7 +51,7 @@ permissions:
     description: "Телепортация других игроков на точку спавна"
     default: op
   examess.chat.utils.plugins:
-    description: "Фейковый список плагинов /pl"
+    description: "НЕНастоящий список плагинов /pl"
     default: op
   examess.chat.utils.plugins.bypass:
     description: "Настоящий список плагинов /pl"
