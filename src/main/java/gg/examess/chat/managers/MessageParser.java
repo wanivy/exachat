@@ -63,7 +63,9 @@ public class MessageParser {
     }
 
     private static Component highlightMentions(Component base, NickAPIOptional nickAPIOptional, boolean placeholdersEnabled) {
-        List<Player> online = List.copyOf(Bukkit.getOnlinePlayers());
+        List<? extends Player> online = Bukkit.getOnlinePlayers().stream()
+                .filter(p -> !VanishStaffManager.getInstance().isVanished(p))
+                .toList();
         if (online.isEmpty()) {
             return base;
         }
@@ -77,7 +79,7 @@ public class MessageParser {
                 .match(mentionPattern)
                 .replacement((matchResult, comp) -> {
                     Player target = Bukkit.getPlayerExact(matchResult.group());
-                    if (target == null) {
+                    if (target == null || VanishStaffManager.getInstance().isVanished(target)) {
                         return comp;
                     }
                     return NicknameComponentFactory.build(
