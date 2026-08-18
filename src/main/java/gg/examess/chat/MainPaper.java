@@ -1,7 +1,7 @@
 package gg.examess.chat;
 
-import gg.examess.chat.commands.ChatsCommand;
-import gg.examess.chat.commands.ExaCommand;
+import gg.examess.chat.commands.utils.ChatsCommand;
+import gg.examess.chat.commands.utils.ExaCommand;
 import gg.examess.chat.commands.msg.IgnoreCommand;
 import gg.examess.chat.commands.msg.MsgCommand;
 import gg.examess.chat.commands.msg.ReplyCommand;
@@ -9,8 +9,6 @@ import gg.examess.chat.commands.rp.DiceCommand;
 import gg.examess.chat.commands.rp.DoCommand;
 import gg.examess.chat.commands.rp.TryCommand;
 import gg.examess.chat.commands.utils.PluginsCommand;
-import gg.examess.chat.commands.utils.SetSpawnCommand;
-import gg.examess.chat.commands.utils.SpawnCommand;
 import gg.examess.chat.listeners.PlayerAdvancementDoneMessage;
 import gg.examess.chat.listeners.PlayerChatEvent;
 import gg.examess.chat.listeners.PlayerDeathMessage;
@@ -77,8 +75,6 @@ public final class MainPaper extends JavaPlugin {
             commands.register(new DoCommand(this).build(), "Ду команда", List.of("me"));
             commands.register(new TryCommand(this).build(), "Трай команда");
             commands.register(new DiceCommand(this).build(), "Кубик команда", List.of("roll"));
-            commands.register(new SpawnCommand().build(), "Команда спавна");
-            commands.register(new SetSpawnCommand().build(), "Установить спавн команда");
             commands.register(new ExaCommand().build(), "Перезагрузить команда");
             commands.register(chatsCommand.build(), "Настройки команда");
             commands.register(new PluginsCommand().build(), "Плагин команда", List.of("pl"));

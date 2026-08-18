@@ -9,13 +9,11 @@ import net.kyori.adventure.text.minimessage.MiniMessage;
 import net.kyori.adventure.text.minimessage.tag.resolver.Placeholder;
 import net.kyori.adventure.title.Title;
 import org.bukkit.Bukkit;
-import org.bukkit.Location;
 import org.bukkit.entity.Player;
 import org.bukkit.event.EventHandler;
 import org.bukkit.event.Listener;
 import gg.examess.chat.MainPaper;
 import gg.examess.chat.MainConfig;
-import gg.examess.chat.commands.utils.SpawnCommand;
 import org.bukkit.event.player.PlayerJoinEvent;
 
 import java.time.Duration;
@@ -43,22 +41,7 @@ public class PlayerJoinListener implements Listener {
 
         setJoinMessage(event, player, cfg, isReturning);
 
-        Bukkit.getScheduler().runTaskLater(plugin, () -> {
-            sendTitle(player, cfg, isReturning);
-
-            if (!isReturning) {
-                String raw = cfg.getSpawnLocationRaw();
-                if (raw != null && !raw.isBlank()) {
-                    SpawnCommand.teleportToSpawn(player, cfg);
-                } else if (cfg.autoSpawnEnabled()) {
-                    Location spawnLoc = player.getWorld().getSpawnLocation();
-                    player.teleport(spawnLoc);
-                }
-            } else if (cfg.autoSpawnEnabled()) {
-                Location spawnLoc = player.getWorld().getSpawnLocation();
-                player.teleport(spawnLoc);
-            }
-        }, TITLE_DELAY_TICKS);
+        Bukkit.getScheduler().runTaskLater(plugin, () -> sendTitle(player, cfg, isReturning), TITLE_DELAY_TICKS);
 
         if (isReturning) {
             sendNewsLine(player, cfg);

@@ -1,4 +1,4 @@
-package gg.examess.chat.commands;
+package gg.examess.chat.commands.utils;
 
 import com.mojang.brigadier.Command;
 import com.mojang.brigadier.tree.LiteralCommandNode;
