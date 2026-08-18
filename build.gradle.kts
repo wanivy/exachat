@@ -50,7 +50,7 @@ java {
 
 group = "gg.examess.chat"
 
-val baseVersion: String = LocalDate.now().format(DateTimeFormatter.ofPattern("yy.MM"))
+val baseVersion: String = LocalDate.now().format(DateTimeFormatter.ofPattern("yy.MM.W"))
 
 val buildNumber = System.getenv("GITHUB_RUN_NUMBER") ?: "local"
 
