@@ -41,15 +41,6 @@ permissions:
   examess.chat.bypass.kick:
     description: "Обход кика за спам в чате"
     default: op
-  examess.chat.utils.setspawn:
-    description: "Установка точки спавна"
-    default: op
-  examess.chat.utils.spawn:
-    description: "Телепортация на точку спавна"
-    default: op
-  examess.chat.utils.spawn.other:
-    description: "Телепортация других игроков на точку спавна"
-    default: op
   examess.chat.utils.plugins:
     description: "НЕНастоящий список плагинов /pl"
     default: op
