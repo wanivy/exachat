@@ -56,8 +56,5 @@ join:
     volume: 1.0
     pitch: 1.0
 
-  autoSpawn:
-    toggle: false
-
 quit:
   format: '[<#FF5555>-<reset>] <#B0CAE8><player>'

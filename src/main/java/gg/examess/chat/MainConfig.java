@@ -46,8 +46,6 @@ public class MainConfig {
     public String quitMessage() { return listeners().getString("quit.format",
             "[-] <player>"); }
 
-    public boolean autoSpawnEnabled() { return listeners().getBoolean("utils.spawn.autoSpawn", false); }
-
     public String chatFormatGlobal() { return listeners().getString("chat.global.format",
             "[!] <suffix><prefix> <player> > <message>"); }
     public boolean chatGlobalEnabled() { return listeners().getBoolean("chat.global.toggle", true); }
@@ -224,23 +222,6 @@ public class MainConfig {
     public String diceFormat() { return messages().getString("rp.dice.format",
             "Результат броска игрока <player>: <result>"); }
     public int diceRadius() { return messages().getInt("rp.dice.radius", 32); }
-
-
-    public String setSpawnSuccess() { return messages().getString("utils.setspawn.success",
-            "Точка спавна была успешно установлена на ваше текущее местоположение"); }
-
-    public String spawnLocationNotSet() { return messages().getString("utils.spawn.spawnNotSet",
-            "Точка спавна не установлена"); }
-    public String spawnSuccess() { return messages().getString("utils.spawn.tpSuccess",
-            "Вы были телепортированы к точке спавна"); }
-    public String getSpawnLocationRaw() { return messages().getString("utils.spawn.location", null); }
-    public String spawnLocationReadError() { return messages().getString("utils.spawn.locationReadError",
-            "Ошибка чтения точки спавна"); }
-    public void setSpawnLocationRaw(String worldName, double x, double y, double z, float yaw, float pitch) {
-        String value = worldName + ":" + x + "," + y + "," + z + "," + yaw + "," + pitch;
-        messages().set("utils.spawn.location", value);
-        ConfigManager.getInstance().save("messages.yml");
-    }
 
 
     public boolean advancementMessagesEnabled() { return features().getBoolean("features.advancementMessage.toggle", false); }
