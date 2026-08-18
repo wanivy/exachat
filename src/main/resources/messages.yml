@@ -65,24 +65,6 @@ rp:
     format: '<#545454><player> <#54fbfb>бросил кубики: <result>'
     radius: 32
 
-
-utils:
-  setspawn:
-    info: '<#339DD7> ℹ <#FFFDD0>Использование: /setspawn'
-    success: '<#339DD7> ℹ <#FFFDD0>Точка спавна была успешно установлена на ваше
-      текущее местоположение.'
-  spawn:
-    info: '<#339DD7> ℹ <#FFFDD0>Использование: /spawn'
-    spawnNotSet: '<red> ⚠ <#FFFDD0>Точка спавна не установлена. Используйте /setspawn.'
-    tpOtherError: '<red> ⚠ <#FFFDD0>Ошибка при телепортации игрока <gold><player><#FFFDD0>.'
-    tpSuccess: '<#339DD7> ℹ <#FFFDD0>Вы были телепортированы к точке спавна.'
-    tpOtherSuccess: '<#339DD7> ℹ <#FFFDD0>Игрок <gold><player> <#FFFDD0>был телепортирован
-      к точке спавна.'
-    tpOtherNotFound: '<#339DD7> ℹ <#FFFDD0>Игрок <gold><player> <#FFFDD0>не найден.'
-    SpawnLocationNotSet: '<red> ⚠ <#FFFDD0>Точка спавна не установлена. Используйте /setspawn.'
-    SpawnLocationReadError: '<red> ⚠ <#FFFDD0>Ошибка при чтении точки спавна из конфига.'
-    location: world:-195.5,96.0,-445.5,0.0,0.0
-
 debug:
   console:
     error: '<red> ⚠ <#FFFDD0>Эта команда доступна только игрокам!'
