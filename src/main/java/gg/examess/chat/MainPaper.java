@@ -63,6 +63,7 @@ public final class MainPaper extends JavaPlugin {
     @Override
     public void onDisable() {
         AnnouncementManager.getInstance().cancelAll();
+        Scheduler.cancelAll();
     }
 
     private void registerCommands() {

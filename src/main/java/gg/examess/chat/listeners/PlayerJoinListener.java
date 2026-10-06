@@ -1,5 +1,6 @@
 package gg.examess.chat.listeners;
 
+import gg.examess.chat.Scheduler;
 import gg.examess.chat.managers.ext.apis.LuckPermsManager;
 import gg.examess.chat.managers.ext.apis.NickAPIOptional;
 import gg.examess.chat.managers.NicknameComponentFactory;
@@ -41,7 +42,7 @@ public class PlayerJoinListener implements Listener {
 
         setJoinMessage(event, player, cfg, isReturning);
 
-        Bukkit.getScheduler().runTaskLater(plugin, () -> sendTitle(player, cfg, isReturning), TITLE_DELAY_TICKS);
+        Scheduler.runEntityLater(player, () -> sendTitle(player, cfg, isReturning), TITLE_DELAY_TICKS);
 
         if (isReturning) {
             sendNewsLine(player, cfg);

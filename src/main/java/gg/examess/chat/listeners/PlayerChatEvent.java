@@ -1,6 +1,7 @@
 package gg.examess.chat.listeners;
 
 import gg.examess.chat.Permissions;
+import gg.examess.chat.Scheduler;
 import gg.examess.chat.managers.*;
 import gg.examess.chat.managers.ext.apis.DiscordManager;
 import gg.examess.chat.managers.ext.apis.LuckPermsManager;
@@ -124,7 +125,7 @@ public class PlayerChatEvent implements Listener {
         double radius = MainConfig.getInstance().chatWhisperRadius();
 
         Bukkit.getConsoleSender().sendMessage(chatMessage);
-        Bukkit.getScheduler().runTask(plugin, () ->
+        Scheduler.runEntity(player, () ->
                 player.getWorld().getNearbyPlayers(player.getLocation(), radius).forEach(p -> {
                     if (IgnoreManager.getInstance().isIgnored(p.getUniqueId(), player.getUniqueId())) {
                         p.sendMessage(maskedMessage);
@@ -151,7 +152,7 @@ public class PlayerChatEvent implements Listener {
 
         Bukkit.getConsoleSender().sendMessage(Component.text(coords + " ").append(chatMessageClean));
 
-        Bukkit.getScheduler().runTask(plugin, () ->
+        Scheduler.runEntity(player, () ->
                 player.getWorld().getNearbyPlayers(player.getLocation(), radius).forEach(p -> {
                     boolean isOwnMessage = p.getUniqueId().equals(player.getUniqueId());
                     if (!senderBypass && !isOwnMessage && !ChatPreferencesManager.getInstance().isLocalEnabled(p.getUniqueId())) return;
