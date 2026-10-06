@@ -27,7 +27,7 @@ repositories {
 }
 
 dependencies {
-    compileOnly("io.papermc.paper:paper-api:1.21.11-R0.1-SNAPSHOT")
+    compileOnly("io.papermc.paper:paper-api:26.3.build.+")
     compileOnly("com.github.max1mde:ChatBubbles-API:1.5.3")
     compileOnly("com.discordsrv:discordsrv:1.28.0")
     compileOnly("net.luckperms:api:5.4")
@@ -45,7 +45,7 @@ dependencies {
 }
 
 java {
-    toolchain.languageVersion.set(JavaLanguageVersion.of(21))
+    toolchain.languageVersion.set(JavaLanguageVersion.of(25))
 }
 
 group = "gg.examess.chat"
@@ -87,6 +87,6 @@ tasks.processResources {
 }
 
 tasks.runServer {
-    minecraftVersion("1.21.11")
+    minecraftVersion("26.2")
     jvmArgs("-Xms2G", "-Xmx2G")
 }
