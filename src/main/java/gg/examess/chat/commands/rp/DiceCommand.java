@@ -5,6 +5,7 @@ import com.mojang.brigadier.arguments.IntegerArgumentType;
 import com.mojang.brigadier.suggestion.SuggestionProvider;
 import com.mojang.brigadier.tree.LiteralCommandNode;
 import gg.examess.chat.MainPaper;
+import gg.examess.chat.PlayerMessages;
 import gg.examess.chat.managers.ext.apis.NickAPIOptional;
 import gg.examess.chat.managers.NicknameComponentFactory;
 import io.papermc.paper.command.brigadier.CommandSourceStack;
@@ -99,12 +100,8 @@ public class DiceCommand {
 
         Bukkit.getConsoleSender().sendMessage(finalMessage);
 
-        int radius = cfg.diceRadius();
-        for (Player p : player.getWorld().getPlayers()) {
-            if (p.getLocation().distance(player.getLocation()) <= radius) {
-                p.sendMessage(finalMessage);
-            }
-        }
+        PlayerMessages.forEachWithinRadius(player.getLocation(), cfg.diceRadius(),
+                recipient -> recipient.sendMessage(finalMessage));
         return Command.SINGLE_SUCCESS;
     }
 }

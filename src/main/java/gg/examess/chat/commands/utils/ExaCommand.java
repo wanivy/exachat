@@ -3,10 +3,12 @@ package gg.examess.chat.commands.utils;
 import com.mojang.brigadier.Command;
 import com.mojang.brigadier.tree.LiteralCommandNode;
 import gg.examess.chat.Permissions;
+import gg.examess.chat.Scheduler;
 import io.papermc.paper.command.brigadier.CommandSourceStack;
 import io.papermc.paper.command.brigadier.Commands;
 import net.kyori.adventure.text.minimessage.MiniMessage;
 import org.bukkit.command.CommandSender;
+import org.bukkit.entity.Player;
 import gg.examess.chat.MainConfig;
 import gg.examess.chat.MainPaper;
 import gg.examess.chat.managers.AnnouncementManager;
@@ -36,9 +38,16 @@ public final class ExaCommand {
         CommandSender sender = source.getSender();
         MainConfig cfg = MainConfig.getInstance();
 
-        cfg.reload();
-        AnnouncementManager.getInstance().start(MainPaper.plugin);
-        sender.sendMessage(MM.deserialize(cfg.reloadSuccess()));
+        Scheduler.run(() -> {
+            cfg.reload();
+            AnnouncementManager.getInstance().start(MainPaper.plugin);
+            Runnable notify = () -> sender.sendMessage(MM.deserialize(cfg.reloadSuccess()));
+            if (sender instanceof Player player) {
+                Scheduler.runEntity(player, notify);
+            } else {
+                notify.run();
+            }
+        });
         return Command.SINGLE_SUCCESS;
     }
 }

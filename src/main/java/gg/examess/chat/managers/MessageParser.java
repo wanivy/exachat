@@ -1,6 +1,8 @@
 package gg.examess.chat.managers;
 
 import gg.examess.chat.MainConfig;
+import gg.examess.chat.MainPaper;
+import gg.examess.chat.Scheduler;
 import gg.examess.chat.managers.ext.apis.NickAPIOptional;
 import net.kyori.adventure.text.Component;
 import net.kyori.adventure.text.TextReplacementConfig;
@@ -10,13 +12,15 @@ import net.kyori.adventure.text.format.TextColor;
 import net.kyori.adventure.text.format.TextDecoration;
 import net.kyori.adventure.text.minimessage.MiniMessage;
 import net.kyori.adventure.text.minimessage.tag.resolver.Placeholder;
+import net.kyori.adventure.text.serializer.plain.PlainTextComponentSerializer;
 import org.bukkit.Bukkit;
 import org.bukkit.entity.Player;
 
-import java.util.HashSet;
-import java.util.List;
-import java.util.Set;
-import java.util.UUID;
+import java.util.LinkedHashMap;
+import java.util.Locale;
+import java.util.Map;
+import java.util.concurrent.CompletableFuture;
+import java.util.logging.Level;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 import java.util.stream.Collectors;
@@ -29,13 +33,13 @@ public class MessageParser {
     private static final Pattern DISPLAY_STRIP_PATTERN = Pattern.compile(
             "^(https?://)?(www\\.)?", Pattern.CASE_INSENSITIVE);
 
-    public static Component parse(Player sender, String rawMessage, String minimessagePermission,
+    public static CompletableFuture<Component> parseAsync(Player sender, String rawMessage, String minimessagePermission,
                                   NickAPIOptional nickAPIOptional, boolean placeholdersEnabled) {
         Component result = sender.hasPermission(minimessagePermission)
                 ? linkify(MM.deserialize(rawMessage))
                 : linkifyPlain(rawMessage);
 
-        return highlightMentions(result, nickAPIOptional, placeholdersEnabled);
+        return highlightMentionsAsync(result, nickAPIOptional, placeholdersEnabled);
     }
 
     private static Component linkifyPlain(String message) {
@@ -65,40 +69,65 @@ public class MessageParser {
                 .build());
     }
 
-    private static Component highlightMentions(Component base, NickAPIOptional nickAPIOptional, boolean placeholdersEnabled) {
-        List<? extends Player> online = Bukkit.getOnlinePlayers().stream()
-                .filter(p -> !VanishStaffManager.getInstance().isVanished(p))
-                .toList();
+    private static CompletableFuture<Component> highlightMentionsAsync(
+            Component base, NickAPIOptional nickAPIOptional, boolean placeholdersEnabled) {
+        Map<String, Player> online = new LinkedHashMap<>();
+        for (Player player : Bukkit.getOnlinePlayers()) {
+            online.put(player.getName().toLowerCase(Locale.ROOT), player);
+        }
         if (online.isEmpty()) {
-            return base;
+            return CompletableFuture.completedFuture(base);
         }
 
-        String namesPattern = online.stream()
-                .map(p -> Pattern.quote(p.getName()))
+        String namesPattern = online.keySet().stream()
+                .map(Pattern::quote)
                 .collect(Collectors.joining("|"));
         Pattern mentionPattern = Pattern.compile("\\b(" + namesPattern + ")\\b", Pattern.CASE_INSENSITIVE);
-
-        MainConfig cfg = MainConfig.getInstance();
-        Set<UUID> notified = new HashSet<>();
-
-        return base.replaceText(TextReplacementConfig.builder()
-                .match(mentionPattern)
-                .replacement((matchResult, comp) -> {
-                    Player target = Bukkit.getPlayerExact(matchResult.group());
-                    if (target == null || (VanishStaffManager.getInstance().isVanished(target))) {
-                        return comp;
+        Matcher matcher = mentionPattern.matcher(PlainTextComponentSerializer.plainText().serialize(base));
+        Map<String, CompletableFuture<Component>> mentions = new LinkedHashMap<>();
+        while (matcher.find()) {
+            String name = matcher.group().toLowerCase(Locale.ROOT);
+            mentions.computeIfAbsent(name, ignored -> {
+                CompletableFuture<Component> rendered = new CompletableFuture<>();
+                Player target = online.get(name);
+                Scheduler.runEntity(target, () -> {
+                    try {
+                        if (!target.isOnline() || VanishStaffManager.getInstance().isVanished(target)) {
+                            rendered.complete(null);
+                            return;
+                        }
+                        MainConfig cfg = MainConfig.getInstance();
+                        Component nickname = NicknameComponentFactory.build(
+                                nickAPIOptional, target, cfg.mentionColor(),
+                                cfg.nicknameHoverLines(), placeholdersEnabled);
+                        if (cfg.mentionSoundEnabled()) {
+                            target.playSound(target.getLocation(), cfg.mentionSound(),
+                                    cfg.mentionSoundVolume(), cfg.mentionSoundPitch());
+                        }
+                        rendered.complete(nickname);
+                    } catch (RuntimeException exception) {
+                        MainPaper.plugin.getLogger().log(Level.WARNING,
+                                "Не удалось обработать упоминание игрока " + name, exception);
+                        rendered.complete(null);
                     }
+                }, () -> rendered.complete(null));
+                return rendered;
+            });
+        }
+        if (mentions.isEmpty()) {
+            return CompletableFuture.completedFuture(base);
+        }
 
-                    if (cfg.mentionSoundEnabled() && notified.add(target.getUniqueId())) {
-                        target.playSound(target.getLocation(), cfg.mentionSound(),
-                                cfg.mentionSoundVolume(), cfg.mentionSoundPitch());
-                    }
-
-                    return NicknameComponentFactory.build(
-                            nickAPIOptional, target, cfg.mentionColor(),
-                            cfg.nicknameHoverLines(), placeholdersEnabled);
-                })
-                .build());
+        return CompletableFuture.allOf(mentions.values().toArray(CompletableFuture[]::new))
+                .thenApply(ignored -> base.replaceText(TextReplacementConfig.builder()
+                        .match(mentionPattern)
+                        .replacement((matchResult, component) -> {
+                            CompletableFuture<Component> rendered =
+                                    mentions.get(matchResult.group().toLowerCase(Locale.ROOT));
+                            Component nickname = rendered == null ? null : rendered.getNow(null);
+                            return nickname == null ? component : nickname;
+                        })
+                        .build()));
     }
 
     private static Component buildLink(String rawUrl) {

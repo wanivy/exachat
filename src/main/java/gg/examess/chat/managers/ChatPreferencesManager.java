@@ -10,7 +10,7 @@ import java.util.concurrent.ConcurrentHashMap;
 
 public class ChatPreferencesManager {
 
-    private static ChatPreferencesManager instance;
+    private static volatile ChatPreferencesManager instance;
 
     private final ConcurrentHashMap<UUID, Boolean> globalEnabled = new ConcurrentHashMap<>();
     private final ConcurrentHashMap<UUID, Boolean> localEnabled = new ConcurrentHashMap<>();
@@ -21,13 +21,13 @@ public class ChatPreferencesManager {
     private ChatPreferencesManager() {}
 
     public static ChatPreferencesManager getInstance() {
-        if (instance == null) instance = new ChatPreferencesManager();
         return instance;
     }
 
     public static void init(MainPaper plugin) {
-        instance = new ChatPreferencesManager();
-        instance.load(plugin);
+        ChatPreferencesManager manager = new ChatPreferencesManager();
+        manager.load(plugin);
+        instance = manager;
     }
 
     private void load(MainPaper plugin) {
@@ -54,7 +54,7 @@ public class ChatPreferencesManager {
         }
     }
 
-    private void savePlayer(UUID uuid) {
+    private synchronized void savePlayer(UUID uuid) {
         if (data == null || dataFile == null) return;
         String k = uuid.toString();
         data.set(k + ".global", globalEnabled.getOrDefault(uuid, true));
@@ -77,13 +77,13 @@ public class ChatPreferencesManager {
 
     public void toggleGlobal(UUID uuid) {
         ensureLoaded(uuid);
-        globalEnabled.put(uuid, !isGlobalEnabled(uuid));
+        globalEnabled.compute(uuid, (ignored, enabled) -> !Boolean.TRUE.equals(enabled));
         savePlayer(uuid);
     }
 
     public void toggleLocal(UUID uuid) {
         ensureLoaded(uuid);
-        localEnabled.put(uuid, !isLocalEnabled(uuid));
+        localEnabled.compute(uuid, (ignored, enabled) -> !Boolean.TRUE.equals(enabled));
         savePlayer(uuid);
     }
 

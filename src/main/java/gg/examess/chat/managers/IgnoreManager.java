@@ -10,7 +10,7 @@ import java.util.concurrent.ConcurrentHashMap;
 
 public class IgnoreManager {
 
-    private static IgnoreManager instance;
+    private static volatile IgnoreManager instance;
     private final Map<UUID, Set<UUID>> ignoreMap = new ConcurrentHashMap<>();
     private File dataFile;
     private YamlConfiguration data;
@@ -18,13 +18,13 @@ public class IgnoreManager {
     private IgnoreManager() {}
 
     public static IgnoreManager getInstance() {
-        if (instance == null) instance = new IgnoreManager();
         return instance;
     }
 
     public static void init(MainPaper plugin) {
-        instance = new IgnoreManager();
-        instance.load(plugin);
+        IgnoreManager manager = new IgnoreManager();
+        manager.load(plugin);
+        instance = manager;
     }
 
     private void load(MainPaper plugin) {
@@ -60,7 +60,7 @@ public class IgnoreManager {
         }
     }
 
-    private void save() {
+    private synchronized void save() {
         if (data == null || dataFile == null) return;
         for (Map.Entry<UUID, Set<UUID>> entry : ignoreMap.entrySet()) {
             List<String> list = new ArrayList<>();
@@ -95,6 +95,6 @@ public class IgnoreManager {
     }
 
     public Set<UUID> getIgnored(UUID player) {
-        return ignoreMap.getOrDefault(player, Collections.emptySet());
+        return Set.copyOf(ignoreMap.getOrDefault(player, Collections.emptySet()));
     }
 }

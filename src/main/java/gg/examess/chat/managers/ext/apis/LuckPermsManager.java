@@ -8,7 +8,9 @@ import net.luckperms.api.model.user.User;
 import net.luckperms.api.query.QueryOptions;
 
 public class LuckPermsManager {
-    private static LuckPermsManager instance;
+    private static class Holder {
+        private static final LuckPermsManager INSTANCE = new LuckPermsManager();
+    }
     private final LuckPerms api;
 
     private LuckPermsManager() {
@@ -16,10 +18,7 @@ public class LuckPermsManager {
     }
 
     public static LuckPermsManager getInstance() {
-        if (instance == null) {
-            instance = new LuckPermsManager();
-        }
-        return instance;
+        return Holder.INSTANCE;
     }
 
     private CachedMetaData getCachedMetaData(Player player) {

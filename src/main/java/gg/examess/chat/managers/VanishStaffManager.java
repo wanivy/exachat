@@ -8,7 +8,9 @@ import org.bukkit.persistence.PersistentDataType;
 
 public class VanishStaffManager {
 
-    private static VanishStaffManager instance;
+    private static class Holder {
+        private static final VanishStaffManager INSTANCE = new VanishStaffManager();
+    }
 
     private final NamespacedKey vanishKey;
     private final NamespacedKey staffChatKey;
@@ -19,10 +21,7 @@ public class VanishStaffManager {
     }
 
     public static VanishStaffManager getInstance() {
-        if (instance == null) {
-            instance = new VanishStaffManager();
-        }
-        return instance;
+        return Holder.INSTANCE;
     }
 
     public boolean isVanished(Player player) {

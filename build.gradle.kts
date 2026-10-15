@@ -42,6 +42,11 @@ dependencies {
     }
 
     implementation(kotlin("stdlib-jdk8"))
+
+    testImplementation(platform("org.junit:junit-bom:5.11.4"))
+    testImplementation("org.junit.jupiter:junit-jupiter")
+    testImplementation("io.papermc.paper:paper-api:26.3.build.+")
+    testRuntimeOnly("org.junit.platform:junit-platform-launcher")
 }
 
 java {
@@ -89,4 +94,8 @@ tasks.processResources {
 tasks.runServer {
     minecraftVersion("26.3")
     jvmArgs("-Xms2G", "-Xmx2G")
+}
+
+tasks.test {
+    useJUnitPlatform()
 }

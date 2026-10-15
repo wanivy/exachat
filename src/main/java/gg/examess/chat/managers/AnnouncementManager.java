@@ -2,7 +2,7 @@ package gg.examess.chat.managers;
 
 import net.kyori.adventure.text.minimessage.MiniMessage;
 import org.bukkit.Bukkit;
-import org.bukkit.scheduler.BukkitTask;
+import gg.examess.chat.Scheduler;
 import gg.examess.chat.MainConfig;
 import gg.examess.chat.MainPaper;
 
@@ -12,20 +12,19 @@ import java.util.List;
 
 public class AnnouncementManager {
 
-    private static AnnouncementManager instance;
+    private static final AnnouncementManager INSTANCE = new AnnouncementManager();
 
     private static final MiniMessage MM = MiniMessage.miniMessage();
 
-    private final List<BukkitTask> tasks = new ArrayList<>();
+    private final List<Scheduler.Task> tasks = new ArrayList<>();
 
     private AnnouncementManager() {}
 
     public static AnnouncementManager getInstance() {
-        if (instance == null) instance = new AnnouncementManager();
-        return instance;
+        return INSTANCE;
     }
 
-    public void start(MainPaper plugin) {
+    public synchronized void start(MainPaper plugin) {
         cancelAll();
         List<AnnouncementEntry> entries = MainConfig.getInstance().announcementEntries();
         for (AnnouncementEntry entry : entries) {
@@ -38,21 +37,19 @@ public class AnnouncementManager {
 
             final int[] lastExecutedMinute = {-1};
 
-            BukkitTask task = Bukkit.getScheduler().runTaskTimerAsynchronously(plugin, () -> {
+            Scheduler.Task task = Scheduler.runTimer(() -> {
                 LocalDateTime now = LocalDateTime.now();
                 if (now.getMinute() != lastExecutedMinute[0] && cron.matches(now)) {
                     lastExecutedMinute[0] = now.getMinute();
-                    Bukkit.getScheduler().runTask(plugin, () ->
-                            Bukkit.broadcast(MM.deserialize(entry.message()))
-                    );
+                    Bukkit.broadcast(MM.deserialize(entry.message()));
                 }
             }, 0L, 20L * 30L);
             tasks.add(task);
         }
     }
 
-    public void cancelAll() {
-        for (BukkitTask task : tasks) {
+    public synchronized void cancelAll() {
+        for (Scheduler.Task task : tasks) {
             task.cancel();
         }
         tasks.clear();

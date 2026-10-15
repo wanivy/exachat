@@ -13,10 +13,10 @@ import java.util.Map;
 
 public class ConfigManager {
 
-    private static ConfigManager instance;
+    private static volatile ConfigManager instance;
     private final MainPaper plugin;
 
-    private final Map<String, YamlConfiguration> configs = new HashMap<>();
+    private volatile Map<String, YamlConfiguration> configs = Map.of();
     private final Map<String, File> files = new HashMap<>();
 
     private static final String[] CONFIG_FILES = {
@@ -36,17 +36,20 @@ public class ConfigManager {
     }
 
     public static void init(MainPaper plugin) {
-        instance = new ConfigManager(plugin);
-        instance.loadAll();
+        ConfigManager manager = new ConfigManager(plugin);
+        manager.loadAll();
+        instance = manager;
     }
 
     private void loadAll() {
+        Map<String, YamlConfiguration> loaded = new HashMap<>();
         for (String name : CONFIG_FILES) {
-            loadConfig(name);
+            loaded.put(name, loadConfig(name));
         }
+        configs = Map.copyOf(loaded);
     }
 
-    private void loadConfig(String name) {
+    private YamlConfiguration loadConfig(String name) {
         File file = new File(plugin.getDataFolder(), name);
         if (!file.exists()) {
             InputStream resource = plugin.getResource(name);
@@ -77,11 +80,12 @@ public class ConfigManager {
             }
         }
 
-        configs.put(name, cfg);
         files.put(name, file);
+        return cfg;
     }
 
-    public void reloadAll() {
+    public synchronized void reloadAll() {
+        Map<String, YamlConfiguration> loaded = new HashMap<>(configs);
         for (String name : CONFIG_FILES) {
             File file = files.get(name);
             if (file == null) continue;
@@ -94,15 +98,16 @@ public class ConfigManager {
                 cfg.setDefaults(defaults);
                 cfg.options().copyDefaults(true);
             }
-            configs.put(name, cfg);
+            loaded.put(name, cfg);
         }
+        configs = Map.copyOf(loaded);
     }
 
     public FileConfiguration get(String name) {
         return configs.get(name);
     }
 
-    public void save(String name) {
+    public synchronized void save(String name) {
         YamlConfiguration cfg = configs.get(name);
         File file = files.get(name);
         if (cfg == null || file == null) return;

@@ -4,135 +4,186 @@ import io.papermc.paper.threadedregions.scheduler.ScheduledTask;
 import org.bukkit.Bukkit;
 import org.bukkit.Location;
 import org.bukkit.entity.Entity;
-import org.bukkit.scheduler.BukkitTask;
 
+import java.util.ArrayList;
+import java.util.Set;
+import java.util.concurrent.ConcurrentHashMap;
 import java.util.concurrent.TimeUnit;
+import java.util.function.Function;
 
-public class Scheduler {
+public final class Scheduler {
 
-    private static final boolean isFolia = foliaDetect();
+    private static final Object lifecycleLock = new Object();
+    private static final Set<Task> tasks = ConcurrentHashMap.newKeySet();
+    private static MainPaper plugin;
+    private static boolean acceptingTasks;
 
-    private static boolean foliaDetect() {
-        try {
-            Class.forName("io.papermc.paper.threadedregions.RegionizedServer");
-            return true;
-        } catch (ClassNotFoundException e) {
-            return false;
+    private Scheduler() {}
+
+    public static void init(MainPaper owner) {
+        synchronized (lifecycleLock) {
+            plugin = owner;
+            acceptingTasks = true;
         }
     }
 
     public static boolean isFolia() {
-        return isFolia;
+        try {
+            Class.forName("io.papermc.paper.threadedregions.RegionizedServer");
+            return true;
+        } catch (ClassNotFoundException ignored) {
+            return false;
+        }
     }
 
-    public static void run(Runnable runnable) {
-        if (isFolia)
-            Bukkit.getGlobalRegionScheduler()
-                    .execute(MainPaper.plugin, runnable);
-        else
-            Bukkit.getScheduler().runTask(MainPaper.plugin, runnable);
+    public static Task run(Runnable runnable) {
+        return schedule(task -> Bukkit.getGlobalRegionScheduler().run(plugin, ignored -> task.execute()),
+                runnable, null, false);
     }
 
     public static Task runLater(Runnable runnable, long delay) {
-        if (isFolia)
-            return new Task(Bukkit.getGlobalRegionScheduler()
-                    .runDelayed(MainPaper.plugin, t -> runnable.run(), delay < 1 ? 1 : delay));
-        else
-            return new Task(Bukkit.getScheduler().runTaskLater(MainPaper.plugin, runnable, delay));
+        return schedule(task -> Bukkit.getGlobalRegionScheduler()
+                .runDelayed(plugin, ignored -> task.execute(), Math.max(1, delay)), runnable, null, false);
     }
 
     public static Task runTimer(Runnable runnable, long delay, long period) {
-        if (isFolia)
-            return new Task(Bukkit.getGlobalRegionScheduler()
-                    .runAtFixedRate(MainPaper.plugin, t -> runnable.run(),
-                            delay < 1 ? 1 : delay, period < 1 ? 1 : period));
-        else
-            return new Task(Bukkit.getScheduler().runTaskTimer(MainPaper.plugin, runnable, delay, period));
+        return schedule(task -> Bukkit.getGlobalRegionScheduler()
+                .runAtFixedRate(plugin, ignored -> task.execute(), Math.max(1, delay), Math.max(1, period)),
+                runnable, null, true);
     }
 
-    public static void runAt(Location loc, Runnable runnable) {
-        if (isFolia)
-            Bukkit.getRegionScheduler().execute(MainPaper.plugin, loc, runnable);
-        else
-            Bukkit.getScheduler().runTask(MainPaper.plugin, runnable);
+    public static Task runAt(Location location, Runnable runnable) {
+        return runAtLater(location, runnable, 1);
     }
 
-    public static Task runAtLater(Location loc, Runnable runnable, long delay) {
-        if (isFolia)
-            return new Task(Bukkit.getRegionScheduler()
-                    .runDelayed(MainPaper.plugin, loc, t -> runnable.run(), delay < 1 ? 1 : delay));
-        else
-            return new Task(Bukkit.getScheduler().runTaskLater(MainPaper.plugin, runnable, delay));
+    public static Task runAtLater(Location location, Runnable runnable, long delay) {
+        Location origin = location.clone();
+        return schedule(task -> Bukkit.getRegionScheduler()
+                .runDelayed(plugin, origin, ignored -> task.execute(), Math.max(1, delay)), runnable, null, false);
     }
 
-    public static void runEntity(Entity entity, Runnable runnable) {
-        if (isFolia)
-            entity.getScheduler().execute(MainPaper.plugin, runnable, null, 1L);
-        else
-            Bukkit.getScheduler().runTask(MainPaper.plugin, runnable);
+    public static Task runEntity(Entity entity, Runnable runnable) {
+        return runEntity(entity, runnable, null);
+    }
+
+    public static Task runEntity(Entity entity, Runnable runnable, Runnable retired) {
+        return runEntityLater(entity, runnable, retired, 1);
     }
 
     public static Task runEntityLater(Entity entity, Runnable runnable, long delay) {
-        if (isFolia)
-            return new Task(entity.getScheduler()
-                    .runDelayed(MainPaper.plugin, t -> runnable.run(), null, delay < 1 ? 1 : delay));
-        else
-            return new Task(Bukkit.getScheduler().runTaskLater(MainPaper.plugin, runnable, delay));
+        return runEntityLater(entity, runnable, null, delay);
+    }
+
+    public static Task runEntityLater(Entity entity, Runnable runnable, Runnable retired, long delay) {
+        return schedule(task -> entity.getScheduler()
+                .runDelayed(plugin, ignored -> task.execute(), task::cancel, Math.max(1, delay)),
+                runnable, retired, false);
     }
 
     public static Task runEntityTimer(Entity entity, Runnable runnable, long delay, long period) {
-        if (isFolia)
-            return new Task(entity.getScheduler()
-                    .runAtFixedRate(MainPaper.plugin, t -> runnable.run(), null,
-                            delay < 1 ? 1 : delay, period < 1 ? 1 : period));
-        else
-            return new Task(Bukkit.getScheduler().runTaskTimer(MainPaper.plugin, runnable, delay, period));
+        return schedule(task -> entity.getScheduler()
+                .runAtFixedRate(plugin, ignored -> task.execute(), task::cancel,
+                        Math.max(1, delay), Math.max(1, period)), runnable, null, true);
     }
 
-    public static void runAsync(Runnable runnable) {
-        if (isFolia)
-            Bukkit.getAsyncScheduler().runNow(MainPaper.plugin, t -> runnable.run());
-        else
-            Bukkit.getScheduler().runTaskAsynchronously(MainPaper.plugin, runnable);
+    public static Task runAsync(Runnable runnable) {
+        return schedule(task -> Bukkit.getAsyncScheduler().runNow(plugin, ignored -> task.execute()),
+                runnable, null, false);
     }
 
     public static Task runAsyncTimer(Runnable runnable, long delay, long period) {
-        if (isFolia)
-            return new Task(Bukkit.getAsyncScheduler()
-                    .runAtFixedRate(MainPaper.plugin, t -> runnable.run(),
-                            (delay < 1 ? 1 : delay) * 50, (period < 1 ? 1 : period) * 50,
-                            TimeUnit.MILLISECONDS));
-        else
-            return new Task(Bukkit.getScheduler()
-                    .runTaskTimerAsynchronously(MainPaper.plugin, runnable, delay, period));
+        return schedule(task -> Bukkit.getAsyncScheduler().runAtFixedRate(plugin, ignored -> task.execute(),
+                        Math.multiplyExact(Math.max(0, delay), 50),
+                        Math.multiplyExact(Math.max(1, period), 50), TimeUnit.MILLISECONDS),
+                runnable, null, true);
+    }
+
+    private static Task schedule(Function<Task, ScheduledTask> factory, Runnable runnable,
+                                 Runnable retired, boolean repeating) {
+        Task task = new Task(runnable, retired, repeating);
+        synchronized (lifecycleLock) {
+            if (!acceptingTasks) {
+                task.cancel();
+                return task;
+            }
+            tasks.add(task);
+            try {
+                task.attach(factory.apply(task));
+            } catch (RuntimeException exception) {
+                task.cancel();
+                throw exception;
+            }
+        }
+        return task;
     }
 
     public static void cancelAll() {
-        if (isFolia) {
-            Bukkit.getGlobalRegionScheduler().cancelTasks(MainPaper.plugin);
-            Bukkit.getAsyncScheduler().cancelTasks(MainPaper.plugin);
-        } else {
-            Bukkit.getScheduler().cancelTasks(MainPaper.plugin);
+        ArrayList<Task> pending;
+        synchronized (lifecycleLock) {
+            acceptingTasks = false;
+            pending = new ArrayList<>(tasks);
         }
+        pending.forEach(Task::cancel);
     }
 
-    public static class Task {
-        private Object foliaTask;
-        private BukkitTask bukkitTask;
+    public static final class Task {
+        private final Runnable runnable;
+        private final Runnable retired;
+        private final boolean repeating;
+        private ScheduledTask handle;
+        private boolean finished;
+        private boolean running;
 
-        Task(Object foliaTask) {
-            this.foliaTask = foliaTask;
+        Task(Runnable runnable, Runnable retired, boolean repeating) {
+            this.runnable = runnable;
+            this.retired = retired;
+            this.repeating = repeating;
         }
 
-        Task(BukkitTask bukkitTask) {
-            this.bukkitTask = bukkitTask;
+        void attach(ScheduledTask scheduledTask) {
+            boolean cancel;
+            synchronized (this) {
+                handle = scheduledTask;
+                cancel = finished;
+            }
+            if (scheduledTask == null) {
+                cancel();
+            } else if (cancel) {
+                scheduledTask.cancel();
+            }
+        }
+
+        void execute() {
+            synchronized (this) {
+                if (finished) return;
+                running = true;
+            }
+            try {
+                runnable.run();
+            } catch (RuntimeException | Error exception) {
+                cancel();
+                throw exception;
+            } finally {
+                synchronized (this) {
+                    running = false;
+                    if (!repeating) finished = true;
+                    if (finished) tasks.remove(this);
+                }
+            }
         }
 
         public void cancel() {
-            if (foliaTask != null)
-                ((ScheduledTask) foliaTask).cancel();
-            else if (bukkitTask != null)
-                bukkitTask.cancel();
+            ScheduledTask scheduledTask;
+            Runnable fallback;
+            synchronized (this) {
+                if (finished) return;
+                finished = true;
+                tasks.remove(this);
+                scheduledTask = handle;
+                fallback = running ? null : retired;
+            }
+            if (scheduledTask != null) scheduledTask.cancel();
+            if (fallback != null) fallback.run();
         }
     }
 }

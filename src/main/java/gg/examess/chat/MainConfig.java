@@ -10,7 +10,7 @@ import java.util.Map;
 
 public class MainConfig {
 
-    private static MainConfig instance;
+    private static volatile MainConfig instance;
 
     private MainConfig(MainPaper plugin) {
         ConfigManager.init(plugin);

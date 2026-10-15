@@ -9,7 +9,7 @@ import java.util.logging.Logger;
 
 public class DiscordManager {
 
-    private static DiscordManager instance;
+    private static volatile DiscordManager instance;
     private final MainPaper plugin;
 
     private boolean enabled = false;
@@ -26,8 +26,9 @@ public class DiscordManager {
     }
 
     public static void init(MainPaper plugin) {
-        instance = new DiscordManager(plugin);
-        instance.setup();
+        DiscordManager manager = new DiscordManager(plugin);
+        manager.setup();
+        instance = manager;
     }
 
     private void setup() {

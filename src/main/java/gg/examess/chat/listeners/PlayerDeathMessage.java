@@ -9,6 +9,7 @@ import net.kyori.adventure.text.Component;
 import net.kyori.adventure.text.TextReplacementConfig;
 import net.kyori.adventure.text.minimessage.MiniMessage;
 import net.kyori.adventure.text.minimessage.tag.resolver.Placeholder;
+import org.bukkit.Bukkit;
 import org.bukkit.entity.Player;
 import org.bukkit.event.EventHandler;
 import org.bukkit.event.Listener;
@@ -59,7 +60,7 @@ public class PlayerDeathMessage implements Listener {
                 .build());
 
         Player killer = victim.getKiller();
-        if (killer != null) {
+        if (killer != null && Bukkit.isOwnedByCurrentRegion(killer)) {
             String killerFormat = MainConfig.getInstance().killerDeathFormat();
             if (plugin.isPlaceholderApiEnabled()) {
                 killerFormat = PlaceholderAPI.setPlaceholders(killer, killerFormat);

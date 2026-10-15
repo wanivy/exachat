@@ -2,6 +2,7 @@ package gg.examess.chat.commands.utils;
 
 import com.mojang.brigadier.Command;
 import com.mojang.brigadier.tree.LiteralCommandNode;
+import gg.examess.chat.Scheduler;
 import io.papermc.paper.command.brigadier.CommandSourceStack;
 import io.papermc.paper.command.brigadier.Commands;
 import net.kyori.adventure.text.minimessage.MiniMessage;
@@ -29,7 +30,7 @@ public class ChatsCommand implements Listener {
         return Commands.literal("chats")
                 .executes(ctx -> {
                     if (ctx.getSource().getSender() instanceof Player player) {
-                        openGui(player);
+                        Scheduler.runEntity(player, () -> openGui(player));
                     }
                     return Command.SINGLE_SUCCESS;
                 })
@@ -39,6 +40,7 @@ public class ChatsCommand implements Listener {
     private void openGui(Player player) {
         MenuHolder holder = new MenuHolder(0);
         Inventory inv = Bukkit.createInventory(holder, 27, MM.deserialize("<dark_gray>Настройки чатов"));
+        holder.inventory = inv;
         UUID uuid = player.getUniqueId();
         ChatPreferencesManager prefs = ChatPreferencesManager.getInstance();
 
@@ -92,11 +94,19 @@ public class ChatsCommand implements Listener {
         int slot = event.getRawSlot();
         if (slot == 11) {
             prefs.toggleGlobal(uuid);
-            openGui(player);
+            refreshGui(player, holder);
         } else if (slot == 15) {
             prefs.toggleLocal(uuid);
-            openGui(player);
+            refreshGui(player, holder);
         }
+    }
+
+    private void refreshGui(Player player, MenuHolder holder) {
+        Scheduler.runEntity(player, () -> {
+            if (player.getOpenInventory().getTopInventory().getHolder() == holder) {
+                openGui(player);
+            }
+        });
     }
 
     private static class MenuHolder implements InventoryHolder {

@@ -26,16 +26,15 @@ import java.util.List;
 
 public final class MainPaper extends JavaPlugin {
 
-    public static MainPaper plugin;
-    public static boolean placeholderApiEnabled;
+    public static volatile MainPaper plugin;
+    public static volatile boolean placeholderApiEnabled;
     private final ChatsCommand chatsCommand = new ChatsCommand();
     private NickAPIOptional nickAPIOptional;
 
     @Override
     public void onEnable() {
         plugin = this;
-
-        ConfigManager.init(this);
+        Scheduler.init(this);
         MainConfig.init(this);
 
         IgnoreManager.init(this);
@@ -48,7 +47,7 @@ public final class MainPaper extends JavaPlugin {
 
         this.nickAPIOptional = new NickAPIOptional();
 
-        placeholderApiEnabled = getServer().getPluginManager().getPlugin("PlaceholderAPI") != null;
+        placeholderApiEnabled = getServer().getPluginManager().isPluginEnabled("PlaceholderAPI");
         if (placeholderApiEnabled) {
             getLogger().info("PlaceholderAPI найден и будет использоваться.");
         } else {
@@ -62,8 +61,8 @@ public final class MainPaper extends JavaPlugin {
 
     @Override
     public void onDisable() {
-        AnnouncementManager.getInstance().cancelAll();
         Scheduler.cancelAll();
+        AnnouncementManager.getInstance().cancelAll();
     }
 
     private void registerCommands() {
@@ -95,7 +94,7 @@ public final class MainPaper extends JavaPlugin {
             pm.registerEvents(new PlayerSpamKickEvent(), this);
         }
 
-        if (getServer().getPluginManager().getPlugin("BetterChatBubbles") != null) {
+        if (getServer().getPluginManager().isPluginEnabled("BetterChatBubbles")) {
             pm.registerEvents(new BetterChatBubblesManager(), this);
             getLogger().info("BetterChatBubbes найден");
         } else {

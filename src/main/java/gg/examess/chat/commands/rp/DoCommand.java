@@ -4,6 +4,7 @@ import com.mojang.brigadier.Command;
 import com.mojang.brigadier.arguments.StringArgumentType;
 import com.mojang.brigadier.tree.LiteralCommandNode;
 import gg.examess.chat.MainPaper;
+import gg.examess.chat.PlayerMessages;
 import gg.examess.chat.managers.ext.apis.NickAPIOptional;
 import gg.examess.chat.managers.NicknameComponentFactory;
 import io.papermc.paper.command.brigadier.CommandSourceStack;
@@ -65,12 +66,8 @@ public class DoCommand {
 
         Bukkit.getConsoleSender().sendMessage(doMessage);
 
-        int radius = cfg.doRadius();
-        for (Player p : player.getWorld().getPlayers()) {
-            if (p.getLocation().distance(player.getLocation()) <= radius) {
-                p.sendMessage(doMessage);
-            }
-        }
+        PlayerMessages.forEachWithinRadius(player.getLocation(), cfg.doRadius(),
+                recipient -> recipient.sendMessage(doMessage));
         return Command.SINGLE_SUCCESS;
     }
 }

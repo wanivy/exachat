@@ -9,7 +9,6 @@ import net.kyori.adventure.text.Component;
 import net.kyori.adventure.text.minimessage.MiniMessage;
 import net.kyori.adventure.text.minimessage.tag.resolver.Placeholder;
 import net.kyori.adventure.title.Title;
-import org.bukkit.Bukkit;
 import org.bukkit.entity.Player;
 import org.bukkit.event.EventHandler;
 import org.bukkit.event.Listener;
@@ -101,7 +100,7 @@ public class PlayerJoinListener implements Listener {
         List<String> lines = cfg.newsLineMessages();
         long delay = cfg.newsLineDelayTicks();
 
-        Bukkit.getScheduler().runTaskLater(plugin, () -> {
+        Scheduler.runEntityLater(player, () -> {
             for (String line : lines) {
                 player.sendMessage(MM.deserialize(line));
             }
