@@ -2,13 +2,11 @@ package gg.examess.chat;
 
 import io.papermc.paper.threadedregions.scheduler.ScheduledTask;
 import org.bukkit.Bukkit;
-import org.bukkit.Location;
 import org.bukkit.entity.Entity;
 
 import java.util.ArrayList;
 import java.util.Set;
 import java.util.concurrent.ConcurrentHashMap;
-import java.util.concurrent.TimeUnit;
 import java.util.function.Function;
 
 public final class Scheduler {
@@ -27,39 +25,15 @@ public final class Scheduler {
         }
     }
 
-    public static boolean isFolia() {
-        try {
-            Class.forName("io.papermc.paper.threadedregions.RegionizedServer");
-            return true;
-        } catch (ClassNotFoundException ignored) {
-            return false;
-        }
-    }
-
     public static Task run(Runnable runnable) {
         return schedule(task -> Bukkit.getGlobalRegionScheduler().run(plugin, ignored -> task.execute()),
                 runnable, null, false);
-    }
-
-    public static Task runLater(Runnable runnable, long delay) {
-        return schedule(task -> Bukkit.getGlobalRegionScheduler()
-                .runDelayed(plugin, ignored -> task.execute(), Math.max(1, delay)), runnable, null, false);
     }
 
     public static Task runTimer(Runnable runnable, long delay, long period) {
         return schedule(task -> Bukkit.getGlobalRegionScheduler()
                 .runAtFixedRate(plugin, ignored -> task.execute(), Math.max(1, delay), Math.max(1, period)),
                 runnable, null, true);
-    }
-
-    public static Task runAt(Location location, Runnable runnable) {
-        return runAtLater(location, runnable, 1);
-    }
-
-    public static Task runAtLater(Location location, Runnable runnable, long delay) {
-        Location origin = location.clone();
-        return schedule(task -> Bukkit.getRegionScheduler()
-                .runDelayed(plugin, origin, ignored -> task.execute(), Math.max(1, delay)), runnable, null, false);
     }
 
     public static Task runEntity(Entity entity, Runnable runnable) {
@@ -78,24 +52,6 @@ public final class Scheduler {
         return schedule(task -> entity.getScheduler()
                 .runDelayed(plugin, ignored -> task.execute(), task::cancel, Math.max(1, delay)),
                 runnable, retired, false);
-    }
-
-    public static Task runEntityTimer(Entity entity, Runnable runnable, long delay, long period) {
-        return schedule(task -> entity.getScheduler()
-                .runAtFixedRate(plugin, ignored -> task.execute(), task::cancel,
-                        Math.max(1, delay), Math.max(1, period)), runnable, null, true);
-    }
-
-    public static Task runAsync(Runnable runnable) {
-        return schedule(task -> Bukkit.getAsyncScheduler().runNow(plugin, ignored -> task.execute()),
-                runnable, null, false);
-    }
-
-    public static Task runAsyncTimer(Runnable runnable, long delay, long period) {
-        return schedule(task -> Bukkit.getAsyncScheduler().runAtFixedRate(plugin, ignored -> task.execute(),
-                        Math.multiplyExact(Math.max(0, delay), 50),
-                        Math.multiplyExact(Math.max(1, period), 50), TimeUnit.MILLISECONDS),
-                runnable, null, true);
     }
 
     private static Task schedule(Function<Task, ScheduledTask> factory, Runnable runnable,
