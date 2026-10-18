@@ -19,6 +19,7 @@ import org.bukkit.entity.Player;
 import java.util.LinkedHashMap;
 import java.util.Locale;
 import java.util.Map;
+import java.util.UUID;
 import java.util.concurrent.CompletableFuture;
 import java.util.logging.Level;
 import java.util.regex.Matcher;
@@ -39,7 +40,7 @@ public class MessageParser {
                 ? linkify(MM.deserialize(rawMessage))
                 : linkifyPlain(rawMessage);
 
-        return highlightMentionsAsync(result, nickAPIOptional, placeholdersEnabled);
+        return highlightMentionsAsync(result, sender.getUniqueId(), nickAPIOptional, placeholdersEnabled);
     }
 
     private static Component linkifyPlain(String message) {
@@ -65,12 +66,12 @@ public class MessageParser {
     private static Component linkify(Component base) {
         return base.replaceText(TextReplacementConfig.builder()
                 .match(URL_PATTERN)
-                .replacement((matchResult, comp) -> buildLink(matchResult.group()))
+                .replacement((matchResult, _) -> buildLink(matchResult.group()))
                 .build());
     }
 
     private static CompletableFuture<Component> highlightMentionsAsync(
-            Component base, NickAPIOptional nickAPIOptional, boolean placeholdersEnabled) {
+            Component base, UUID senderId, NickAPIOptional nickAPIOptional, boolean placeholdersEnabled) {
         Map<String, Player> online = new LinkedHashMap<>();
         for (Player player : Bukkit.getOnlinePlayers()) {
             online.put(player.getName().toLowerCase(Locale.ROOT), player);
@@ -100,7 +101,8 @@ public class MessageParser {
                         Component nickname = NicknameComponentFactory.build(
                                 nickAPIOptional, target, cfg.mentionColor(),
                                 cfg.nicknameHoverLines(), placeholdersEnabled);
-                        if (cfg.mentionSoundEnabled()) {
+                        if (cfg.mentionSoundEnabled()
+                                && !IgnoreManager.getInstance().isIgnored(target.getUniqueId(), senderId)) {
                             target.playSound(target.getLocation(), cfg.mentionSound(),
                                     cfg.mentionSoundVolume(), cfg.mentionSoundPitch());
                         }
